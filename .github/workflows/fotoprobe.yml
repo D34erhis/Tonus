@@ -1,0 +1,22 @@
+name: Fotoprobe
+on:
+  push:
+    branches: ['pruefung/**']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sw_vers
+          swiftc -O fotoprobe.swift -o fotoprobe 2>&1 | tail -40
+          ./fotoprobe
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fotoprobe
+          path: ergebnis/
+          retention-days: 1
