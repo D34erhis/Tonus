@@ -154,6 +154,23 @@ public final class FoodCatalog: @unchecked Sendable {
         return result
     }
 
+    /// Andere Zubereitungen und naheliegende Varianten, etwa „Kartoffeln, gekocht“ → „Bratkartoffeln“.
+    /// Die ersten vier Stellen des Schlüssels bezeichnen im BLS das Lebensmittel, der Rest die Zubereitung.
+    public func variants(of food: FoodItem, limit: Int = 12) -> [FoodItem] {
+        guard case let .generic(code, _) = food.ref else { return [] }
+        var found: [FoodItem] = []
+        if let group = code.first, !"XY".contains(group) {
+            try? foods.query("SELECT \(Self.foodColumns) FROM food WHERE code LIKE ? AND rank > 0 ORDER BY rank DESC, length(name) LIMIT 6", [.text(code.prefix(4) + "%")]) { found.append(self.food($0)) }
+        }
+        var word = food.shortName
+        if word.count > 5, word.hasSuffix("n") { word.removeLast() }
+        if word.count > 2 {
+            try? foods.query("SELECT \(Self.foodColumns) FROM food WHERE name LIKE ? AND rank >= 3 ORDER BY rank DESC, length(name) LIMIT 20", [.text("%\(word)%")]) { found.append(self.food($0)) }
+        }
+        var seen: Set<String> = [food.id]
+        return Array(found.filter { seen.insert($0.id).inserted }.prefix(limit))
+    }
+
     /// Alltagslebensmittel mit viel eines Nährstoffs je üblicher Portion.
     public func sources(of nutrient: Nutrient, limit: Int = 6, minimumRank: Int = 3) -> [FoodItem] {
         guard let index = nutrients.firstIndex(of: nutrient) else { return [] }

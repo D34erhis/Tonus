@@ -28,7 +28,7 @@ struct DataSettingsView: View {
     var body: some View {
         SettingsPage(title: "Datenschutz und Daten") {
             Section {
-                Text("Alles, was du einträgst, liegt nur auf diesem iPhone. Es gibt kein Konto, keinen Server, keine Werbung und keine Auswertung deines Verhaltens. Solange das iPhone gesperrt ist, verschlüsselt iOS die Daten.")
+                Text("Was du einträgst, liegt auf diesem iPhone und in deinem normalen iPhone-Backup. Es gibt kein Konto, keinen Server, keine Werbung und keine Auswertung deines Verhaltens. Solange das iPhone gesperrt ist, verschlüsselt iOS die Daten.")
             }
             lockSection
             backupSection

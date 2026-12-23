@@ -37,6 +37,16 @@ final class SupportTests: XCTestCase {
         XCTAssertEqual(AgeRecord(years: 16, recordedOn: DayKey.ago(100)).current(), 16)
     }
 
+    func testActivityLevelUsesTheHigherSignal() {
+        XCTAssertNil(ActivityLevel.classify(dailySteps: nil, weeklyMinutes: nil))
+        XCTAssertEqual(ActivityLevel.classify(dailySteps: 3200, weeklyMinutes: nil), .low)
+        XCTAssertEqual(ActivityLevel.classify(dailySteps: 7499, weeklyMinutes: 0), .some)
+        XCTAssertEqual(ActivityLevel.classify(dailySteps: 7500, weeklyMinutes: nil), .active)
+        XCTAssertEqual(ActivityLevel.classify(dailySteps: 4000, weeklyMinutes: 320), .high)
+        XCTAssertNotEqual(ActivityLevel.recommendation(age: 15), ActivityLevel.recommendation(age: 30))
+        XCTAssertEqual(ActivityLevel.recommendation(age: nil), ActivityLevel.recommendation(age: 40))
+    }
+
     func testMuscleSummaryGroups() {
         XCTAssertEqual([Muscle.chestUpper, .chestMid, .chestLower, .triceps].summary, "Brust, Trizeps")
         XCTAssertEqual([Muscle.quads, .hamstrings].summary, "Quadrizeps, Beinbeuger")

@@ -122,6 +122,7 @@ final class NutritionStore {
     func onlineProduct(_ barcode: String) async throws -> FoodItem { try await online.product(barcode: barcode) }
 
     func food(code: String) -> FoodItem? { catalog?.food(code: code) }
+    func variants(of food: FoodItem) -> [FoodItem] { catalog?.variants(of: food) ?? [] }
 
     /// Zuletzt gegessen, ohne Doppelte, in dieser Mahlzeit übliche zuerst.
     func suggestions(for mealID: String, limit: Int = 24) -> [DiaryEntry] {

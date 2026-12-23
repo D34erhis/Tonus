@@ -36,6 +36,8 @@ struct CoachInfoView: View {
                     "National Strength and Conditioning Association: Krafttraining im Alter, 2019",
                     "Schoenfeld, Ogborn und Krieger: Wochenumfang und Muskelaufbau, 2017",
                     "Zourdos und andere: Wiederholungen in Reserve, 2016",
+                    "Weltgesundheitsorganisation: Leitlinien zu körperlicher Aktivität, 2020",
+                    "Tudor-Locke und andere: Einteilung nach Schritten pro Tag, 2008",
                 ])
             }
             .padding(Space.page)
@@ -64,8 +66,19 @@ struct SourcesView: View {
                    [("Open Food Facts", "https://de.openfoodfacts.org"), ("Lizenz ODbL 1.0", "https://opendatacommons.org/licenses/odbl/1-0/")])
             source("Referenzwerte", "\(app.nutrition.references.source). Zahlenwerte zur Orientierung übernommen.", [("Referenzwerte der DGE", app.nutrition.references.url)])
             source("Übungen, Körperkarte und Figur", "Texte, Zeichnungen und Bewegungen sind eigens für Tonus entstanden. Es wurden keine fremden Bilder oder Videos verwendet.", [])
+            source("Zeichen der Lebensmittelgruppen", "Teils eigene Zeichnungen, teils aus Lucide:\n\n\(Self.lucideLicense)", [("Lucide", "https://lucide.dev")])
         }
     }
+
+    /// Die Lizenz verlangt den Wortlaut, deshalb nicht übersetzt.
+    private static let lucideLicense = """
+    ISC License
+    Copyright (c) 2026 Lucide Icons and Contributors
+
+    Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+    """
 
     private func source(_ title: LocalizedStringKey, _ text: String, _ links: [(String, String)]) -> some View {
         Section {

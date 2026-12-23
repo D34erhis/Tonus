@@ -59,6 +59,21 @@ final class FoodCatalogTests: XCTestCase {
         }
     }
 
+    func testVariantsOfferOtherPreparations() throws {
+        let potato = try XCTUnwrap(catalog.food(code: "K110132"))
+        let names = catalog.variants(of: potato).map(\.name)
+        print("INFO Varianten Kartoffel:", names)
+        XCTAssertFalse(names.contains(potato.name))
+        XCTAssertEqual(Set(names).count, names.count)
+        XCTAssertTrue(names.contains { $0.contains("roh") }, "\(names)")
+        XCTAssertTrue(names.contains("Bratkartoffeln"), "\(names)")
+        for code in ["V416172", "F110100"] {
+            let food = try XCTUnwrap(catalog.food(code: code))
+            print("INFO Varianten \(food.name):", catalog.variants(of: food).map(\.name))
+            XCTAssertFalse(catalog.variants(of: food).isEmpty)
+        }
+    }
+
     func testBarcodesAndQuantities() {
         XCTAssertNotNil(Barcode.normalize("4008400402222")); XCTAssertNotNil(Barcode.normalize("20005733")); XCTAssertNil(Barcode.normalize("12345")); XCTAssertNil(Barcode.normalize("Apfel 12345678"))
         XCTAssertEqual(ProductPortions.grams(in: "6 x 125 g"), 125); XCTAssertEqual(ProductPortions.grams(in: "1,5 L"), 1500); XCTAssertEqual(ProductPortions.grams(in: "500g"), 500); XCTAssertNil(ProductPortions.grams(in: "6 Stück"))

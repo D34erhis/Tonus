@@ -33,4 +33,10 @@ enum PreviewData {
     }
 
     static func tracked(_ app: AppModel) -> Exercise { app.stats.trackedExercises().first { $0.exercise.tracking == .weightReps }!.exercise }
+
+    static func photoCandidates(_ app: AppModel) -> [PhotoCandidate] {
+        [("V416172", 150.0, 0.72), ("K110132", 200, 0.55), ("G310132", 150, 0.31)].compactMap { code, grams, confidence in
+            app.nutrition.food(code: code).map { PhotoCandidate(food: $0, amount: grams, low: grams * 0.6, high: grams * 1.4, confidence: confidence, variants: app.nutrition.variants(of: $0)) }
+        }
+    }
 }

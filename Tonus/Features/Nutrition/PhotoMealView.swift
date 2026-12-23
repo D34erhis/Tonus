@@ -8,22 +8,11 @@ struct PhotoMealView: View {
     @Environment(\.dismiss) private var dismiss
     let done: ([DiaryEntry]) -> Void
 
-    struct Candidate: Identifiable {
-        let id = UUID()
-        var food: FoodItem
-        var amount: Double
-        var low: Double
-        var high: Double
-        var isOn: Bool
-        /// Erkannt (0 bis 1); nil bei selbst ergänzten oder wiedererkannten Lebensmitteln.
-        var confidence: Double?
-    }
-
     @State private var image: UIImage?
     @State private var item: PhotosPickerItem?
     @State private var showsCamera = false
     @State private var isAnalyzing = false
-    @State private var candidates: [Candidate] = []
+    @State private var candidates: [PhotoCandidate] = []
     @State private var features: Data?
     @State private var wasRemembered = false
     @State private var showsSearch = false
@@ -37,7 +26,7 @@ struct PhotoMealView: View {
                             .accessibilityLabel("Dein Foto")
                         if isAnalyzing {
                             HStack(spacing: 12) { ProgressView(); Text("Erkenne Lebensmittel …") }
-                        } else { suggestions }
+                        } else { PhotoSuggestions(candidates: $candidates, wasRemembered: wasRemembered) { showsSearch = true } }
                     } else { intro }
                 }
                 .padding(Space.page)
@@ -60,7 +49,7 @@ struct PhotoMealView: View {
         }
         .sheet(isPresented: $showsSearch) {
             FoodBrowser(title: String(localized: "Ergänzen"), confirmTitle: "Übernehmen") { pick in
-                candidates.append(Candidate(food: pick.food, amount: pick.amount, low: pick.amount, high: pick.amount, isOn: true, confidence: nil))
+                candidates.append(PhotoCandidate(food: pick.food, amount: pick.amount))
                 showsSearch = false
             }
         }
@@ -98,42 +87,13 @@ struct PhotoMealView: View {
         }
     }
 
-    // MARK: Vorschläge
+    // MARK: Übernehmen
 
-    @ViewBuilder
-    private var suggestions: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(headline).font(.blockTitle)
-            Text(candidates.isEmpty ? "Such das Lebensmittel einfach selbst heraus." : "Schätzung aus dem Bild. Passe an, was nicht stimmt.").foregroundStyle(Palette.inkSecondary)
-        }
-        VStack(spacing: 0) {
-            ForEach($candidates) { $candidate in
-                CandidateRow(candidate: $candidate, showsEnergy: app.settings.showsEnergy)
-                Hairline()
-            }
-        }
-        Button("Lebensmittel ergänzen", systemImage: "plus") { showsSearch = true }.buttonStyle(.secondary)
-        if app.settings.showsEnergy, let range { Text("Zusammen etwa \(Fmt.number(range.lowerBound, digits: 0)) bis \(Fmt.number(range.upperBound, digits: 0)) kcal").foregroundStyle(Palette.inkSecondary) }
-    }
-
-    private var headline: LocalizedStringKey {
-        if candidates.isEmpty { return "Nichts sicher erkannt" }
-        return wasRemembered ? "Sieht aus wie eine frühere Mahlzeit" : "Das könnte dabei sein"
-    }
-
-    private var chosen: [Candidate] { candidates.filter { $0.isOn && $0.amount > 0 } }
-
-    private var range: ClosedRange<Double>? {
-        guard !chosen.isEmpty else { return nil }
-        func energy(_ amount: KeyPath<Candidate, Double>) -> Double { chosen.reduce(0) { $0 + $1.food.nutrients(for: $1[keyPath: amount]).amount(.kcal) } }
-        return energy(\.low) ... max(energy(\.low), energy(\.high))
-    }
+    private var chosen: [PhotoCandidate] { candidates.filter { $0.isOn && $0.amount > 0 } }
 
     private var save: some View {
         Button(chosen.count == 1 ? "1 Lebensmittel eintragen" : "\(chosen.count) Lebensmittel eintragen") {
-            let entries = chosen.map { candidate in
-                DiaryEntry(day: .today(), mealID: "", food: candidate.food, amount: candidate.amount, amountLow: candidate.high > candidate.low ? candidate.low : nil, amountHigh: candidate.high > candidate.low ? candidate.high : nil)
-            }
+            let entries = chosen.map(\.entry)
             if let features { app.nutrition.remember(features: features, items: chosen.map { RecipeIngredient(food: $0.food, amount: $0.amount) }) }
             dismiss()
             done(entries)
@@ -159,56 +119,18 @@ struct PhotoMealView: View {
             features = result.features
             if let memory = result.remembered {
                 wasRemembered = true
-                candidates = memory.items.map { Candidate(food: $0.food, amount: $0.amount, low: ($0.amount * 0.7).rounded(), high: ($0.amount * 1.3).rounded(), isOn: true, confidence: nil) }
+                candidates = memory.items.map { candidate($0.food, grams: $0.amount, low: ($0.amount * 0.7).rounded(), high: ($0.amount * 1.3).rounded()) }
             } else {
                 wasRemembered = false
                 candidates = result.matches.enumerated().compactMap { i, match in
-                    app.nutrition.food(code: match.code).map { Candidate(food: $0, amount: match.grams, low: match.low, high: match.high, isOn: i == 0 || match.confidence >= 0.5, confidence: match.confidence) }
+                    app.nutrition.food(code: match.code).map { candidate($0, grams: match.grams, low: match.low, high: match.high, isOn: i == 0 || match.confidence >= 0.5, confidence: match.confidence) }
                 }
             }
             isAnalyzing = false
         }
     }
-}
 
-private struct CandidateRow: View {
-    @Binding var candidate: PhotoMealView.Candidate
-    let showsEnergy: Bool
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Button {
-                Haptics.tap()
-                candidate.isOn.toggle()
-            } label: {
-                HStack(spacing: 14) {
-                    CheckMark(isOn: candidate.isOn)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(candidate.food.name).font(.system(.body, weight: .medium)).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
-                        if let confidence = candidate.confidence { Text(confidence >= 0.6 ? "ziemlich sicher" : (confidence >= 0.3 ? "wahrscheinlich" : "unsicher")).font(.footnote).foregroundStyle(Palette.inkSecondary) }
-                    }
-                    Spacer()
-                    Text("\(Fmt.number(candidate.amount, digits: 0)) \(candidate.food.unit)").font(.figureSmall)
-                }
-            }
-            .buttonStyle(.row)
-            .accessibilityAddTraits(candidate.isOn ? .isSelected : [])
-            if candidate.isOn {
-                Slider(value: Binding(get: { candidate.amount }, set: { new in
-                    // Mit der Menge verschiebt sich auch die Unsicherheit.
-                    let old = max(candidate.amount, 1)
-                    candidate.low = (candidate.low * new / old).rounded()
-                    candidate.high = (candidate.high * new / old).rounded()
-                    candidate.amount = new
-                }), in: 5 ... max(600, candidate.amount), step: 5)
-                    .tint(Palette.ink)
-                    .accessibilityLabel("Menge \(candidate.food.name)")
-                    .accessibilityValue("\(Fmt.number(candidate.amount, digits: 0)) \(candidate.food.unit)")
-                if candidate.high > candidate.low {
-                    Text("Vermutlich zwischen \(Fmt.number(candidate.low, digits: 0)) und \(Fmt.number(candidate.high, digits: 0)) \(candidate.food.unit)").font(.footnote).foregroundStyle(Palette.inkSecondary)
-                }
-            }
-        }
-        .padding(.vertical, 12)
+    private func candidate(_ food: FoodItem, grams: Double, low: Double, high: Double, isOn: Bool = true, confidence: Double? = nil) -> PhotoCandidate {
+        PhotoCandidate(food: food, amount: grams, low: low, high: high, isOn: isOn, confidence: confidence, variants: app.nutrition.variants(of: food))
     }
 }

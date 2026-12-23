@@ -74,6 +74,7 @@ struct ActivityHistoryView: View {
                 if app.health.days.isEmpty {
                     if app.health.isLoading { ProgressView().frame(maxWidth: .infinity, minHeight: 120) } else { EmptyHint(title: "Keine Daten", text: app.usesSensor ? "Prüfe in den iPhone-Einstellungen, ob Tonus Bewegung und Fitness lesen darf." : "Prüfe in der Health-App unter Teilen, Apps, ob Tonus lesen darf.") }
                 } else {
+                    level
                     chart("Schritte", "Schritte pro Tag", Palette.green, \.steps) { Fmt.number($0, digits: 0) }
                     chart("Gehen", "Kilometer pro Tag", Palette.green, \.walking, scale: 0.001) { Fmt.number($0) + " km" }
                     chart("Laufen", "Kilometer pro Tag, aus Lauftrainings", Palette.green, \.running, scale: 0.001) { Fmt.number($0) + " km" }
@@ -92,6 +93,36 @@ struct ActivityHistoryView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { await app.refreshActivity() }
         .refreshable { await app.refreshActivity() }
+    }
+
+    /// Einordnung über alle vollständigen Tage. Schrittgrenzen gibt es nur für Erwachsene.
+    @ViewBuilder
+    private var level: some View {
+        let days = app.health.days.filter { $0.day < app.today }
+        let steps = average(days.compactMap(\.steps)), minutes = average(days.compactMap(\.exerciseMinutes))
+        if steps != nil || minutes != nil {
+            Block("Einordnung") {
+                VStack(alignment: .leading, spacing: 10) {
+                    if !app.profile.isMinor, let level = ActivityLevel.classify(dailySteps: steps, weeklyMinutes: minutes.map { $0 * 7 }) {
+                        Text("Zuletzt \(level.title)").font(.system(.body, weight: .semibold))
+                    }
+                    Text(summary(steps, minutes)).fixedSize(horizontal: false, vertical: true)
+                    Text(ActivityLevel.recommendation(age: app.profile.ageYears)).font(.footnote).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
+                    Text("Grobe Einordnung. Liegt das iPhone zu Hause, fehlen Schritte.").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                }
+            }
+        }
+    }
+
+    private func average(_ values: [Double]) -> Double? { values.count < 3 ? nil : values.reduce(0, +) / Double(values.count) }
+
+    private func summary(_ steps: Double?, _ minutes: Double?) -> String {
+        switch (steps, minutes) {
+        case let (steps?, minutes?): String(localized: "Im Schnitt etwa \(Fmt.number((steps / 100).rounded() * 100, digits: 0)) Schritte und \(Fmt.number(minutes, digits: 0)) aktive Minuten am Tag.")
+        case let (steps?, nil): String(localized: "Im Schnitt etwa \(Fmt.number((steps / 100).rounded() * 100, digits: 0)) Schritte am Tag.")
+        case let (nil, minutes?): String(localized: "Im Schnitt etwa \(Fmt.number(minutes, digits: 0)) aktive Minuten am Tag.")
+        case (nil, nil): ""
+        }
     }
 
     @ViewBuilder

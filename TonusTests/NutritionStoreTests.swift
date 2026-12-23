@@ -64,4 +64,19 @@ final class NutritionStoreTests: XCTestCase {
         XCTAssertEqual(store.customFoods.count, 0)
         XCTAssertEqual(store.recipes.first?.total.amount(.kcal) ?? 0, 1000, accuracy: 0.01, "Rezepte behalten ihre Zutaten")
     }
+
+    func testPhotoCandidateKeepsItsUncertainty() async throws {
+        let rice = FoodItem(ref: .quick(UUID()), name: "Reis, gekocht", category: .getreide, per100: NutrientProfile([.kcal: 130]), quality: .estimate)
+        var candidate = PhotoCandidate(food: rice, amount: 200, low: 120, high: 280, confidence: 0.4)
+        candidate.scale(by: PortionSize.large.rawValue)
+        XCTAssertEqual(candidate.amount, 280)
+        XCTAssertEqual(candidate.low, 168); XCTAssertEqual(candidate.high, 392)
+        // Kleinstmengen am Regler dürfen die Spanne nicht verschieben.
+        candidate.amount = 5
+        candidate.amount = 200
+        XCTAssertEqual(candidate.low, 120); XCTAssertEqual(candidate.high, 280)
+        XCTAssertEqual(candidate.entry.amountLow, 120)
+        let weighed = PhotoCandidate(food: rice, amount: 180)
+        XCTAssertNil(weighed.entry.amountLow); XCTAssertNil(weighed.entry.amountHigh)
+    }
 }
