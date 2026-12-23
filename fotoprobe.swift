@@ -9,18 +9,21 @@ import Vision
 struct Region: Codable { let area: Double; let labels: [String: Double] }
 struct Probe: Codable { let query: String; let title: String; let page: String; let license: String; let thumb: String; let regions: [Region] }
 
-let queries = ["spaghetti bolognese plate", "pizza margherita", "mixed salad bowl", "döner kebab sandwich", "currywurst pommes", "wiener schnitzel plate", "cheeseburger", "chicken curry with rice", "muesli bowl fruit", "oatmeal porridge bowl",
-               "scrambled eggs plate", "fried egg plate", "bread with cheese slices", "Brötchen bread rolls", "banana fruit", "red apple fruit", "strawberries bowl", "boiled potatoes plate", "grilled salmon vegetables plate", "beef steak plate",
-               "vegetable soup bowl", "sushi plate", "lasagne plate", "pancakes plate", "slice of cake plate", "cup of coffee", "yogurt with berries", "chicken breast rice broccoli", "ice cream cup", "chocolate bar pieces",
-               "mixed nuts bowl", "burrito", "falafel plate", "bratwurst sauerkraut", "vegetable stir fry", "fruit salad bowl", "french fries plate", "glass of milk", "glass of orange juice", "tomato mozzarella salad"]
+let queries = ["spaghetti bolognese", "pizza margherita", "döner kebab", "wiener schnitzel", "muesli bowl", "porridge", "scrambled eggs", "fried egg toast", "cheese sandwich", "Käsebrot", "Wurstbrot", "Brötchen", "bananas", "strawberries bowl", "boiled potatoes", "potato salad",
+               "beef steak", "grilled chicken breast", "chicken rice broccoli", "lasagne", "maultaschen", "bratwurst sauerkraut", "Kartoffelpüree", "falafel", "burrito", "vegetable stir fry", "fruit salad", "yogurt berries", "ice cream sundae", "chocolate cake slice",
+               "apple pie slice", "chocolate bar", "glass of milk", "orange juice glass", "beer glass", "cappuccino", "croissant", "waffles", "greek salad", "fried rice", "ramen", "tomato soup", "avocado toast", "smoothie bowl", "quark", "cheese platter", "fish and chips", "grilled salmon plate",
+               "meatballs", "goulash", "roast chicken", "spaetzle", "tofu dish", "lentil soup", "boiled egg", "carrots", "cucumber", "grapes", "popcorn", "potato chips"]
 
 func get(_ url: URL) async throws -> Data {
     var request = URLRequest(url: url)
     request.setValue("TonusFotoprobe/1.0 (https://github.com/D34erhis/Tonus)", forHTTPHeaderField: "User-Agent")
-    for attempt in 0 ..< 4 {
+    for attempt in 0 ..< 6 {
         let (data, response) = try await URLSession.shared.data(for: request)
-        if (response as? HTTPURLResponse)?.statusCode == 200 { return data }
-        try await Task.sleep(for: .seconds(3 * (attempt + 1)))
+        let http = response as? HTTPURLResponse
+        if http?.statusCode == 200 { return data }
+        let wait = http?.value(forHTTPHeaderField: "Retry-After").flatMap(Double.init) ?? Double(4 * (attempt + 1))
+        print("  Status", http?.statusCode ?? 0, "warte", wait)
+        try await Task.sleep(for: .seconds(min(wait, 60)))
     }
     throw URLError(.badServerResponse)
 }
@@ -73,9 +76,10 @@ print(identifiers.count, "Begriffe")
 var probes: [Probe] = []
 for query in queries {
     var address = URLComponents(string: "https://commons.wikimedia.org/w/api.php")!
-    address.queryItems = ["action": "query", "format": "json", "generator": "search", "gsrnamespace": "6", "gsrlimit": "8", "gsrsearch": query + " filetype:bitmap", "prop": "imageinfo", "iiprop": "url|mime|extmetadata", "iiurlwidth": "1024"].map { URLQueryItem(name: $0.key, value: $0.value) }
-    guard let data = try? await get(address.url!), let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let pages = (json["query"] as? [String: Any])?["pages"] as? [String: [String: Any]] else { print("keine Treffer:", query); continue }
+    address.queryItems = ["action": "query", "format": "json", "generator": "search", "gsrnamespace": "6", "gsrlimit": "10", "gsrsearch": query + " filetype:bitmap", "prop": "imageinfo", "iiprop": "url|mime|extmetadata", "iiurlwidth": "1024"].map { URLQueryItem(name: $0.key, value: $0.value) }
+    guard let data = try? await get(address.url!), let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let pages = (json["query"] as? [String: Any])?["pages"] as? [String: [String: Any]] else { print("keine Treffer:", query); try? await Task.sleep(for: .seconds(5)); continue }
     let sorted = pages.values.sorted { ($0["index"] as? Int ?? 99) < ($1["index"] as? Int ?? 99) }
+    try? await Task.sleep(for: .seconds(1))
     var taken = 0
     for page in sorted where taken < 2 {
         guard let info = (page["imageinfo"] as? [[String: Any]])?.first, info["mime"] as? String == "image/jpeg", let text = info["thumburl"] as? String, let url = URL(string: text) else { continue }
@@ -85,7 +89,7 @@ for query in queries {
         let license = ((info["extmetadata"] as? [String: Any])?["LicenseShortName"] as? [String: Any])?["value"] as? String ?? "?"
         probes.append(Probe(query: query, title: page["title"] as? String ?? "", page: info["descriptionurl"] as? String ?? "", license: license, thumb: name, regions: regions(image)))
         taken += 1
-        try? await Task.sleep(for: .milliseconds(400))
+        try? await Task.sleep(for: .milliseconds(900))
     }
     print(query, taken)
 }
