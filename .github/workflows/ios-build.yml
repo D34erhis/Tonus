@@ -61,7 +61,7 @@ jobs:
     name: Bauen und im iPhone-15-Simulator testen
     if: ${{ inputs.simulator == true || github.event.repository.private == false }}
     runs-on: ${{ inputs.runner || 'macos-15-intel' }}
-    timeout-minutes: 100
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
 
@@ -135,6 +135,7 @@ jobs:
             -destination "id=${{ steps.simulator.outputs.udid }}" \
             -derivedDataPath build/DerivedData \
             -only-testing:TonusTests -only-testing:TonusUITests \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 1800 \
             -resultBundlePath build/Tests.xcresult \
             > build/tests.log 2>&1
           STATUS=$?

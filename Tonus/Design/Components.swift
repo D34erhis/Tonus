@@ -92,30 +92,15 @@ extension Block where Accessory == EmptyView {
     }
 }
 
-/// Erklärung unter einem Listenabschnitt, immer mit voller Höhe.
+/// Erklärung unter einem Listenabschnitt. Der Text kommt fertig übersetzt an: Bei Texten mit bekannter Sprache misst iOS
+/// Fußnoten mit Silbentrennung, zeichnet sie ohne und kürzt sie dann mit „…“.
 struct SectionNote: View {
-    private let text: Text
+    private let text: String
 
-    init(_ key: LocalizedStringKey) { text = Text(key) }
-    init(verbatim string: String) { text = Text(string) }
+    init(_ key: String.LocalizationValue) { text = String(localized: key) }
+    init(verbatim string: String) { text = string }
 
-    var body: some View { NoteLayout { text.multilineTextAlignment(.leading) } }
-}
-
-/// iOS misst Fußnoten mit der Breite der ganzen Karte, zeigt sie aber mit Innenabstand. Braucht der Text dadurch eine
-/// Zeile mehr, kürzt iOS ihn mit „…“. Die Höhe gilt darum hier für die schmalere Breite.
-private struct NoteLayout: Layout {
-    private let inset: CGFloat = 32
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        guard let text = subviews.first else { return .zero }
-        guard let width = proposal.width, width.isFinite, width > inset * 2 else { return text.sizeThatFits(proposal) }
-        return CGSize(width: width, height: text.sizeThatFits(ProposedViewSize(width: width - inset, height: nil)).height)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: nil))
-    }
+    var body: some View { Text(verbatim: text).fixedSize(horizontal: false, vertical: true) }
 }
 
 struct Hairline: View {

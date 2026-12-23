@@ -20,37 +20,61 @@ final class ZZFussnoten: XCTestCase {
         }
     }
 
-    func testVarianten() async throws {
-        let t = "Wählst du nur Brust, kommt zum Beispiel eine Ruderübung dazu, damit die Belastung ausgewogen bleibt."
-        let form = NavigationStack {
-            Form {
-                Section { Text("A schlicht") } footer: { Text(t) }
-                Section { Text("B fixedSize") } footer: { Text(t).fixedSize(horizontal: false, vertical: true) }
-                Section { Text("C SectionNote") } footer: { SectionNote(verbatim: t) }
-                Section { Text("D gemessen") } footer: { Messung(name: "D") { Text(t) } }
-                Section { Text("E voller Rahmen") } footer: { Text(t).frame(maxWidth: .infinity, alignment: .leading) }
-                Section { Text("F Rand") } footer: { Text(t).padding(.trailing, 32) }
-                Section { Text("G lineLimit") } footer: { Text(t).lineLimit(1 ... 12) }
-                Section { Text("H ohne Silbentrennung") } footer: { Text(t).environment(\.locale, Locale(identifier: "en_US")) }
+    /// Sucht Breiten, bei denen der Text in seiner eigenen gemessenen Breite mehr Zeilen braucht.
+    private struct Suche: Layout {
+        let name: String
+        func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+            for (i, sub) in subviews.enumerated() {
+                var bad: [String] = [], count = 0
+                for width in stride(from: 240.0, through: 361.0, by: 0.5) {
+                    count += 1
+                    let a = sub.sizeThatFits(ProposedViewSize(width: width, height: nil)), b = sub.sizeThatFits(ProposedViewSize(width: a.width, height: nil))
+                    if b.height > a.height + 1 { bad.append("\(width)→\(a.width)") }
+                }
+                print("INFO Umbruch \(name) \(i): \(bad.count) von \(count) Breiten: \(bad.prefix(6).joined(separator: ", "))")
             }
-            .navigationTitle("Fußnoten")
+            return CGSize(width: 300, height: 20)
         }
+        func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) { for sub in subviews { sub.place(at: bounds.origin, proposal: .init(width: 300, height: nil)) } }
+    }
+
+    private static let key: LocalizedStringKey = "Wählst du nur Brust, kommt zum Beispiel eine Ruderübung dazu, damit die Belastung ausgewogen bleibt."
+
+    private func show<V: View>(_ view: V, _ name: String) async throws {
         let window = UIWindow(windowScene: try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         window.windowLevel = .alert + 1
         window.frame = UIScreen.main.bounds
-        window.rootViewController = UIHostingController(rootView: form)
+        window.rootViewController = UIHostingController(rootView: view)
         window.makeKeyAndVisible()
         try await Task.sleep(for: .seconds(2))
-        for (i, direct) in [false, true].enumerated() {
-            let picture = UIGraphicsImageRenderer(bounds: window.bounds).image { context in
-                if direct { window.layer.render(in: context.cgContext) } else { _ = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) }
-            }
-            let attachment = XCTAttachment(image: picture)
-            attachment.name = "Probe Fußnoten \(i)"
-            attachment.lifetime = .keepAlways
-            add(attachment)
-        }
+        let attachment = XCTAttachment(image: UIGraphicsImageRenderer(bounds: window.bounds).image { _ in _ = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) })
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
         window.isHidden = true
+    }
+
+    func testVarianten() async throws {
+        let key = Self.key
+        try await show(NavigationStack {
+            Form {
+                Section { Text("A schlicht") } footer: { Text(key) }
+                Section { Text("B fixedSize") } footer: { Text(key).fixedSize(horizontal: false, vertical: true) }
+                Section { Text("C SectionNote") } footer: { SectionNote("Wählst du nur Brust, kommt zum Beispiel eine Ruderübung dazu, damit die Belastung ausgewogen bleibt.") }
+                Section { Text("D kleiner erlaubt") } footer: { Text(key).minimumScaleFactor(0.9) }
+                Section { Text("E Satzsprache Englisch") } footer: { Text(key).typesettingLanguage(Locale.Language(languageCode: .english)) }
+                Section { Text("F gemessen") } footer: { Messung(name: "F") { Text(key) } }
+            }
+            .navigationTitle("Fußnoten")
+        }, "Probe Fußnoten")
+        try await show(VStack {
+            Suche(name: "Fußnote") {
+                Text(key).font(.footnote)
+                Text("Gewählte Muskeln bekommen etwas mehr Sätze.").font(.footnote)
+                Text("Alles ist freiwillig. Das Alter sorgt für passende Belastung, die Größe für passende Geräte und Höhen. Größe und Gewicht zusammen ergeben den Eiweiß-Referenzwert, aber nie ein Kalorienziel. Vitamine und Mineralstoffe haben bei Frauen und Männern teils andere Referenzwerte.").font(.footnote)
+                Text("Dann meldet sich Tonus auch bei gesperrtem iPhone, wenn es weitergeht. iOS fragt dich danach nach der Erlaubnis für Mitteilungen.")
+            }
+        }, "Probe Umbruch")
     }
 }
 #endif
