@@ -6,6 +6,7 @@ name: iOS-Build
 #    oder AltStore mit deiner eigenen, kostenlosen Apple-ID.
 # In öffentlichen Repos sind alle Läufer kostenlos. In privaten zählt ein Mac-Lauf ein Vielfaches,
 # deshalb startet der Simulator dort nur von Hand (workflow_dispatch mit „simulator“).
+# Reine Textänderungen lösen keinen Lauf aus.
 
 on:
   push:
