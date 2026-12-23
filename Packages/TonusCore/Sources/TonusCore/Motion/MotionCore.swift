@@ -11,12 +11,12 @@ extension MotionLibrary {
     private static func sidePlank(knees: Bool) -> Pose {
         sideLying(0.30) { p in
             // Körperlinie steigt von den Füßen (oder Knien) zur Schulter.
-            let slope = knees ? 17.0 : 11.0
-            p.pelvis.roll = 90 - slope; p.hip = Vec3(0, knees ? 0.25 : 0.27, 0)
+            let slope = knees ? 29.0 : 18.5
+            p.pelvis.roll = 90 - slope; p.hip = Vec3(0, knees ? 0.285 : 0.36, 0)
             p.armR = dir((0, -1, 0), (0.1, 0, 1)); p.armL = dir((0.15, 1, 0), (0.05, 1, 0))
             let a = slope * .pi / 180
-            p.legL = knees ? dir((cos(a), -sin(a) - 0.02, 0.15), (0.35, 0, -1)) : dir((cos(a), -sin(a), 0), (cos(a), -sin(a), 0))
-            p.legR = knees ? dir((cos(a), -sin(a) - 0.12, 0.15), (0.35, 0, -1)) : dir((cos(a), -sin(a) - 0.06, 0), (cos(a), -sin(a) - 0.02, 0))
+            p.legL = knees ? dir((cos(a), -sin(a) + 0.12, 0.15), (0.35, -0.12, -1)) : dir((cos(a), -sin(a), 0), (cos(a), -sin(a), 0))
+            p.legR = knees ? dir((cos(a), -sin(a) + 0.12, 0.15), (0.35, 0, -1)) : dir((cos(a), -sin(a) + 0.08, 0), (cos(a), -sin(a) + 0.10, 0))
         }
     }
 
@@ -57,7 +57,7 @@ extension MotionLibrary {
         case "plank_shoulder_tap":
             let base = plank(shoulder: 0.575) { $0.arms(at(0.19, 0.065, 0, 0.5, 0, -1)); $0.legL = at(0.18, 0.1, -1.24, 0, -1, 0.2); $0.legR = at(-0.18, 0.1, -1.24, 0, -1, 0.2) }
             return cycle([base, base.with { $0.armR = at(0.10, 0.50, 0.12, -0.6, -0.8, 0.3) }, base, base.with { $0.armL = at(-0.10, 0.50, 0.12, 0.6, -0.8, 0.3) }], yaw: -34, step: 0.6, hold: 0.3)
-        case "bear_hold": return hold(quadruped { $0.hip = Vec3(0, 0.55, -0.24); $0.pelvis.pitch = 90; $0.legs(dir((0, -1, 0.10), (0, -0.62, -0.8))); $0.feet(70) }, yaw: -62)
+        case "bear_hold": return hold(quadruped { $0.hip = Vec3(0, 0.55, -0.24); $0.pelvis.pitch = 90; $0.legs(dir((0, -1, 0.10), (0, -0.02, -1))); $0.feet(42) }, yaw: -62)
         case "bird_dog":
             return loop(quadruped(), quadruped { $0.armL = dir((0.1, 0.08, 1), (0, 0.05, 1)); $0.legR = dir((-0.02, 0.02, -1), (0, 0.02, -1)) }, yaw: -62, there: 1.3, back: 1.3, holdB: 0.8)
         case "dead_bug":
@@ -135,9 +135,10 @@ extension MotionLibrary {
             let front = p(0.12, 28, dir((0.05, -0.25, 1), (-0.08, -0.05, 1))), drive = p(-0.20, 14, dir((0.05, -0.45, 1), (-0.08, -0.1, 1))), back = p(-0.24, -20, dir((0.25, -0.8, -0.55), (-0.15, 0.1, 1)))
             return M([.init(pose: front, travel: 0.6, hold: 0.1), .init(pose: drive, travel: 0.6, hold: 0), .init(pose: back, travel: 0.35, hold: 0.1), .init(pose: drive, travel: 0.45, hold: 0)], props: [.box(Vec3(0, 0.20, 0.0), Vec3(0.10, 0.06, 1.7)), .box(Vec3(0, 0.27, -0.1), Vec3(0.30, 0.06, 0.6)), .disc(Vec3(0, 0.36, 0.95)), .shortBar(.hands, half: 0.24), .cable(from: Vec3(0, 0.55, 0.92), to: .hands)], yaw: -74)
         case "mountain_climber":
-            let base = plank(shoulder: 0.575) { $0.arms(at(0.18, 0.065, 0, 0.5, 0, -1)); $0.hip.y += 0.03 }
-            let inward = dir((0, -0.55, 0.85), (0, -0.35, -1))
-            return cycle([base.with { $0.legR = .dir(Vec3(0, -0.8, 0.62), Vec3(0, -0.35, -1)); $0.footR = nil }, base.with { $0.legL = inward; $0.footL = nil }], yaw: -66, step: 0.42, hold: 0.05)
+            let base = plank(shoulder: 0.575) { $0.arms(at(0.18, 0.065, 0, 0.5, 0, -1)); $0.hip.y += 0.12; $0.pelvis.pitch += 9 }
+            let inward = dir((0, -0.55, 0.85), (0, -0.2, -1)), passing = dir((0.02, -1, -0.12), (0, 0.1, -1)), long = dir((0.02, -0.42, -1), (0, -0.42, -1))
+            func p(_ l: Limb, _ r: Limb) -> Pose { base.with { $0.legL = l; $0.legR = r.mirrored; $0.feet(nil) } }
+            return cycle([p(long, inward), p(passing, passing), p(inward, long), p(passing, passing)], yaw: -66, step: 0.24, hold: 0.03)
         case "burpee":
             let up = stand(0.13) { $0.hip.y = 1.10; $0.legs(at(0.12, 0.25, 0, 0.2, 0, 1)); $0.feet(50); $0.arms(dir((0.15, 1, 0.1), (0, 1, 0))) }
             let low = squat(1.0, width: 0.17, lean: 62) { $0.hip = Vec3(0, 0.38, -0.34); $0.arms(at(0.18, 0.065, 0.36, 0.4, 0, -1)) }

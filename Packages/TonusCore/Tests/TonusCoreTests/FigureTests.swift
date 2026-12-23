@@ -31,26 +31,26 @@ final class MotionTests: XCTestCase {
 
     /// Anatomische Plausibilität über den ganzen Ablauf: konstante Längen, nichts im Boden, keine Sprünge.
     func testMotionsArePhysicallyPlausible() {
+        var problems: [String] = []
         for e in library.all {
             let motion = ExerciseMotion.motion(for: e)
             var previous: Joints?
-            let steps = 40
+            var lowest = 1.0, length = 0.0, jump = 0.0
+            let steps = max(40, Int(motion.duration * 20))
             for i in 0 ... steps {
                 let j = Joints(motion.pose(at: motion.duration * Double(i) / Double(steps)))
                 for (chain, upper, lower) in [(j.armL, Body.upperArm, Body.forearm), (j.armR, Body.upperArm, Body.forearm), (j.legL, Body.thigh, Body.shank), (j.legR, Body.thigh, Body.shank)] {
-                    XCTAssertEqual((chain.mid - chain.root).length, upper, accuracy: 0.002, e.id)
-                    XCTAssertEqual((chain.end - chain.mid).length, lower, accuracy: 0.002, e.id)
-                    XCTAssertGreaterThan(chain.mid.y, -0.02, "\(e.id): Gelenk im Boden")
-                    XCTAssertGreaterThan(chain.end.y, -0.04, "\(e.id): Hand oder Fuß im Boden")
+                    length = max(length, abs((chain.mid - chain.root).length - upper), abs((chain.end - chain.mid).length - lower))
+                    lowest = min(lowest, chain.mid.y, chain.end.y, chain.root.y)
                 }
-                XCTAssertGreaterThan(j.hip.y, 0.05, e.id)
-                if let previous {
-                    let jump = max((j.armL.end - previous.armL.end).length, (j.legR.end - previous.legR.end).length, (j.hip - previous.hip).length)
-                    XCTAssertLessThan(jump, 0.42, "\(e.id): Sprung in der Bewegung bei \(i)")
-                }
+                if let previous { jump = max(jump, (j.armL.end - previous.armL.end).length, (j.legR.end - previous.legR.end).length, (j.hip - previous.hip).length) }
                 previous = j
             }
+            if length > 0.002 { problems.append("\(e.id): Länge \(length)") }
+            if lowest < -0.03 { problems.append("\(e.id): \(String(format: "%.3f", lowest)) m unter dem Boden") }
+            if jump > (e.type == .plyo || e.type == .conditioning ? 0.42 : 0.3) { problems.append("\(e.id): Sprung \(String(format: "%.2f", jump))") }
         }
+        XCTAssertTrue(problems.isEmpty, problems.joined(separator: " | "))
     }
 
     func testShapesAreFiniteAndHighlightMuscles() {

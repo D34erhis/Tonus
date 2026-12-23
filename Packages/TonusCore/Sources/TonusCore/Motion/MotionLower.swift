@@ -64,7 +64,7 @@ extension MotionLibrary {
         case "squat_jump":
             let low = squat(0.9) { $0.arms(dir((0.15, -0.6, -0.9), (0.05, -0.5, -1))) }
             let air = stand(0.12) { $0.hip.y = 1.16; $0.arms(dir((0.1, 0.9, 0.5), (0, 1, 0.3))); $0.legs(at(0.12, 0.31, -0.02, 0.2, 0, 1)); $0.feet(55) }
-            return M([.init(pose: squat(0.05), travel: 0.45, hold: 0.25), .init(pose: low, travel: 0.6, hold: 0.1), .init(pose: air, travel: 0.32, hold: 0.06), .init(pose: squat(0.45), travel: 0.36, hold: 0.05)], yaw: -58)
+            return M([.init(pose: squat(0.05), travel: 0.45, hold: 0.25), .init(pose: low, travel: 0.6, hold: 0.1), .init(pose: air, travel: 0.42, hold: 0.06), .init(pose: squat(0.45), travel: 0.42, hold: 0.05)], yaw: -58)
         case "wall_sit":
             return hold(squat(0) { $0.hip = Vec3(0, 0.50, -0.38); $0.legs(at(0.14, 0.075, 0.05, 0.1, 0.3, 1)); $0.arms(dir((0.15, -1, 0.25), (0, -0.3, 1))) }, [.wall(z: -0.52)], yaw: -66)
         case "squat_cossack", "lunge_lateral":
@@ -171,8 +171,9 @@ extension MotionLibrary {
             let base = stand(0.08) { $0.armR = at(-0.45, 1.05, 0.15, -0.3, -1, -0.3); $0.armL = rel(0.13, -0.42, 0.05, 1, -0.2, -0.5); $0.legL = at(0.10, 0.075, -0.03, 0.1, 0, 1) }
             return loop(base.with { $0.legR = dir((-0.46, -0.88, 0.02), (-0.46, -0.88, 0)) }, base.with { $0.legR = at(0.06, 0.12, 0.12, 0, 0, 1) }, [.tower(Vec3(-0.85, 1.9, 0.05)), .cable(from: Vec3(-0.77, 0.12, 0.05), to: .ankleR)], yaw: -10)
         case "copenhagen_plank":
-            func p(_ y: Double) -> Pose { sideLying(y) { $0.pelvis.roll = 90 + (0.46 - y) * 40; $0.armR = at(-0.42, 0.06, 0.03, 0.2, -1, 0); $0.armL = dir((0.6, -0.2, 0.3), (0.6, -0.5, 0.2)); $0.legL = at(0.92, 0.50, 0.0, 0, 0.2, 1); $0.legR = dir((0.9, 0.12, 0.25), (0.8, -0.25, 0)) } }
-            return loop(p(0.30), p(0.44), [.pad(Vec3(0.94, 0.42, 0), Vec3(0.3, 0.07, 0.9), 0), .frame(Vec3(0.94, 0, 0.3), Vec3(0.94, 0.38, 0.3)), .frame(Vec3(0.94, 0, -0.3), Vec3(0.94, 0.38, -0.3))], yaw: -10, there: 1.2, back: 1.4, holdB: 1.2)
+            // Schulter bleibt über dem Ellbogen, nur die Hüfte hebt sich.
+            func p(_ y: Double) -> Pose { sideLying(y) { $0.pelvis.roll = 90 - asin((0.52 - y) / Body.spine) * 180 / .pi; $0.armR = dir((0, -1, 0), (0.1, 0, 1)); $0.armL = dir((0.6, 0.1, 0.3), (0.6, -0.3, 0.2)); $0.legL = at(0.92, 0.51, 0.0, 0, 0.2, 1); $0.legR = dir((0.9, 0.0, 0.25), (0.8, -0.2, 0)) } }
+            return loop(p(0.36), p(0.51), [.pad(Vec3(0.94, 0.42, 0), Vec3(0.3, 0.07, 0.9), 0), .frame(Vec3(0.94, 0, 0.3), Vec3(0.94, 0.38, 0.3)), .frame(Vec3(0.94, 0, -0.3), Vec3(0.94, 0.38, -0.3))], yaw: -10, there: 1.2, back: 1.4, holdB: 1.2)
         case "hip_flexor_march": return loop(stand(0.10) { $0.arms(rel(0.13, -0.42, 0.05, 1, -0.2, -0.5)) }, stand(0.10) { $0.legR = dir((-0.04, 0.05, 1), (0, -1, 0.05)); $0.arms(rel(0.13, -0.42, 0.05, 1, -0.2, -0.5)) }, [.band(.footL, .footR)], yaw: -56)
         case "psoas_hold": return hold(stand(0.10) { $0.legR = dir((-0.04, 0.22, 1), (0, -1, 0.05)); $0.arms(rel(0.13, -0.42, 0.05, 1, -0.2, -0.5)) }, yaw: -58)
 

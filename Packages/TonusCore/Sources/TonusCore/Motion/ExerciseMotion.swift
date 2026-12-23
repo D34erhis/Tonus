@@ -20,6 +20,7 @@ public struct ExerciseMotion: Sendable {
     public let halfHeight: Double
 
     init(_ keys: [Key], props: [Prop] = [], yaw: Double = -55) {
+        let keys = Self.unified(keys)
         self.keys = keys; self.props = props; self.yaw = yaw
         duration = max(0.1, keys.reduce(0) { $0 + $1.travel + $1.hold })
         // Ausschnitt über den ganzen Ablauf samt Geräten, damit die Kamera ruhig bleibt.
@@ -37,6 +38,28 @@ public struct ExerciseMotion: Sendable {
         center = flat.right * ((x0 + x1) / 2) - flat.up * ((y0 + y1) / 2)
         halfWidth = max(0.5, (x1 - x0) / 2) + 0.05
         halfHeight = max(0.5, (y1 - y0) / 2) + 0.05
+    }
+
+    /// Beschreiben die Haltungen einen Arm oder ein Bein unterschiedlich (Zielpunkt oder Richtung), werden sie
+    /// auf Richtungen vereinheitlicht. So bleibt jede Bewegung fließend.
+    private static func unified(_ keys: [Key]) -> [Key] {
+        var keys = keys
+        let joints = keys.map { Joints($0.pose) }
+        func kind(_ limb: Limb) -> Int { switch limb { case .at: 0; case .chest: 1; case .dir: 2 } }
+        func fix(_ path: WritableKeyPath<Pose, Limb>, _ chain: KeyPath<Joints, Joints.ArmChain>) {
+            guard Set(keys.map { kind($0.pose[keyPath: path]) }).count > 1 else { return }
+            for i in keys.indices { let c = joints[i][keyPath: chain]; keys[i].pose[keyPath: path] = .dir(c.mid - c.root, c.end - c.mid) }
+        }
+        fix(\.armL, \.armL); fix(\.armR, \.armR); fix(\.legL, \.legL); fix(\.legR, \.legR)
+        func fixFoot(_ path: WritableKeyPath<Pose, Double?>, _ chain: KeyPath<Joints, Joints.ArmChain>) {
+            guard keys.contains(where: { $0.pose[keyPath: path] == nil }), keys.contains(where: { $0.pose[keyPath: path] != nil }) else { return }
+            for i in keys.indices where keys[i].pose[keyPath: path] == nil {
+                let c = joints[i][keyPath: chain], d = (c.tip - c.end).unit
+                keys[i].pose[keyPath: path] = atan2(-d.y, d.dot(joints[i].pelvisR.x.cross(.up).unit)) * 180 / .pi
+            }
+        }
+        fixFoot(\.footL, \.legL); fixFoot(\.footR, \.legR)
+        return keys
     }
 
     /// Haltung zum Zeitpunkt `time` in Sekunden.
@@ -237,7 +260,7 @@ enum MotionLibrary {
     }
 
     /// Seitenlage auf der rechten Seite, Blick nach vorn (+z), Kopf bei +y in Körperrichtung −x.
-    static func sideLying(_ y: Double = 0.17, _ change: (inout Pose) -> Void = { _ in }) -> Pose {
+    static func sideLying(_ y: Double = 0.215, _ change: (inout Pose) -> Void = { _ in }) -> Pose {
         var p = Pose()
         p.hip = Vec3(0.1, y, 0)
         p.pelvis = Angles(0, roll: 90)
