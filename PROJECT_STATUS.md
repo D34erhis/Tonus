@@ -7,8 +7,8 @@ Stand: 23. Dezember 2026. Diese Datei reicht, um das Projekt in einer neuen Sitz
 Die App ist vollständig programmiert. **Sie wurde noch nie mit Xcode gebaut und lief noch auf keinem iPhone und in keinem
 Simulator**, weil kein Mac verfügbar war. Alles für den Bau auf GitHub-Läufern liegt bereit.
 
-**Einziger offener Schritt, der den Besitzer braucht:** ein öffentliches GitHub-Repository, in das dieses Projekt
-hochgeladen werden darf (öffentlich, weil Mac-Läufer dort kostenlos sind).
+Das Projekt liegt in einem öffentlichen GitHub-Repository, weil Mac-Läufer dort kostenlos sind. Der Bau läuft dort bei
+jedem Hochladen nach `main`.
 
 ## Geprüft und nicht geprüft
 
@@ -27,12 +27,11 @@ hochgeladen werden darf (öffentlich, weil Mac-Läufer dort kostenlos sind).
 
 ## Nächste Schritte
 
-1. Repository verbinden, `git push` nach `main`. Der Ablauf `.github/workflows/ios-build.yml` startet von selbst.
-2. Fehler aus `xcodebuild.log` beheben, bis alle drei Aufgaben grün sind. Wahrscheinlichste Stellen: abweichende
+1. Fehler aus `xcodebuild.log` beheben, bis alle drei Aufgaben grün sind. Wahrscheinlichste Stellen: abweichende
    Signaturen von HealthKit, Charts, Vision, ActivityKit; Bindung der Unit-Tests an die App.
-3. Screenshots aus dem Artefakt *simulator-ergebnisse* ansehen und die Gestaltung am echten Bild nachziehen.
-4. `INFO Vision kennt …` im Testprotokoll lesen und `tools/build_photo_labels.py` um passende Begriffe ergänzen.
-5. IPA installieren und auf dem iPhone durchgehen: Barcode, Foto, Nährwerttabelle, Health, Pausenmitteilung,
+2. Screenshots aus dem Artefakt *simulator-ergebnisse* ansehen und die Gestaltung am echten Bild nachziehen.
+3. `INFO Vision kennt …` im Testprotokoll lesen und `tools/build_photo_labels.py` um passende Begriffe ergänzen.
+4. IPA installieren und auf dem iPhone durchgehen: Barcode, Foto, Nährwerttabelle, Health, Pausenmitteilung,
    Live-Aktivität, App-Sperre, Abgleich.
 
 ## Entscheidungen

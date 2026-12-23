@@ -1,6 +1,6 @@
 # Spezifikation kuratierte Lebensmittel (App „Tonus“)
 
-Quelle: `/home/claude/work/bls_full.csv` (Bundeslebensmittelschlüssel 4.0, 7.140 Zeilen, Spalten: BLS Code, Lebensmittelbezeichnung, Food name, dann Nährstoffe je 100 g). Mit Python (csv) durchsuchen, nie komplett ausgeben.
+Quelle: `bls_full.csv` (Bundeslebensmittelschlüssel 4.0, 7.140 Zeilen, Spalten: BLS Code, Lebensmittelbezeichnung, Food name, dann Nährstoffe je 100 g). Mit Python (csv) durchsuchen, nie komplett ausgeben.
 
 Ziel: Wer in der App „Apfel“, „Ei“, „Haferflocken“ oder „Döner“ eintippt, bekommt sofort den passenden Alltagsnamen mit sinnvollen Portionen.
 

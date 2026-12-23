@@ -1,6 +1,6 @@
 # Spezifikation Übungstexte (App „Tonus“)
 
-Stammdaten aller Übungen: `/home/claude/Tonus/tools/data/exercises_meta.txt` (Spaltenerklärung im Kopf). Du schreibst nur die Texte.
+Stammdaten aller Übungen: `tools/data/exercises_meta.txt` (Spaltenerklärung im Kopf). Du schreibst nur die Texte.
 
 ## Ausgabe: JSON-Objekt, Schlüssel = Übungs-ID
 ```json
