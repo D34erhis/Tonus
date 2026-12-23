@@ -50,7 +50,7 @@ struct TrainingSettingsView: View {
             } header: { Text("Langhantel") }
         }
         .alert("Mitteilungen sind ausgeschaltet", isPresented: $showsDenied) {
-            if let url = URL(string: UIApplication.openSettingsURLString) { Link("Einstellungen öffnen", destination: url) }
+            Button("Einstellungen öffnen") { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } }
             Button("OK", role: .cancel) {}
         } message: { Text("Erlaube Mitteilungen für Tonus in den iPhone-Einstellungen.") }
     }

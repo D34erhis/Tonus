@@ -1,6 +1,7 @@
 import CommonCrypto
 import CryptoKit
 import Foundation
+import Security
 
 enum BackupCryptoError: LocalizedError {
     case wrongPassword, damaged

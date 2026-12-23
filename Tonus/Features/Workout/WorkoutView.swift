@@ -29,7 +29,7 @@ struct WorkoutView: View {
             .animation(.snappy(duration: 0.25), value: workout.index)
             .safeAreaInset(edge: .top, spacing: 0) { WorkoutSegments(workout: workout).padding(.horizontal, Space.page).padding(.vertical, 8).background(Palette.background) }
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbar }
+            .toolbar { toolbarItems }
             .toolbarBackground(Palette.background, for: .navigationBar)
             .navigationDestination(isPresented: $showsSummary) { WorkoutSummaryView(workout: workout) }
         }
@@ -46,7 +46,7 @@ struct WorkoutView: View {
     }
 
     @ToolbarContentBuilder
-    private var toolbar: some ToolbarContent {
+    private var toolbarItems: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
             Button { app.showsWorkout = false } label: { Image(systemName: "chevron.down").fontWeight(.semibold) }
                 .accessibilityLabel("Training minimieren")

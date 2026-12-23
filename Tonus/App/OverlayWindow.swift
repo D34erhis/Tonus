@@ -1,3 +1,4 @@
+import Accessibility
 import SwiftUI
 import TonusCore
 import UIKit

@@ -123,7 +123,7 @@ struct OnboardingView: View {
 
     private func go(_ direction: Int) {
         guard let next = Step(rawValue: step.rawValue + direction) else { return }
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        Keyboard.dismiss()
         if next == .plan { plan = app.generator.makePlan(PlanRequest(profile: profile, seed: UInt64.random(in: 1 ... 100_000))) }
         if direction > 0 { Haptics.plate() } else { Haptics.tap() }
         isForward = direction > 0

@@ -161,8 +161,14 @@ struct FlowLayout: Layout {
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let rows = arrange(width: proposal.width ?? .infinity, subviews: subviews)
-        let width = rows.map { row in row.items.reduce(0) { $0 + $1.size.width } + spacing * CGFloat(max(0, row.items.count - 1)) }.max() ?? 0
-        return CGSize(width: min(width, proposal.width ?? width), height: rows.last.map { $0.y + $0.height } ?? 0)
+        var widest: CGFloat = 0
+        for row in rows {
+            var width = spacing * CGFloat(max(0, row.items.count - 1))
+            for item in row.items { width += item.size.width }
+            widest = max(widest, width)
+        }
+        let height: CGFloat = rows.last.map { $0.y + $0.height } ?? 0
+        return CGSize(width: min(widest, proposal.width ?? widest), height: height)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
@@ -311,6 +317,15 @@ struct NumberField: View {
 
     static func parse(_ text: String) -> Double? {
         Double(text.replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces)).flatMap { $0.isFinite && $0 >= 0 ? $0 : nil }
+    }
+}
+
+@MainActor
+enum Keyboard {
+    static func dismiss() {
+        #if canImport(ObjectiveC)
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        #endif
     }
 }
 

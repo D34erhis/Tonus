@@ -34,7 +34,6 @@ final class NutritionStore {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.httpShouldSetCookies = false
         configuration.httpCookieAcceptPolicy = .never
-        configuration.waitsForConnectivity = false
         return URLSession(configuration: configuration)
     }()
 

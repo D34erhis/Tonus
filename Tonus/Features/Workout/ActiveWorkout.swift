@@ -96,9 +96,12 @@ final class ActiveWorkout {
 
     // MARK: Sätze
 
+    /// Arbeitet auf einer Kopie, damit `work` dabei andere Werte dieses Objekts lesen darf.
     private func change(_ work: (inout WorkoutLog) -> Void) {
-        work(&log)
-        app.saveProgress(log)
+        var copy = log
+        work(&copy)
+        log = copy
+        app.saveProgress(copy)
     }
 
     /// Ändert einen Satz. Ein neues Gewicht gilt auch für die folgenden, noch offenen Sätze.
