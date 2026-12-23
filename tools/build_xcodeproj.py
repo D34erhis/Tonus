@@ -65,7 +65,8 @@ APP = PLATFORM | {
     "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
     "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
     "CODE_SIGN_ENTITLEMENTS": "Support/Tonus.entitlements",
-    "ENABLE_PREVIEWS": "YES",
+    # Der App-Code bleibt in der App selbst, damit sich die Unit-Tests direkt an sie binden können.
+    "ENABLE_DEBUG_DYLIB": "NO",
     "GENERATE_INFOPLIST_FILE": "YES",
     "INFOPLIST_FILE": "Support/Info.plist",
     "INFOPLIST_KEY_CFBundleDisplayName": "Tonus",
@@ -86,6 +87,13 @@ WIDGETS = PLATFORM | {
     "PRODUCT_BUNDLE_IDENTIFIER": "de.tonus.app.widgets",
     "PRODUCT_NAME": '"$(TARGET_NAME)"',
     "SKIP_INSTALL": "YES",
+}
+TESTS = PLATFORM | {
+    "BUNDLE_LOADER": '"$(TEST_HOST)"',
+    "GENERATE_INFOPLIST_FILE": "YES",
+    "PRODUCT_BUNDLE_IDENTIFIER": "de.tonus.app.tests",
+    "PRODUCT_NAME": '"$(TARGET_NAME)"',
+    "TEST_HOST": '"$(BUILT_PRODUCTS_DIR)/Tonus.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tonus"',
 }
 UITESTS = PLATFORM | {
     "GENERATE_INFOPLIST_FILE": "YES",
@@ -132,11 +140,12 @@ def section(name, body):
 
 def main():
     widget_proxy, widget_dependency = dependency("Tonus", "TonusWidgets")
-    test_proxy, test_dependency = dependency("TonusUITests", "Tonus")
-    products = [("Tonus", "Tonus.app", "wrapper.application"), ("TonusWidgets", "TonusWidgets.appex", '"wrapper.app-extension"'), ("TonusUITests", "TonusUITests.xctest", "wrapper.cfbundle")]
+    test_proxy, test_dependency = dependency("TonusTests", "Tonus")
+    ui_proxy, ui_dependency = dependency("TonusUITests", "Tonus")
+    products = [("Tonus", "Tonus.app", "wrapper.application"), ("TonusWidgets", "TonusWidgets.appex", '"wrapper.app-extension"'), ("TonusTests", "TonusTests.xctest", "wrapper.cfbundle"), ("TonusUITests", "TonusUITests.xctest", "wrapper.cfbundle")]
     support = [("Info.plist", "text.plist.xml"), ("Widgets-Info.plist", "text.plist.xml"), ("Tonus.entitlements", "text.plist.entitlements")]
     data = ["foods.sqlite", "products.sqlite"]
-    folders = ["Tonus", "Shared", "TonusWidgets", "TonusUITests"]
+    folders = ["Tonus", "Shared", "TonusWidgets", "TonusTests", "TonusUITests"]
 
     files = "".join(f"\t\t{ref(n + '.product', p)} = {{isa = PBXFileReference; explicitFileType = {t}; includeInIndex = 0; path = {p}; sourceTree = BUILT_PRODUCTS_DIR; }};\n" for n, p, t in products)
     files += "".join(f"\t\t{ref(f, f)} = {{isa = PBXFileReference; lastKnownFileType = {t}; path = \"{f}\"; sourceTree = \"<group>\"; }};\n" for f, t in support)
@@ -165,31 +174,33 @@ def main():
     targets = target("Tonus", "Tonus.app", "com.apple.product-type.application", ["Tonus", "Shared"], [ref("Tonus.embed", "Embed Foundation Extensions")],
                      [ref("Tonus.TonusWidgets.dependency", "PBXTargetDependency")], [ref("core.product", "TonusCore")])
     targets += target("TonusWidgets", "TonusWidgets.appex", "com.apple.product-type.app-extension", ["TonusWidgets", "Shared"])
+    # Nur Modul und Reihenfolge, nicht gelinkt: Die Tests benutzen den Kern aus der App.
+    targets += target("TonusTests", "TonusTests.xctest", "com.apple.product-type.bundle.unit-test", ["TonusTests"], dependencies=[ref("TonusTests.Tonus.dependency", "PBXTargetDependency")], packages=[ref("core.product.tests", "TonusCore")])
     targets += target("TonusUITests", "TonusUITests.xctest", "com.apple.product-type.bundle.ui-testing", ["TonusUITests"], dependencies=[ref("TonusUITests.Tonus.dependency", "PBXTargetDependency")])
 
-    names = ["Tonus", "TonusWidgets", "TonusUITests"]
-    attributes = "".join(f"\t\t\t\t\t{uid(n + '.target')} = {{\n\t\t\t\t\t\tCreatedOnToolsVersion = 16.0;\n" + (f"\t\t\t\t\t\tTestTargetID = {uid('Tonus.target')};\n" if n == "TonusUITests" else "") + "\t\t\t\t\t};\n" for n in names)
+    names = ["Tonus", "TonusWidgets", "TonusTests", "TonusUITests"]
+    attributes = "".join(f"\t\t\t\t\t{uid(n + '.target')} = {{\n\t\t\t\t\t\tCreatedOnToolsVersion = 16.0;\n" + (f"\t\t\t\t\t\tTestTargetID = {uid('Tonus.target')};\n" if n.endswith("Tests") else "") + "\t\t\t\t\t};\n" for n in names)
     project = (f"\t\t{ref('project', 'Project object')} = {{\n\t\t\tisa = PBXProject;\n\t\t\tattributes = {{\n\t\t\t\tBuildIndependentTargetsInParallel = 1;\n\t\t\t\tLastSwiftUpdateCheck = 1600;\n\t\t\t\tLastUpgradeCheck = 1600;\n"
                f"\t\t\t\tTargetAttributes = {{\n{attributes}\t\t\t\t}};\n\t\t\t}};\n\t\t\tbuildConfigurationList = {ref('project.configs', 'Build configuration list for PBXProject \"Tonus\"')};\n\t\t\tdevelopmentRegion = de;\n\t\t\thasScannedForEncodings = 0;\n"
                f"\t\t\tknownRegions = (\n\t\t\t\tde,\n\t\t\t\tBase,\n\t\t\t);\n\t\t\tmainGroup = {uid('main')};\n\t\t\tminimizedProjectReferenceProxies = 1;\n"
                f"\t\t\tpackageReferences = (\n\t\t\t\t{ref('core.package', 'XCLocalSwiftPackageReference \"Packages/TonusCore\"')},\n\t\t\t);\n\t\t\tpreferredProjectObjectVersion = 77;\n\t\t\tproductRefGroup = {ref('productsGroup', 'Products')};\n"
                f"\t\t\tprojectDirPath = \"\";\n\t\t\tprojectRoot = \"\";\n\t\t\ttargets = (\n" + "".join(f"\t\t\t\t{ref(n + '.target', n)},\n" for n in names) + "\t\t\t);\n\t\t};\n")
 
-    resources = phase("Tonus", "Resources", [ref(f + ".build", f + " in Resources") for f in data]) + phase("TonusWidgets", "Resources") + phase("TonusUITests", "Resources")
-    frameworks = phase("Tonus", "Frameworks", [ref("core.build", "TonusCore in Frameworks")]) + phase("TonusWidgets", "Frameworks") + phase("TonusUITests", "Frameworks")
+    resources = phase("Tonus", "Resources", [ref(f + ".build", f + " in Resources") for f in data]) + "".join(phase(n, "Resources") for n in names[1:])
+    frameworks = phase("Tonus", "Frameworks", [ref("core.build", "TonusCore in Frameworks")]) + "".join(phase(n, "Frameworks") for n in names[1:])
     configs = config("project", "Debug", COMMON | DEBUG) + config("project", "Release", COMMON | RELEASE)
-    for name, settings in (("Tonus", APP), ("TonusWidgets", WIDGETS), ("TonusUITests", UITESTS)):
+    for name, settings in (("Tonus", APP), ("TonusWidgets", WIDGETS), ("TonusTests", TESTS), ("TonusUITests", UITESTS)):
         configs += config(name, "Debug", settings) + config(name, "Release", settings)
     lists = config_list("project", 'PBXProject "Tonus"') + "".join(config_list(n, n) for n in names)
 
     text = "// !$*UTF8*$!\n{\n\tarchiveVersion = 1;\n\tclasses = {\n\t};\n\tobjectVersion = 77;\n\tobjects = {\n\n"
-    text += section("PBXBuildFile", builds) + section("PBXContainerItemProxy", widget_proxy + test_proxy) + section("PBXCopyFilesBuildPhase", embed)
+    text += section("PBXBuildFile", builds) + section("PBXContainerItemProxy", widget_proxy + test_proxy + ui_proxy) + section("PBXCopyFilesBuildPhase", embed)
     text += section("PBXFileReference", files) + section("PBXFileSystemSynchronizedRootGroup", synchronized) + section("PBXFrameworksBuildPhase", frameworks)
     text += section("PBXGroup", groups) + section("PBXNativeTarget", targets) + section("PBXProject", project) + section("PBXResourcesBuildPhase", resources)
-    text += section("PBXSourcesBuildPhase", "".join(phase(n, "Sources") for n in names)) + section("PBXTargetDependency", widget_dependency + test_dependency)
+    text += section("PBXSourcesBuildPhase", "".join(phase(n, "Sources") for n in names)) + section("PBXTargetDependency", widget_dependency + test_dependency + ui_dependency)
     text += section("XCBuildConfiguration", configs) + section("XCConfigurationList", lists)
     text += section("XCLocalSwiftPackageReference", f"\t\t{ref('core.package', 'XCLocalSwiftPackageReference \"Packages/TonusCore\"')} = {{\n\t\t\tisa = XCLocalSwiftPackageReference;\n\t\t\trelativePath = Packages/TonusCore;\n\t\t}};\n")
-    text += section("XCSwiftPackageProductDependency", f"\t\t{ref('core.product', 'TonusCore')} = {{\n\t\t\tisa = XCSwiftPackageProductDependency;\n\t\t\tproductName = TonusCore;\n\t\t}};\n")
+    text += section("XCSwiftPackageProductDependency", "".join(f"\t\t{ref(n, 'TonusCore')} = {{\n\t\t\tisa = XCSwiftPackageProductDependency;\n\t\t\tproductName = TonusCore;\n\t\t}};\n" for n in ("core.product", "core.product.tests")))
     text += f"\t}};\n\trootObject = {ref('project', 'Project object')};\n}}\n"
     PROJECT.mkdir(exist_ok=True)
     (PROJECT / "project.pbxproj").write_text(text)
@@ -210,6 +221,9 @@ def main():
    </BuildAction>
    <TestAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv = "YES">
       <Testables>
+         <TestableReference skipped = "NO">
+            {buildable("TonusTests", "TonusTests.xctest")}
+         </TestableReference>
          <TestableReference skipped = "NO">
             {buildable("TonusUITests", "TonusUITests.xctest")}
          </TestableReference>

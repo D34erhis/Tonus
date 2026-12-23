@@ -10,6 +10,9 @@
    <TestAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv = "YES">
       <Testables>
          <TestableReference skipped = "NO">
+            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "9E2C96097D42084FA5FEB8D8" BuildableName = "TonusTests.xctest" BlueprintName = "TonusTests" ReferencedContainer = "container:Tonus.xcodeproj"></BuildableReference>
+         </TestableReference>
+         <TestableReference skipped = "NO">
             <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "09F78E659E2E4545AE04F693" BuildableName = "TonusUITests.xctest" BlueprintName = "TonusUITests" ReferencedContainer = "container:Tonus.xcodeproj"></BuildableReference>
          </TestableReference>
          <TestableReference skipped = "NO">
