@@ -74,6 +74,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
 public struct LocalState: Codable, Equatable, Sendable {
     public var healthConnected = false
     public var writesWorkouts = false
+    /// Schritte vom Bewegungssensor statt aus Apple Health.
+    public var usesStepSensor: Bool?
     public var appLock = false
     public var syncBookmark: Data?
     public var syncFolderName: String?

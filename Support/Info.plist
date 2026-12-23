@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Zum Scannen von Barcodes und zum Fotografieren von Mahlzeiten oder Nährwerttabellen. Bilder bleiben auf dem iPhone.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Zum Entsperren von Tonus, wenn du die App-Sperre einschaltest.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Tonus zeigt Schritte, Strecke, aktive Minuten, aktive Energie, Puls, Schlaf und Trainings an und berücksichtigt Schlaf bei der Tagesform. Die Werte werden nicht gespeichert und nicht weitergegeben.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Tonus sichert abgeschlossene Trainings mit Beginn und Ende in Apple Health, wenn du das einschaltest.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Tonus kann Schritte und Strecke direkt vom Bewegungssensor lesen, falls Apple Health nicht verfügbar ist.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+</dict>
+</plist>

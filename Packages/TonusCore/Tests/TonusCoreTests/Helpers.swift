@@ -28,6 +28,6 @@ func makeWorkout(_ daysAgo: Int, _ exercises: [(String, [(Double?, Int, Int?)])]
 /// Lebensmitteldatenbanken aus dem App-Ordner.
 let catalog: FoodCatalog = {
     let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-    let data = root.appendingPathComponent("Tonus/Resources/Data")
+    let data = root.appendingPathComponent("Data")
     return try! FoodCatalog(foodsPath: data.appendingPathComponent("foods.sqlite").path, productsPath: data.appendingPathComponent("products.sqlite").path)
 }()

@@ -1,0 +1,577 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		203A05E070A2775789E915D3 /* TonusCore in Frameworks */ = {isa = PBXBuildFile; productRef = 002D5D68A30556A1A0BFD543 /* TonusCore */; };
+		5C672104E54EAF7A3AB07494 /* TonusWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DF2128D8A7B7706C06577A65 /* TonusWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EC33D7873336E43F5DF19639 /* foods.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = 2971B152C14151230B855FAA /* foods.sqlite */; };
+		A12BE02EAF1448A33832A581 /* products.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = EFD5002945F1F42175AD76E2 /* products.sqlite */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E44DB55DD0C1A0B7B7219DFC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7918E31B8D43E9FAC85A1D29 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 010CB74A972D6E99647CA22F;
+			remoteInfo = TonusWidgets;
+		};
+		8841C4425D4354A5AEDE48A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7918E31B8D43E9FAC85A1D29 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 611773B2C642C304BFEB2FDF;
+			remoteInfo = Tonus;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		EF36779ED119625A4E99DF18 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5C672104E54EAF7A3AB07494 /* TonusWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		5075FC4F362E2C7A9A029773 /* Tonus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tonus.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF2128D8A7B7706C06577A65 /* TonusWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TonusWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1F58E0C0A54571AC443D5C5 /* TonusUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TonusUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		786B3F7D087B44721F4A2058 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		233BBCC89DC8BF85199641E2 /* Widgets-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Widgets-Info.plist"; sourceTree = "<group>"; };
+		9ECAC369B1316FFB302E408A /* Tonus.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Tonus.entitlements"; sourceTree = "<group>"; };
+		2971B152C14151230B855FAA /* foods.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = foods.sqlite; sourceTree = "<group>"; };
+		EFD5002945F1F42175AD76E2 /* products.sqlite */ = {isa = PBXFileReference; lastKnownFileType = file; path = products.sqlite; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		B74AFC128A932057B7DC72EF /* Tonus */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tonus;
+			sourceTree = "<group>";
+		};
+		7E8217C347EF9D88A8D60F46 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		C757668A5037601263AF8F8E /* TonusWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TonusWidgets;
+			sourceTree = "<group>";
+		};
+		E988665EDF812812B99E330B /* TonusUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TonusUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0333D73E02A5793C1A5D707C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				203A05E070A2775789E915D3 /* TonusCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A628AFFE1192F0AC0B1FB96 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0B188FE20DBD3345163D3E66 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		07BE0CE9E769F875F5F86E0B = {
+			isa = PBXGroup;
+			children = (
+				B74AFC128A932057B7DC72EF /* Tonus */,
+				7E8217C347EF9D88A8D60F46 /* Shared */,
+				C757668A5037601263AF8F8E /* TonusWidgets */,
+				E988665EDF812812B99E330B /* TonusUITests */,
+				57D3EA0E457A005E857FF492 /* Data */,
+				6B536301CEBDE6BC16818453 /* Support */,
+				E3ADB0DAC22CC8A941B87E22 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		57D3EA0E457A005E857FF492 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				2971B152C14151230B855FAA /* foods.sqlite */,
+				EFD5002945F1F42175AD76E2 /* products.sqlite */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		6B536301CEBDE6BC16818453 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				786B3F7D087B44721F4A2058 /* Info.plist */,
+				233BBCC89DC8BF85199641E2 /* Widgets-Info.plist */,
+				9ECAC369B1316FFB302E408A /* Tonus.entitlements */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		E3ADB0DAC22CC8A941B87E22 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5075FC4F362E2C7A9A029773 /* Tonus.app */,
+				DF2128D8A7B7706C06577A65 /* TonusWidgets.appex */,
+				D1F58E0C0A54571AC443D5C5 /* TonusUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		611773B2C642C304BFEB2FDF /* Tonus */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF7149E59040DC988902D9E7 /* Build configuration list for Tonus */;
+			buildPhases = (
+				1BECAB4E566B2D1EA5FEFC5D /* Sources */,
+				0333D73E02A5793C1A5D707C /* Frameworks */,
+				058EF8DD2BC0D9D821F721C1 /* Resources */,
+				EF36779ED119625A4E99DF18 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FC16A2627DB6FA1D79B73FEF /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B74AFC128A932057B7DC72EF /* Tonus */,
+				7E8217C347EF9D88A8D60F46 /* Shared */,
+			);
+			name = Tonus;
+			packageProductDependencies = (
+				002D5D68A30556A1A0BFD543 /* TonusCore */,
+			);
+			productName = Tonus;
+			productReference = 5075FC4F362E2C7A9A029773 /* Tonus.app */;
+			productType = "com.apple.product-type.application";
+		};
+		010CB74A972D6E99647CA22F /* TonusWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A57263665568BF162FCC1F31 /* Build configuration list for TonusWidgets */;
+			buildPhases = (
+				18E44BF654412895DA2DA07E /* Sources */,
+				5A628AFFE1192F0AC0B1FB96 /* Frameworks */,
+				C7E22D3EF820B7286368CE53 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C757668A5037601263AF8F8E /* TonusWidgets */,
+				7E8217C347EF9D88A8D60F46 /* Shared */,
+			);
+			name = TonusWidgets;
+			packageProductDependencies = (
+			);
+			productName = TonusWidgets;
+			productReference = DF2128D8A7B7706C06577A65 /* TonusWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		09F78E659E2E4545AE04F693 /* TonusUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1200B090FA54E907F0D542B3 /* Build configuration list for TonusUITests */;
+			buildPhases = (
+				06878DC0AFDC5354543C3899 /* Sources */,
+				0B188FE20DBD3345163D3E66 /* Frameworks */,
+				7BF95FE46B734C0E83880D69 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				02DE6F4608FC7799C64F1F22 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E988665EDF812812B99E330B /* TonusUITests */,
+			);
+			name = TonusUITests;
+			packageProductDependencies = (
+			);
+			productName = TonusUITests;
+			productReference = D1F58E0C0A54571AC443D5C5 /* TonusUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7918E31B8D43E9FAC85A1D29 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					611773B2C642C304BFEB2FDF = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					010CB74A972D6E99647CA22F = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					09F78E659E2E4545AE04F693 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 611773B2C642C304BFEB2FDF;
+					};
+				};
+			};
+			buildConfigurationList = 7D24D74F73AC186A9810B87B /* Build configuration list for PBXProject "Tonus" */;
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				Base,
+			);
+			mainGroup = 07BE0CE9E769F875F5F86E0B;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8AED44BDC1A48C8FCB018124 /* XCLocalSwiftPackageReference "Packages/TonusCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E3ADB0DAC22CC8A941B87E22 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				611773B2C642C304BFEB2FDF /* Tonus */,
+				010CB74A972D6E99647CA22F /* TonusWidgets */,
+				09F78E659E2E4545AE04F693 /* TonusUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		058EF8DD2BC0D9D821F721C1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EC33D7873336E43F5DF19639 /* foods.sqlite in Resources */,
+				A12BE02EAF1448A33832A581 /* products.sqlite in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C7E22D3EF820B7286368CE53 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7BF95FE46B734C0E83880D69 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1BECAB4E566B2D1EA5FEFC5D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		18E44BF654412895DA2DA07E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		06878DC0AFDC5354543C3899 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FC16A2627DB6FA1D79B73FEF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 010CB74A972D6E99647CA22F /* TonusWidgets */;
+			targetProxy = E44DB55DD0C1A0B7B7219DFC /* PBXContainerItemProxy */;
+		};
+		02DE6F4608FC7799C64F1F22 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 611773B2C642C304BFEB2FDF /* Tonus */;
+			targetProxy = 8841C4425D4354A5AEDE48A9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A6619C07E47794E24F38927E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4C97D1F00C716D01F4117295 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CC925B6B545B160E45FFA376 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Support/Tonus.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Support/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Tonus;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonus.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+			};
+			name = Debug;
+		};
+		DAC2E75D210DCD48D3636C37 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Support/Tonus.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Support/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Tonus;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonus.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+			};
+			name = Release;
+		};
+		4943BBE5624C2E4EC93A1B6C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Tonus;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonus.app.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+			};
+			name = Debug;
+		};
+		479B1007775D301A29A8227B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Support/Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Tonus;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonus.app.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+			};
+			name = Release;
+		};
+		CA58E216AF3082F2BD633585 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonus.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TEST_TARGET_NAME = Tonus;
+			};
+			name = Debug;
+		};
+		51858AD1EC1CBF8B47FA9433 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonus.app.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TEST_TARGET_NAME = Tonus;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7D24D74F73AC186A9810B87B /* Build configuration list for PBXProject "Tonus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A6619C07E47794E24F38927E /* Debug */,
+				4C97D1F00C716D01F4117295 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FF7149E59040DC988902D9E7 /* Build configuration list for Tonus */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC925B6B545B160E45FFA376 /* Debug */,
+				DAC2E75D210DCD48D3636C37 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A57263665568BF162FCC1F31 /* Build configuration list for TonusWidgets */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4943BBE5624C2E4EC93A1B6C /* Debug */,
+				479B1007775D301A29A8227B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1200B090FA54E907F0D542B3 /* Build configuration list for TonusUITests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA58E216AF3082F2BD633585 /* Debug */,
+				51858AD1EC1CBF8B47FA9433 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		8AED44BDC1A48C8FCB018124 /* XCLocalSwiftPackageReference "Packages/TonusCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/TonusCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		002D5D68A30556A1A0BFD543 /* TonusCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TonusCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+	};
+	rootObject = 7918E31B8D43E9FAC85A1D29 /* Project object */;
+}
