@@ -209,6 +209,7 @@ final class ActiveWorkout {
     func removeExercise(at position: Int) {
         guard log.exercises.indices.contains(position) else { return }
         change { $0.exercises.remove(at: position) }
+        guard !isWarmup else { return }
         index = min(max(0, position < index ? index - 1 : index), max(0, log.exercises.count - 1))
         updateActivity()
     }

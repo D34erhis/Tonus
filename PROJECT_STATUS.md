@@ -18,6 +18,7 @@ hochgeladen werden darf (öffentlich, weil Mac-Läufer dort kostenlos sind).
 | App-Schicht: Training mitschreiben, Tagebuch, Vorschläge, Löschen, Wiederherstellen | `swift test` in `tools/Vorschau`, Apple-Bibliotheken nachgebildet | 18 Tests, 0 Fehler |
 | Syntax und Typen aller App- und Widget-Dateien | Übersetzt gegen selbst geschriebene Signaturen | keine Fehler, **ersetzt Xcode nicht** |
 | Aussehen aller 36 Bildschirme, hell und dunkel | mit eigener Nachbildung gezeichnet und durchgesehen | in Ordnung, **keine echten Screenshots** |
+| Rechenzeit | Messung unter Linux (Release): Übungsfigur 0,1 ms je Bild, Lebensmittelsuche 12 bis 46 ms, Datenbank öffnen 70 ms | reicht rechnerisch für 60 Bilder pro Sekunde, **auf dem iPhone nicht gemessen** |
 | Projektdatei | mit einem Parser gelesen, alle Verweise vorhanden | in Ordnung, nie in Xcode geöffnet |
 | Bau mit Xcode, Simulator, Oberflächentests (7), Tests für Verschlüsselung und Bildbegriffe | – | **noch nicht gelaufen** |
 | Kamera, Barcode, Fotoerkennung, Texterkennung, Apple Health, Bewegungssensor, Mitteilungen, Live-Aktivität, Face ID, iCloud-Ordner | – | **nur auf dem iPhone prüfbar, noch nicht gelaufen** |
