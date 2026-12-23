@@ -5,3 +5,7 @@ xcuserdata/
 .DS_Store
 build/
 Package.resolved
+node_modules/
+tools/Vorschau/Werkzeug/fonts/
+tools/Vorschau/Werkzeug/out/
+tools/Vorschau/Werkzeug/bogen.png

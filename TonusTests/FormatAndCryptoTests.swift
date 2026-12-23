@@ -24,6 +24,19 @@ final class SetTextTests: XCTestCase {
 }
 
 #if os(iOS)
+import Vision
+
+/// Die Fotoerkennung ordnet Begriffe von Apple den Lebensmitteln zu. Hier zeigt sich, ob es sie wirklich gibt.
+final class PhotoLabelTests: XCTestCase {
+    func testMappedLabelsExistInVision() throws {
+        let known = Set(try VNClassifyImageRequest().supportedIdentifiers())
+        let mapped = try PhotoFoodMapper.bundled().labels
+        let missing = mapped.subtracting(known).sorted()
+        print("INFO Vision kennt \(known.count) Begriffe, \(mapped.count - missing.count) von \(mapped.count) zugeordneten sind dabei. Unbekannt: \(missing.joined(separator: ", "))")
+        XCTAssertGreaterThan(Double(mapped.count - missing.count), Double(mapped.count) * 0.6)
+    }
+}
+
 /// Braucht CommonCrypto und läuft deshalb nur im Simulator oder auf dem iPhone.
 final class BackupCryptoTests: XCTestCase {
     private let secret = Data("{\"plan\":\"Ganzkörper\"}".utf8)

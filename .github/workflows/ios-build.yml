@@ -1,0 +1,252 @@
+name: iOS-Build
+
+# 1. Tests des Kerns und der App-Schicht auf Linux (schnell, ohne Mac).
+# 2. App bauen, Unit- und Oberflächentests im iPhone-15-Simulator, Screenshots hell und dunkel.
+# 3. IPA für das iPhone. Sie ist nicht mit einem Zertifikat signiert; das übernimmt Sideloadly
+#    oder AltStore mit deiner eigenen, kostenlosen Apple-ID.
+# In öffentlichen Repos sind alle Läufer kostenlos. In privaten zählt ein Mac-Lauf ein Vielfaches,
+# deshalb startet der Simulator dort nur von Hand (workflow_dispatch mit „simulator“).
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+    inputs:
+      simulator:
+        description: 'Tests und Screenshots im Simulator (nur in privaten Repos nötig, öffentliche testen immer)'
+        type: boolean
+        default: false
+      runner:
+        description: 'macOS-Läufer (bei Engpässen auf den anderen wechseln)'
+        type: choice
+        options:
+          - macos-15-intel
+          - macos-latest
+        default: macos-15-intel
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Tests ohne Mac
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container: swift:6.2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: SQLite installieren
+        run: apt-get -qq update && apt-get -qq install -y libsqlite3-dev
+
+      - name: Kern (Coach, Ernährung, Statistik, Datenbank)
+        working-directory: Packages/TonusCore
+        run: |
+          swift --version
+          swift test
+
+      - name: App-Schicht mit nachgebildeten Apple-Bibliotheken
+        working-directory: tools/Vorschau
+        run: swift test
+
+  simulator:
+    name: Bauen und im iPhone-15-Simulator testen
+    if: ${{ inputs.simulator == true || github.event.repository.private == false }}
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Neueste stabile Xcode-Version wählen
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -viE 'beta|release_candidate|_rc' | sort -V | tail -1)
+          [ -z "$XCODE" ] && XCODE=/Applications/Xcode.app
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: iPhone-15-Simulator anlegen
+        id: simulator
+        run: |
+          RUNTIME=$(xcrun simctl list runtimes available -j | python3 -c '
+          import json, sys
+          runtimes = [r for r in json.load(sys.stdin)["runtimes"] if r.get("name", "").startswith("iOS")]
+          runtimes.sort(key=lambda r: [int(p) for p in r["version"].split(".") if p.isdigit()])
+          print(runtimes[-1]["identifier"] if runtimes else "")
+          ')
+          UDID=""
+          if [ -n "$RUNTIME" ]; then
+            UDID=$(xcrun simctl create "Tonus iPhone 15" com.apple.CoreSimulator.SimDeviceType.iPhone-15 "$RUNTIME" || true)
+          fi
+          if [ -z "$UDID" ]; then
+            echo "iPhone 15 nicht verfügbar, nehme das erste verfügbare iPhone."
+            UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          for runtime, devices in json.load(sys.stdin)["devices"].items():
+              if "iOS" in runtime:
+                  for device in devices:
+                      if device["name"].startswith("iPhone"):
+                          print(device["udid"]); sys.exit(0)
+          ')
+          fi
+          echo "Simulator: $UDID ($RUNTIME)"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      # Whole-Module: Der Compiler prüft alle Dateien in einem Lauf und meldet alle Fehler auf einmal.
+      - name: Bauen
+        run: |
+          mkdir -p build
+          set +e
+          xcodebuild build-for-testing \
+            -project Tonus.xcodeproj \
+            -scheme Tonus \
+            -configuration Debug \
+            -destination "id=${{ steps.simulator.outputs.udid }}" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO DEVELOPMENT_TEAM="" \
+            SWIFT_COMPILATION_MODE=wholemodule \
+            > build/xcodebuild.log 2>&1
+          STATUS=$?
+          set -e
+          grep -E "error:|warning: .*\.swift|BUILD (SUCCEEDED|FAILED)" build/xcodebuild.log | sort -u | head -200 || true
+          exit $STATUS
+
+      - name: Simulator starten
+        run: |
+          UDID="${{ steps.simulator.outputs.udid }}"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+
+      # Zuerst die Bilder: Sie zeigen auch dann den Stand, wenn später ein Test scheitert.
+      - name: Screenshots aufnehmen
+        run: |
+          UDID="${{ steps.simulator.outputs.udid }}"
+          ID=de.tonus.app
+          xcrun simctl install "$UDID" build/DerivedData/Build/Products/Debug-iphonesimulator/Tonus.app
+          mkdir -p screenshots
+
+          # Läuft die App nach dem Start noch? (Absturz = Fehler)
+          check_running() {
+            xcrun simctl spawn "$UDID" launchctl list | grep -q "$ID" || { echo "Tonus ist abgestürzt ($1)."; exit 1; }
+          }
+
+          xcrun simctl ui "$UDID" appearance light
+          sleep 8
+          xcrun simctl launch "$UDID" "$ID" -uitest
+          sleep 15
+          xcrun simctl io "$UDID" screenshot screenshots/1-einfuehrung.png
+          check_running "Einführung"
+
+          for MODE in light dark; do
+            xcrun simctl ui "$UDID" appearance $MODE
+            sleep 3
+            for TAB in today training nutrition progress; do
+              xcrun simctl terminate "$UDID" "$ID" || true
+              xcrun simctl launch "$UDID" "$ID" -uitest -uitest-data -uitest-tab "$TAB"
+              sleep 12
+              xcrun simctl io "$UDID" screenshot "screenshots/2-$TAB-$MODE.png"
+              check_running "$TAB $MODE"
+            done
+          done
+
+          xcrun simctl terminate "$UDID" "$ID" || true
+          xcrun simctl ui "$UDID" appearance light
+          sleep 4
+          xcrun simctl io "$UDID" screenshot screenshots/3-homescreen.png
+
+      - name: Unit- und Oberflächentests
+        run: |
+          set +e
+          xcodebuild test-without-building \
+            -project Tonus.xcodeproj \
+            -scheme Tonus \
+            -destination "id=${{ steps.simulator.outputs.udid }}" \
+            -derivedDataPath build/DerivedData \
+            -only-testing:TonusTests -only-testing:TonusUITests \
+            -resultBundlePath build/Tests.xcresult \
+            > build/tests.log 2>&1
+          STATUS=$?
+          set -e
+          grep -E "Test Case.*(passed|failed)|error:|Executed|TEST (SUCCEEDED|FAILED)|^INFO" build/tests.log || true
+          xcrun xcresulttool export attachments --path build/Tests.xcresult --output-path screenshots/tests || true
+          exit $STATUS
+
+      - name: Screenshots und Protokolle hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-ergebnisse
+          path: |
+            screenshots/
+            build/*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  ipa:
+    name: IPA für das iPhone
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
+    needs: linux
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Neueste stabile Xcode-Version wählen
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -viE 'beta|release_candidate|_rc' | sort -V | tail -1)
+          [ -z "$XCODE" ] && XCODE=/Applications/Xcode.app
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Archivieren (ohne Zertifikat)
+        run: |
+          mkdir -p build
+          set +e
+          xcodebuild archive \
+            -project Tonus.xcodeproj \
+            -scheme Tonus \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/Tonus.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            > build/archive.log 2>&1
+          STATUS=$?
+          set -e
+          grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" build/archive.log | sort -u || true
+          [ $STATUS -eq 0 ] && test -d build/Tonus.xcarchive/Products/Applications/Tonus.app
+
+      # Tonus.ipa trägt die gewünschte HealthKit-Berechtigung in einer Ad-hoc-Signatur, damit das
+      # Sideload-Werkzeug sie übernehmen kann. Lehnt es sie ab, hilft die Fassung ohne Apple Health.
+      - name: IPA packen
+        run: |
+          APP=build/Tonus.xcarchive/Products/Applications/Tonus.app
+          mkdir -p build/ohne/Payload build/mit/Payload
+          cp -R "$APP" build/ohne/Payload/
+          cp -R "$APP" build/mit/Payload/
+          codesign --force --sign - --timestamp=none build/mit/Payload/Tonus.app/PlugIns/TonusWidgets.appex
+          codesign --force --sign - --timestamp=none --entitlements Support/Tonus.entitlements build/mit/Payload/Tonus.app
+          codesign -d --entitlements - build/mit/Payload/Tonus.app
+          (cd build/mit && zip -qry ../Tonus.ipa Payload)
+          (cd build/ohne && zip -qry ../Tonus-ohne-Apple-Health.ipa Payload)
+          ls -la build/*.ipa
+
+      - name: IPA hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tonus-IPA
+          path: build/*.ipa
+
+      - name: Protokoll hochladen (bei Fehlern)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipa-protokoll
+          path: build/archive.log
+          if-no-files-found: ignore
+          retention-days: 14

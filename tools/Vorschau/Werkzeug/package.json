@@ -1,0 +1,11 @@
+{
+  "name": "tonus-vorschau",
+  "private": true,
+  "description": "Schriften, Zeichen und Rasterer für tools/vorschau.sh",
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "lucide-static": "^1.95.0"
+  }
+}
