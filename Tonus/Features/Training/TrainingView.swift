@@ -59,7 +59,7 @@ struct TrainingView: View {
     private var free: some View {
         Block("Ohne Plan trainieren") {
             VStack(spacing: 12) {
-                NavigationLink(value: Route.muscles) {
+                NavigationLink(value: Route.muscles()) {
                     HStack(spacing: 18) {
                         BodyMapThumbnail(muscles: [.chestMid, .chestUpper, .chestLower, .lats, .quads, .glutes], showsFibers: true).frame(height: 150)
                         VStack(alignment: .leading, spacing: 6) {

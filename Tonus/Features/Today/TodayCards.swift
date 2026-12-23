@@ -86,7 +86,7 @@ struct SessionCard: View {
                 Text("Ein Wochenplan gibt dir die Richtung vor. Oder du wählst einfach Muskeln für heute.").foregroundStyle(Palette.inkSecondary)
             }
             Button("Wochenplan erstellen", action: createPlan).buttonStyle(.primary)
-            NavigationLink("Muskeln auswählen", value: Route.muscles).buttonStyle(.secondary)
+            NavigationLink("Muskeln auswählen", value: Route.muscles()).buttonStyle(.secondary)
         }
     }
 
@@ -135,7 +135,13 @@ struct CoachCard: View {
                         Text(suggestion.text).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
                     }
                     HStack(spacing: 8) {
-                        if let title = suggestion.actionTitle { Button(title) { withAnimation(.snappy) { app.apply(suggestion) } }.buttonStyle(.secondaryCompact) }
+                        if let title = suggestion.actionTitle {
+                            if case let .openMusclePicker(muscle) = suggestion.action {
+                                NavigationLink(title, value: Route.muscles([muscle])).buttonStyle(.secondaryCompact)
+                            } else {
+                                Button(title) { withAnimation(.snappy) { app.apply(suggestion) } }.buttonStyle(.secondaryCompact)
+                            }
+                        }
                         Button("Nicht jetzt") { withAnimation(.snappy) { app.dismiss(suggestion) } }
                             .font(.subheadline).foregroundStyle(Palette.inkSecondary).frame(minHeight: 44).padding(.horizontal, 8)
                     }

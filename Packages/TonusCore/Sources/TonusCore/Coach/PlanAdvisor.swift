@@ -7,7 +7,7 @@ public enum CoachAction: Hashable, Sendable {
     case fewerDays(Int)
     case lighterWeek
     case raiseLevel(TrainingLevel)
-    case openMusclePicker
+    case openMusclePicker(Muscle)
     case logFood
     case none
 }
@@ -163,7 +163,7 @@ public struct PlanAdvisor: Sendable {
             if let muscle = neglected.first, finished.last!.day.days(until: today) <= 10 {
                 result.append(CoachSuggestion(id: "neglected.\(muscle.rawValue)", title: String(format: L("Zu kurz gekommen: %@"), muscle.title),
                                               text: L("Seit mindestens zwei Wochen hast du diesen Bereich kaum trainiert. Eine kurze Einheit bringt das Training wieder ins Gleichgewicht."),
-                                              action: .openMusclePicker, weight: 40))
+                                              action: .openMusclePicker(muscle), weight: 40))
             }
         }
         return result

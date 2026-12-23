@@ -32,6 +32,7 @@ enum Screens {
             Screen("03-heute-leer", empty, 1250) { TodayView() },
             Screen("04-training", full, 1500) { TrainingView() },
             Screen("05-muskeln", full, 960) { NavigationStack { MusclePickerView() } },
+            Screen("05-muskeln-gewaehlt", full, 960) { NavigationStack { MusclePickerView(selection: [.chestUpper, .chestMid, .chestLower, .deltFront, .biceps, .quads]) } },
             Screen("06-vorschlag", full, 1500) { NavigationStack { SessionProposalView(request: SessionRequest(muscles: [.lats, .biceps, .upperBack])) } },
             Screen("07-planbau", full, 1500) { PlanBuilderView() },
             Screen("08-plan", full, 1900) { NavigationStack { PlanView(planID: plan.id) } },

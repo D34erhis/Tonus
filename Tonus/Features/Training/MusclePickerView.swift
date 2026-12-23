@@ -55,9 +55,11 @@ struct MuscleSelector: View {
                     .foregroundStyle(Palette.ink)
                     .accessibilityLabel("Als Liste auswählen")
             }
-            if showsInfo { info }
+            if showsInfo, touched != nil || selection.isEmpty { info }
         }
         .sheet(isPresented: $showsList) { MuscleListSheet(selection: $selection) }
+        // Vorbelegte Muskeln am Rücken sollen gleich zu sehen sein.
+        .onAppear { if touched == nil, selection.bestSides == [.back] { side = .back } }
     }
 
     private var map: some View {
@@ -209,9 +211,11 @@ struct MuscleListSheet: View {
 
 /// Bildschirm: Muskeln wählen und daraus eine Einheit oder einen Wochenplan machen.
 struct MusclePickerView: View {
-    @State private var selection: Set<Muscle> = []
+    @State private var selection: Set<Muscle>
     @State private var request: SessionRequest?
     @State private var showsPlan = false
+
+    init(selection: Set<Muscle> = []) { _selection = State(initialValue: selection) }
 
     var body: some View {
         ScrollView {
