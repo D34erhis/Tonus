@@ -1,0 +1,708 @@
+{
+ "energy": {
+  "10-12": {
+   "m": [
+    1900,
+    2200,
+    2400
+   ],
+   "w": [
+    1700,
+    2000,
+    2200
+   ]
+  },
+  "13-14": {
+   "m": [
+    2300,
+    2600,
+    2900
+   ],
+   "w": [
+    1900,
+    2200,
+    2500
+   ]
+  },
+  "15-18": {
+   "m": [
+    2600,
+    3000,
+    3400
+   ],
+   "w": [
+    2000,
+    2300,
+    2600
+   ]
+  },
+  "19-24": {
+   "m": [
+    2400,
+    2800,
+    3100
+   ],
+   "w": [
+    1900,
+    2200,
+    2500
+   ]
+  },
+  "25-50": {
+   "m": [
+    2300,
+    2700,
+    3000
+   ],
+   "w": [
+    1800,
+    2100,
+    2400
+   ]
+  },
+  "51-64": {
+   "m": [
+    2200,
+    2500,
+    2800
+   ],
+   "w": [
+    1700,
+    2000,
+    2200
+   ]
+  },
+  "65+": {
+   "m": [
+    2100,
+    2500,
+    2800
+   ],
+   "w": [
+    1700,
+    1900,
+    2100
+   ]
+  }
+ },
+ "groups": {
+  "10-12": {
+   "m": {
+    "biotin": 35,
+    "calcium": 1100,
+    "chloride": 1700,
+    "chromium": [
+     20,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "folate": 240,
+    "iodine": 120,
+    "iron": 14,
+    "magnesium": 260,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 13,
+    "pantothenicAcid": 5,
+    "phosphorus": 610,
+    "potassium": 2900,
+    "proteinPerKg": 0.9,
+    "sodium": 1100,
+    "vitA": 600,
+    "vitB1": 1.0,
+    "vitB12": 3.5,
+    "vitB2": 1.1,
+    "vitB6": 1.2,
+    "vitC": 65,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 40,
+    "waterDrinks": 1170,
+    "zinc": 9
+   },
+   "w": {
+    "biotin": 35,
+    "calcium": 1100,
+    "chloride": 1700,
+    "chromium": [
+     20,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "folate": 240,
+    "iodine": 120,
+    "iron": 14,
+    "magnesium": 230,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 11,
+    "pantothenicAcid": 5,
+    "phosphorus": 610,
+    "potassium": 2900,
+    "proteinPerKg": 0.9,
+    "sodium": 1100,
+    "vitA": 600,
+    "vitB1": 0.9,
+    "vitB12": 3.5,
+    "vitB2": 1.0,
+    "vitB6": 1.2,
+    "vitC": 65,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 40,
+    "waterDrinks": 1170,
+    "zinc": 8
+   }
+  },
+  "13-14": {
+   "m": {
+    "biotin": 35,
+    "calcium": 1200,
+    "chloride": 2150,
+    "chromium": [
+     20,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "folate": 300,
+    "iodine": 150,
+    "iron": 11,
+    "magnesium": 280,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 15,
+    "pantothenicAcid": 5,
+    "phosphorus": 660,
+    "potassium": 3600,
+    "proteinPerKg": 0.9,
+    "sodium": 1400,
+    "vitA": 800,
+    "vitB1": 1.2,
+    "vitB12": 4,
+    "vitB2": 1.4,
+    "vitB6": 1.5,
+    "vitC": 85,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 50,
+    "waterDrinks": 1330,
+    "zinc": 12
+   },
+   "w": {
+    "biotin": 35,
+    "calcium": 1200,
+    "chloride": 2150,
+    "chromium": [
+     20,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "folate": 300,
+    "iodine": 150,
+    "iron": 16,
+    "magnesium": 240,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 13,
+    "pantothenicAcid": 5,
+    "phosphorus": 660,
+    "potassium": 3600,
+    "proteinPerKg": 0.9,
+    "sodium": 1400,
+    "vitA": 700,
+    "vitB1": 1.0,
+    "vitB12": 4,
+    "vitB2": 1.1,
+    "vitB6": 1.4,
+    "vitC": 85,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 50,
+    "waterDrinks": 1330,
+    "zinc": 10
+   }
+  },
+  "15-18": {
+   "m": {
+    "biotin": 40,
+    "calcium": 1200,
+    "chloride": 2300,
+    "chromium": [
+     30,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "folate": 300,
+    "iodine": 150,
+    "iron": 11,
+    "magnesium": 330,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 17,
+    "pantothenicAcid": 5,
+    "phosphorus": 660,
+    "potassium": 4000,
+    "proteinPerKg": 0.9,
+    "sodium": 1500,
+    "vitA": 950,
+    "vitB1": 1.4,
+    "vitB12": 4,
+    "vitB2": 1.6,
+    "vitB6": 1.6,
+    "vitC": 105,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 70,
+    "waterDrinks": 1530,
+    "zinc": 14
+   },
+   "w": {
+    "biotin": 40,
+    "calcium": 1200,
+    "chloride": 2300,
+    "chromium": [
+     30,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "folate": 300,
+    "iodine": 150,
+    "iron": 16,
+    "magnesium": 260,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 13,
+    "pantothenicAcid": 5,
+    "phosphorus": 660,
+    "potassium": 4000,
+    "proteinPerKg": 0.8,
+    "sodium": 1500,
+    "vitA": 800,
+    "vitB1": 1.1,
+    "vitB12": 4,
+    "vitB2": 1.2,
+    "vitB6": 1.4,
+    "vitC": 90,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 60,
+    "waterDrinks": 1530,
+    "zinc": 11
+   }
+  },
+  "19-24": {
+   "m": {
+    "biotin": 40,
+    "calcium": 1000,
+    "chloride": 2300,
+    "chromium": [
+     30,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "fiber": 30,
+    "folate": 300,
+    "iodine": 150,
+    "iron": 11,
+    "magnesium": 350,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 16,
+    "pantothenicAcid": 5,
+    "phosphorus": 550,
+    "potassium": 4000,
+    "proteinPerKg": 0.8,
+    "sodium": 1500,
+    "vitA": 850,
+    "vitB1": 1.3,
+    "vitB12": 4,
+    "vitB2": 1.4,
+    "vitB6": 1.6,
+    "vitC": 110,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 70,
+    "waterDrinks": 1470,
+    "zinc": 14
+   },
+   "w": {
+    "biotin": 40,
+    "calcium": 1000,
+    "chloride": 2300,
+    "chromium": [
+     30,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "fiber": 30,
+    "folate": 300,
+    "iodine": 150,
+    "iron": 16,
+    "magnesium": 300,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 13,
+    "pantothenicAcid": 5,
+    "phosphorus": 550,
+    "potassium": 4000,
+    "proteinPerKg": 0.8,
+    "sodium": 1500,
+    "vitA": 700,
+    "vitB1": 1.0,
+    "vitB12": 4,
+    "vitB2": 1.1,
+    "vitB6": 1.4,
+    "vitC": 95,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 60,
+    "waterDrinks": 1470,
+    "zinc": 8
+   }
+  },
+  "25-50": {
+   "m": {
+    "biotin": 40,
+    "calcium": 1000,
+    "chloride": 2300,
+    "chromium": [
+     30,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "fiber": 30,
+    "folate": 300,
+    "iodine": 150,
+    "iron": 11,
+    "magnesium": 350,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 15,
+    "pantothenicAcid": 5,
+    "phosphorus": 550,
+    "potassium": 4000,
+    "proteinPerKg": 0.8,
+    "sodium": 1500,
+    "vitA": 850,
+    "vitB1": 1.2,
+    "vitB12": 4,
+    "vitB2": 1.4,
+    "vitB6": 1.6,
+    "vitC": 110,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 70,
+    "waterDrinks": 1410,
+    "zinc": 14
+   },
+   "w": {
+    "biotin": 40,
+    "calcium": 1000,
+    "chloride": 2300,
+    "chromium": [
+     30,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "fiber": 30,
+    "folate": 300,
+    "iodine": 150,
+    "iron": 16,
+    "magnesium": 300,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 12,
+    "pantothenicAcid": 5,
+    "phosphorus": 550,
+    "potassium": 4000,
+    "proteinPerKg": 0.8,
+    "sodium": 1500,
+    "vitA": 700,
+    "vitB1": 1.0,
+    "vitB12": 4,
+    "vitB2": 1.1,
+    "vitB6": 1.4,
+    "vitC": 95,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 60,
+    "waterDrinks": 1410,
+    "zinc": 8
+   }
+  },
+  "51-64": {
+   "m": {
+    "biotin": 40,
+    "calcium": 1000,
+    "chloride": 2300,
+    "chromium": [
+     30,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "fiber": 30,
+    "folate": 300,
+    "iodine": 150,
+    "iron": 11,
+    "magnesium": 350,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 15,
+    "pantothenicAcid": 5,
+    "phosphorus": 550,
+    "potassium": 4000,
+    "proteinPerKg": 0.8,
+    "sodium": 1500,
+    "vitA": 850,
+    "vitB1": 1.2,
+    "vitB12": 4,
+    "vitB2": 1.3,
+    "vitB6": 1.6,
+    "vitC": 110,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 80,
+    "waterDrinks": 1230,
+    "zinc": 14
+   },
+   "w": {
+    "biotin": 40,
+    "calcium": 1000,
+    "chloride": 2300,
+    "chromium": [
+     30,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "fiber": 30,
+    "folate": 300,
+    "iodine": 150,
+    "iron": 16,
+    "magnesium": 300,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 11,
+    "pantothenicAcid": 5,
+    "phosphorus": 550,
+    "potassium": 4000,
+    "proteinPerKg": 0.8,
+    "sodium": 1500,
+    "vitA": 700,
+    "vitB1": 1.0,
+    "vitB12": 4,
+    "vitB2": 1.0,
+    "vitB6": 1.4,
+    "vitC": 95,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 65,
+    "waterDrinks": 1230,
+    "zinc": 8
+   }
+  },
+  "65+": {
+   "m": {
+    "biotin": 40,
+    "calcium": 1000,
+    "chloride": 2300,
+    "chromium": [
+     30,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "fiber": 30,
+    "folate": 300,
+    "iodine": 150,
+    "iron": 11,
+    "magnesium": 350,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 14,
+    "pantothenicAcid": 5,
+    "phosphorus": 550,
+    "potassium": 4000,
+    "proteinPerKg": 1.0,
+    "sodium": 1500,
+    "vitA": 800,
+    "vitB1": 1.1,
+    "vitB12": 4,
+    "vitB2": 1.3,
+    "vitB6": 1.6,
+    "vitC": 110,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 80,
+    "waterDrinks": 1310,
+    "zinc": 14
+   },
+   "w": {
+    "biotin": 40,
+    "calcium": 1000,
+    "chloride": 2300,
+    "chromium": [
+     30,
+     100
+    ],
+    "copper": [
+     1.0,
+     1.5
+    ],
+    "fiber": 30,
+    "folate": 300,
+    "iodine": 150,
+    "iron": 14,
+    "magnesium": 300,
+    "manganese": [
+     2.0,
+     5.0
+    ],
+    "molybdenum": [
+     50,
+     100
+    ],
+    "niacin": 11,
+    "pantothenicAcid": 5,
+    "phosphorus": 550,
+    "potassium": 4000,
+    "proteinPerKg": 1.0,
+    "sodium": 1500,
+    "vitA": 700,
+    "vitB1": 1.0,
+    "vitB12": 4,
+    "vitB2": 1.0,
+    "vitB6": 1.4,
+    "vitC": 95,
+    "vitD": 20,
+    "vitE": 8,
+    "vitK": 65,
+    "waterDrinks": 1310,
+    "zinc": 8
+   }
+  }
+ },
+ "pal": [
+  1.4,
+  1.6,
+  1.8
+ ],
+ "retrieved": "2026-12-23",
+ "source": "Deutsche Gesellschaft für Ernährung (DGE)/ÖGE: Referenzwerte für die Nährstoffzufuhr, 3. Auflage 2025",
+ "url": "https://www.dge.de/wissenschaft/referenzwerte/"
+}

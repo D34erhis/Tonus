@@ -1,0 +1,1538 @@
+{
+ "bench_press_barbell": {
+  "aka": [
+   "Bench Press",
+   "Flachbankdrücken"
+  ],
+  "summary": "Grundübung für die Brust, mit Trizeps und vorderer Schulter. Eignet sich gut, um Druckkraft schrittweise aufzubauen.",
+  "steps": [
+   "Lege dich auf die Bank, die Augen unter der Stange, und stelle die Füße fest auf den Boden.",
+   "Greife etwas breiter als schulterbreit, ziehe die Schulterblätter zusammen und hebe die Stange aus.",
+   "Senke die Stange kontrolliert zur unteren Brust, die Ellbogen zeigen schräg nach unten.",
+   "Drücke die Stange nach oben und leicht zurück, bis die Arme fast gestreckt sind.",
+   "Führe die Stange nach dem Satz waagerecht zurück, bis sie sicher in der Ablage liegt."
+  ],
+  "cue": "Schulterblätter fest, Füße fest.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Stange federt von der Brust ab.",
+    "fix": "Langsam absenken und unten kurz kontrolliert berühren."
+   },
+   {
+    "error": "Das Gesäß hebt von der Bank ab.",
+    "fix": "Gewicht verringern und das Gesäß auf der Bank lassen."
+   },
+   {
+    "error": "Die Handgelenke knicken nach hinten.",
+    "fix": "Stange tief in die Handfläche legen, Handgelenke gerade halten."
+   }
+  ],
+  "safety": [
+   "Trainiere mit Sicherungsablagen oder Hilfsperson und nutze Verschlüsse an der Hantel.",
+   "Umschließe die Stange immer mit dem Daumen, damit sie nicht aus der Hand rollt."
+  ]
+ },
+ "bench_press_dumbbell": {
+  "aka": [
+   "Dumbbell Bench Press",
+   "Kurzhantel-Flachbankdrücken"
+  ],
+  "summary": "Kräftigt die Brust, dazu Trizeps und vordere Schulter. Jeder Arm arbeitet für sich, so fallen Seitenunterschiede auf.",
+  "steps": [
+   "Setze dich mit den Hanteln auf den Oberschenkeln auf die Bank und lege dich kontrolliert zurück.",
+   "Halte die Hanteln über der Brust, die Füße stehen fest, die Schulterblätter sind zusammengezogen.",
+   "Senke beide Hanteln neben die Brust, die Unterarme bleiben senkrecht.",
+   "Drücke die Hanteln nach oben und leicht zueinander, ohne sie aneinanderzuschlagen."
+  ],
+  "cue": "Unterarme senkrecht, Schultern tief.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen stehen weit nach außen.",
+    "fix": "Oberarme etwa 45 bis 60 Grad zum Körper führen."
+   },
+   {
+    "error": "Die Hanteln wackeln unkontrolliert.",
+    "fix": "Leichteres Gewicht wählen und langsamer bewegen."
+   }
+  ],
+  "safety": [
+   "Ziehe nach dem Satz die Knie an und setze dich mit den Hanteln auf, statt sie seitlich fallen zu lassen."
+  ]
+ },
+ "bench_press_smith": {
+  "aka": [
+   "Smith Machine Bench Press",
+   "Bankdrücken an der Smith-Maschine"
+  ],
+  "summary": "Trainiert Brust, Trizeps und vordere Schulter auf geführter Bahn. Gut, um die Druckbewegung sicher zu üben.",
+  "steps": [
+   "Stelle die Bank so unter die Stange, dass sie beim Absenken die untere Brust trifft.",
+   "Greife etwas breiter als schulterbreit und drehe die Stange aus den Haken.",
+   "Senke die Stange langsam bis kurz an die Brust.",
+   "Drücke sie hoch, bis die Arme fast gestreckt sind, und hake sie nach dem Satz wieder ein."
+  ],
+  "cue": "Erst die Bank richten, dann drücken.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Stange kommt am Hals oder Schlüsselbein an.",
+    "fix": "Bank verschieben, bis die Stange zur unteren Brust führt."
+   },
+   {
+    "error": "Die Schultern schieben oben nach vorn.",
+    "fix": "Schulterblätter auf der Bank lassen und Arme nicht überstrecken."
+   }
+  ],
+  "safety": [
+   "Stelle die Sicherheitsanschläge knapp unter Brusthöhe ein.",
+   "Prüfe nach dem Satz, ob beide Haken wirklich eingerastet sind."
+  ]
+ },
+ "incline_press_barbell": {
+  "aka": [
+   "Incline Bench Press",
+   "Schrägdrücken Langhantel"
+  ],
+  "summary": "Betont den oberen Teil der Brust und fordert vordere Schulter und Trizeps mit.",
+  "steps": [
+   "Stelle die Bank auf etwa 30 Grad und lege dich mit den Augen unter die Stange, die Füße fest am Boden.",
+   "Greife etwas breiter als schulterbreit, ziehe die Schulterblätter zusammen und hebe die Stange aus.",
+   "Senke die Stange kontrolliert zur oberen Brust unterhalb der Schlüsselbeine.",
+   "Drücke sie senkrecht nach oben, bis die Arme fast gestreckt sind, und lege sie zum Schluss sicher ab."
+  ],
+  "cue": "Brust hoch, Stange senkrecht.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Bank steht zu steil.",
+    "fix": "Winkel auf 15 bis 30 Grad stellen, sonst übernehmen die Schultern."
+   },
+   {
+    "error": "Starkes Hohlkreuz beim Drücken.",
+    "fix": "Gesäß auf der Bank lassen, Bauch anspannen, Gewicht verringern."
+   }
+  ],
+  "safety": [
+   "Trainiere mit Sicherungsablagen oder Hilfsperson und nutze Verschlüsse an der Hantel.",
+   "Stelle die Ablage so ein, dass du die Stange mit leicht gebeugten Armen ausheben kannst."
+  ]
+ },
+ "incline_press_dumbbell": {
+  "aka": [
+   "Incline Dumbbell Press",
+   "Schrägdrücken Kurzhantel"
+  ],
+  "summary": "Kräftigt vor allem die obere Brust, außerdem vordere Schulter und Trizeps.",
+  "steps": [
+   "Stelle die Bank auf etwa 30 Grad und setze dich mit den Hanteln auf den Oberschenkeln.",
+   "Lehne dich zurück und bringe die Hanteln über die obere Brust, die Füße stehen fest.",
+   "Senke die Hanteln kontrolliert neben die obere Brust, die Unterarme bleiben senkrecht.",
+   "Drücke sie nach oben, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Drücke zur Decke, nicht nach vorn.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Hanteln sinken zu tief.",
+    "fix": "Nur so weit absenken, wie die Schultern sich wohlfühlen."
+   },
+   {
+    "error": "Die Schultern ziehen zu den Ohren.",
+    "fix": "Schulterblätter nach hinten unten ziehen und dort halten."
+   }
+  ],
+  "safety": [
+   "Bringe die Hanteln nach dem Satz zuerst auf die Oberschenkel und richte dich dann auf."
+  ]
+ },
+ "incline_press_machine": {
+  "aka": [
+   "Incline Chest Press",
+   "Schrägdrücken Maschine"
+  ],
+  "summary": "Trainiert die obere Brust mit vorderer Schulter und Trizeps. Die geführte Bahn erleichtert den Einstieg.",
+  "steps": [
+   "Stelle den Sitz so ein, dass die Griffe etwa auf Höhe der oberen Brust liegen.",
+   "Lehne Rücken und Kopf an, stelle die Füße fest auf und greife die Griffe.",
+   "Drücke die Griffe nach vorn oben, bis die Arme fast gestreckt sind.",
+   "Führe sie langsam zurück, bis die Hände knapp vor der Brust sind."
+  ],
+  "cue": "Rücken bleibt am Polster.",
+  "breathing": "Beim Drücken ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rücken löst sich vom Polster.",
+    "fix": "Gewicht verringern und den Bauch anspannen."
+   },
+   {
+    "error": "Die Ellbogen werden hart durchgestreckt.",
+    "fix": "Kurz vor der vollen Streckung stoppen."
+   }
+  ],
+  "safety": [
+   "Stelle Sitzhöhe und Startposition ein, bevor du Gewicht auflegst, damit die Schultern entspannt starten."
+  ]
+ },
+ "decline_press_dumbbell": {
+  "aka": [
+   "Decline Dumbbell Press",
+   "Negativdrücken Kurzhantel"
+  ],
+  "summary": "Betont den unteren Teil der Brust und beansprucht auch die mittlere Brust und den Trizeps.",
+  "steps": [
+   "Stelle die Bank leicht abwärts geneigt ein und hake die Füße sicher unter die Polster.",
+   "Lege dich mit den Hanteln kontrolliert zurück und halte sie über die untere Brust.",
+   "Senke die Hanteln langsam neben die untere Brust.",
+   "Drücke sie nach oben, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Ruhig senken, gerade drücken.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Hanteln wandern Richtung Gesicht.",
+    "fix": "Hanteln senkrecht über der unteren Brust führen."
+   },
+   {
+    "error": "Die Ellbogen zeigen weit nach außen.",
+    "fix": "Oberarme schräg zum Körper führen."
+   }
+  ],
+  "safety": [
+   "Lass dir die Hanteln anreichen oder nutze leichte Gewichte, denn das Aufstehen ist hier schwieriger.",
+   "Bei Schwindel oder Druck im Kopf den Satz beenden und dich langsam aufsetzen."
+  ]
+ },
+ "floor_press_dumbbell": {
+  "aka": [
+   "Floor Press",
+   "Bankdrücken am Boden"
+  ],
+  "summary": "Kräftigt Brust, Trizeps und vordere Schulter ohne Bank. Der Boden begrenzt den Weg und schont so die Schultern.",
+  "steps": [
+   "Lege dich mit aufgestellten Füßen auf den Rücken und halte die Hanteln über der Brust.",
+   "Senke die Arme, bis die Oberarme sanft den Boden berühren.",
+   "Halte die Spannung kurz, ohne die Arme abzulegen.",
+   "Drücke die Hanteln nach oben, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Sanft aufsetzen, kraftvoll drücken.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen schlagen am Boden auf.",
+    "fix": "Die letzten Zentimeter besonders langsam senken."
+   },
+   {
+    "error": "Die Oberarme liegen rechtwinklig zum Körper.",
+    "fix": "Ellbogen näher zum Rumpf führen, etwa 45 Grad."
+   }
+  ],
+  "safety": [
+   "Lege die Hanteln nach dem Satz nacheinander seitlich ab und achte auf freien Platz neben dir."
+  ]
+ },
+ "close_grip_bench_press": {
+  "aka": [
+   "Close Grip Bench Press",
+   "Trizepsbankdrücken"
+  ],
+  "summary": "Kräftigt vor allem den Trizeps, dazu Brust und vordere Schulter. Eine gute Ergänzung zum Bankdrücken.",
+  "steps": [
+   "Lege dich auf die Bank und greife die Stange etwa schulterbreit.",
+   "Hebe die Stange aus und halte sie mit geraden Handgelenken über der Brust.",
+   "Senke sie zur unteren Brust, die Ellbogen bleiben nah am Körper.",
+   "Drücke sie hoch, bis die Arme fast gestreckt sind, und lege sie zum Schluss sicher ab."
+  ],
+  "cue": "Ellbogen nah, Handgelenke gerade.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Der Griff ist extrem eng.",
+    "fix": "Schulterbreit greifen, das entlastet die Handgelenke."
+   },
+   {
+    "error": "Die Ellbogen klappen nach außen.",
+    "fix": "Oberarme beim Senken am Rumpf entlangführen."
+   }
+  ],
+  "safety": [
+   "Trainiere mit Sicherungsablagen oder Hilfsperson und nutze Verschlüsse an der Hantel.",
+   "Wähle deutlich weniger Gewicht als beim normalen Bankdrücken und taste dich heran."
+  ]
+ },
+ "chest_press_machine": {
+  "aka": [
+   "Chest Press",
+   "Brustdrücken Maschine"
+  ],
+  "summary": "Trainiert Brust, Trizeps und vordere Schulter auf geführter Bahn. Ideal für den Einstieg.",
+  "steps": [
+   "Stelle den Sitz so ein, dass die Griffe auf Höhe der Brustmitte liegen.",
+   "Lehne den Rücken an, stelle die Füße fest auf und greife die Griffe.",
+   "Drücke nach vorn, bis die Arme fast gestreckt sind.",
+   "Führe die Griffe langsam zurück, ohne die Gewichte ganz abzusetzen."
+  ],
+  "cue": "Brust raus, Schultern hinten.",
+  "breathing": "Beim Drücken ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Schultern schieben nach vorn.",
+    "fix": "Schulterblätter am Polster halten."
+   },
+   {
+    "error": "Die Gewichte knallen zurück.",
+    "fix": "Den Rückweg bremsen und langsam zählen."
+   }
+  ],
+  "safety": [
+   "Stelle den Startpunkt so ein, dass die Hände nicht hinter den Schultern beginnen."
+  ]
+ },
+ "push_up": {
+  "aka": [
+   "Push-up",
+   "Liegestütze"
+  ],
+  "summary": "Kräftigt Brust, Trizeps und vordere Schulter und schult die Rumpfspannung. Lässt sich überall machen und leicht abstufen.",
+  "steps": [
+   "Stütze die Hände etwas breiter als schulterbreit auf, die Finger zeigen nach vorn.",
+   "Spanne Bauch und Gesäß an, sodass Kopf, Rücken und Beine eine Linie bilden.",
+   "Senke die Brust kontrolliert ab, die Ellbogen zeigen schräg nach hinten.",
+   "Drücke dich vom Boden weg, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Der Körper bleibt ein Brett.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Hüfte hängt durch.",
+    "fix": "Gesäß anspannen und das Becken leicht aufrichten."
+   },
+   {
+    "error": "Die Ellbogen stehen weit nach außen.",
+    "fix": "Oberarme etwa 45 Grad zum Körper führen."
+   }
+  ],
+  "safety": [
+   "Bei Druck im Handgelenk auf den Fäusten oder auf Griffen stützen."
+  ]
+ },
+ "push_up_knee": {
+  "aka": [
+   "Knee Push-up",
+   "Knieliegestütz"
+  ],
+  "summary": "Leichtere Liegestützform für Brust, Trizeps und vordere Schulter. Gut, um die saubere Technik zu lernen.",
+  "steps": [
+   "Knie dich auf eine Matte und setze die Hände etwas breiter als schulterbreit auf.",
+   "Spanne den Körper an, sodass er von den Knien bis zum Kopf eine Linie bildet.",
+   "Senke die Brust zwischen den Händen Richtung Boden.",
+   "Drücke dich wieder hoch, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Gerade Linie von Knie bis Kopf.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Das Gesäß bleibt hoch.",
+    "fix": "Hüfte nach vorn schieben, bis Oberschenkel und Rumpf eine Linie bilden."
+   },
+   {
+    "error": "Der Kopf sinkt zuerst.",
+    "fix": "Blick kurz vor die Hände richten und mit der Brust führen."
+   }
+  ],
+  "safety": [
+   "Polstere die Knie mit einer Matte oder einem gefalteten Handtuch."
+  ]
+ },
+ "push_up_incline": {
+  "aka": [
+   "Incline Push-up",
+   "Schräge Liegestütze"
+  ],
+  "summary": "Leichtere Variante für Brust, vor allem den unteren Teil, und Trizeps. Je höher die Hände, desto leichter.",
+  "steps": [
+   "Stütze die Hände schulterbreit oder etwas weiter auf eine stabile Bank oder Kiste.",
+   "Gehe mit den Füßen zurück, bis der Körper eine gerade Linie bildet.",
+   "Senke die Brust kontrolliert zur Kante.",
+   "Drücke dich zurück, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Höher ist leichter, gerade bleibt gerade.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Nur der Kopf nickt nach unten.",
+    "fix": "Die Brust bis fast zur Kante bewegen."
+   },
+   {
+    "error": "Die Hüfte knickt ein.",
+    "fix": "Bauch und Gesäß anspannen."
+   }
+  ],
+  "safety": [
+   "Nutze nur eine Erhöhung, die nicht kippt oder wegrutscht, und stelle sie am besten gegen eine Wand."
+  ]
+ },
+ "push_up_decline": {
+  "aka": [
+   "Decline Push-up",
+   "Liegestütze mit Füßen oben"
+  ],
+  "summary": "Schwerere Liegestützform, die die obere Brust und vordere Schulter betont und Rumpf und Trizeps fordert.",
+  "steps": [
+   "Stütze die Hände am Boden auf und lege die Füße nacheinander auf eine stabile Erhöhung.",
+   "Spanne Bauch und Gesäß an, der Körper bildet eine gerade Linie.",
+   "Senke die obere Brust und die Stirn kontrolliert Richtung Boden.",
+   "Drücke dich hoch, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Fest in der Mitte, ruhig nach unten.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rücken fällt ins Hohlkreuz.",
+    "fix": "Gesäß fest anspannen oder die Erhöhung niedriger wählen."
+   },
+   {
+    "error": "Der Kopf hängt nach unten.",
+    "fix": "Nacken lang halten und auf den Boden vor den Händen blicken."
+   }
+  ],
+  "safety": [
+   "Beginne mit niedriger Erhöhung und steigere sie erst, wenn alle Wiederholungen sauber gelingen."
+  ]
+ },
+ "push_up_diamond": {
+  "aka": [
+   "Diamond Push-up",
+   "Diamantliegestütz",
+   "Trizepsliegestütz"
+  ],
+  "summary": "Betont stark den Trizeps und fordert Brust, vordere Schulter und Rumpf.",
+  "steps": [
+   "Setze die Hände unter der Brust eng nebeneinander auf, Daumen und Zeigefinger nähern sich an.",
+   "Strecke die Beine und spanne den ganzen Körper an.",
+   "Senke die Brust zu den Händen, die Ellbogen bleiben nah am Körper.",
+   "Drücke dich hoch, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Ellbogen streifen die Rippen.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen gehen weit nach außen.",
+    "fix": "Hände minimal weiter setzen und Ellbogen nach hinten führen."
+   },
+   {
+    "error": "Die Hüfte sackt ab.",
+    "fix": "Rumpf anspannen oder auf den Knien üben."
+   }
+  ],
+  "safety": [
+   "Bei Beschwerden an Handgelenk oder Ellbogen die Hände weiter auseinander setzen oder abbrechen."
+  ]
+ },
+ "push_up_wall": {
+  "aka": [
+   "Wall Push-up",
+   "Liegestütz an der Wand"
+  ],
+  "summary": "Sehr leichte Form für Brust, Trizeps und vordere Schulter. Passt für den Einstieg und zum Aufwärmen.",
+  "steps": [
+   "Stelle dich eine Armlänge vor eine Wand und setze die Hände auf Brusthöhe auf.",
+   "Halte den Körper gerade und spanne den Bauch leicht an.",
+   "Beuge die Arme und nähere die Brust langsam der Wand.",
+   "Drücke dich zurück in die Ausgangsposition."
+  ],
+  "cue": "Als ganzer Körper zur Wand.",
+  "breathing": "Beim Annähern einatmen, beim Wegdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Nur die Hüfte bewegt sich zur Wand.",
+    "fix": "Körper von Kopf bis Fuß als Einheit bewegen."
+   },
+   {
+    "error": "Die Schultern ziehen hoch.",
+    "fix": "Schultern bewusst tief und locker halten."
+   }
+  ],
+  "safety": [
+   "Trage rutschfeste Schuhe oder stehe barfuß, damit die Füße nicht wegrutschen."
+  ]
+ },
+ "push_up_archer": {
+  "aka": [
+   "Archer Push-up",
+   "Bogenschützen-Liegestütz"
+  ],
+  "summary": "Anspruchsvolle Variante, bei der abwechselnd ein Arm die Hauptlast trägt. Trainiert Brust, Trizeps und Rumpf.",
+  "steps": [
+   "Gehe in den Liegestütz und setze die Hände sehr weit auseinander.",
+   "Spanne den ganzen Körper an.",
+   "Senke dich zu einer Hand, deren Arm sich beugt, während der andere fast gestreckt bleibt.",
+   "Drücke dich zurück zur Mitte und wechsle dann die Seite."
+  ],
+  "cue": "Ein Arm arbeitet, der andere stützt.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Hüfte dreht sich mit.",
+    "fix": "Becken parallel zum Boden halten und die Füße weiter stellen."
+   },
+   {
+    "error": "Der gestreckte Arm trägt harte Last.",
+    "fix": "Hand nach außen drehen und den Weg vorerst verkürzen."
+   }
+  ],
+  "safety": [
+   "Übe erst, wenn normale Liegestütze sicher gelingen, und nutze einen rutschfesten Boden."
+  ]
+ },
+ "push_up_band": {
+  "aka": [
+   "Banded Push-up",
+   "Liegestütz mit Widerstandsband"
+  ],
+  "summary": "Liegestütz mit zusätzlichem Bandzug für Brust, Trizeps und vordere Schulter. Oben wird es am schwersten.",
+  "steps": [
+   "Führe das Band über den oberen Rücken und halte beide Enden unter den Händen fest.",
+   "Gehe in den Liegestütz, der Körper bildet eine gerade Linie.",
+   "Senke die Brust kontrolliert Richtung Boden.",
+   "Drücke dich gegen den Zug des Bandes nach oben, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Gegen das Band bis oben drücken.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Das Band rutscht Richtung Nacken.",
+    "fix": "Band unterhalb der Schultern über die Schulterblätter legen."
+   },
+   {
+    "error": "Das Band zieht die Hüfte nach unten.",
+    "fix": "Schwächeres Band wählen und den Rumpf anspannen."
+   }
+  ],
+  "safety": [
+   "Prüfe das Band vor jedem Satz auf Risse und klemme die Enden sicher unter den Handflächen ein."
+  ]
+ },
+ "fly_dumbbell": {
+  "aka": [
+   "Dumbbell Fly",
+   "Butterfly mit Kurzhanteln"
+  ],
+  "summary": "Isoliert die Brust mit Hilfe der vorderen Schulter. Ergänzt Drückübungen mit leichtem Gewicht.",
+  "steps": [
+   "Lege dich auf die Bank und halte die Hanteln über der Brust, die Handflächen zeigen zueinander.",
+   "Beuge die Ellbogen leicht und halte diesen Winkel fest.",
+   "Öffne die Arme in weitem Bogen, bis du eine angenehme Dehnung in der Brust spürst.",
+   "Führe die Hanteln im selben Bogen wieder über der Brust zusammen."
+  ],
+  "cue": "Umarme einen großen Baum.",
+  "breathing": "Beim Öffnen einatmen, beim Zusammenführen ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Arme sinken zu tief.",
+    "fix": "Spätestens auf Höhe der Bank stoppen."
+   },
+   {
+    "error": "Die Ellbogen beugen und strecken sich.",
+    "fix": "Winkel halten und nur aus den Schultern bewegen."
+   }
+  ],
+  "safety": [
+   "Wähle deutlich leichtere Hanteln als beim Drücken, weil die Schultern am langen Hebel belastet werden."
+  ]
+ },
+ "fly_incline_dumbbell": {
+  "aka": [
+   "Incline Dumbbell Fly",
+   "Schrägbank-Fliegende"
+  ],
+  "summary": "Isolationsübung mit Betonung der oberen Brust, unterstützt von der vorderen Schulter.",
+  "steps": [
+   "Stelle die Bank auf etwa 30 Grad, lege dich zurück und halte die Hanteln über die obere Brust.",
+   "Drehe die Handflächen zueinander und beuge die Ellbogen leicht.",
+   "Öffne die Arme langsam im Bogen, bis die Brust angenehm gedehnt ist.",
+   "Schließe den Bogen wieder, ohne die Hanteln zusammenzuschlagen."
+  ],
+  "cue": "Weiter Bogen, fester Ellbogenwinkel.",
+  "breathing": "Beim Öffnen einatmen, beim Zusammenführen ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Bewegung wird zum Drücken.",
+    "fix": "Ellbogenwinkel beibehalten und leichter wählen."
+   },
+   {
+    "error": "Die Schultern rollen nach vorn.",
+    "fix": "Schulterblätter zusammen auf der Bank halten."
+   }
+  ],
+  "safety": [
+   "Gehe unten nur so weit, wie es sich in der Schulter gut anfühlt, und vermeide jedes Reißen."
+  ]
+ },
+ "cable_fly": {
+  "aka": [
+   "Cable Fly",
+   "Cable Crossover",
+   "Kabelkreuzen"
+  ],
+  "summary": "Trainiert die Brust mit gleichmäßigem Zug, die vordere Schulter hilft mit. Gut als Ergänzung zum Drücken.",
+  "steps": [
+   "Stelle beide Rollen auf Schulterhöhe ein, greife die Griffe und mache einen Schritt nach vorn.",
+   "Stehe in Schrittstellung, der Rumpf ist angespannt, die Ellbogen sind leicht gebeugt.",
+   "Führe die Hände im Bogen vor der Brust zusammen.",
+   "Öffne die Arme langsam, bis die Brust leicht gedehnt ist."
+  ],
+  "cue": "Aus der Brust zusammenführen.",
+  "breathing": "Beim Zusammenführen ausatmen, beim Öffnen einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Oberkörper wippt mit.",
+    "fix": "Stand festigen und Gewicht verringern."
+   },
+   {
+    "error": "Die Hände gehen weit hinter die Schultern.",
+    "fix": "Den Rückweg früher beenden."
+   }
+  ],
+  "safety": [
+   "Stelle beide Seiten auf gleiche Höhe und gleiches Gewicht und lass die Griffe nie zurückschnellen."
+  ]
+ },
+ "cable_fly_low": {
+  "aka": [
+   "Low-to-High Cable Fly",
+   "Kabelfliegende von unten"
+  ],
+  "summary": "Betont die obere Brust durch den Zug von unten nach oben, mit Unterstützung der vorderen Schulter.",
+  "steps": [
+   "Stelle beide Rollen ganz nach unten, greife die Griffe und gehe einen Schritt nach vorn.",
+   "Halte die Arme leicht gebeugt neben der Hüfte, die Handflächen zeigen nach vorn.",
+   "Führe die Hände im Bogen nach oben und vor der oberen Brust zusammen.",
+   "Senke die Arme langsam in die Ausgangsposition."
+  ],
+  "cue": "Von der Hüfte zum Kinn.",
+  "breathing": "Beim Anheben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Arme werden zum Bizepszug gebeugt.",
+    "fix": "Ellbogenwinkel fest halten."
+   },
+   {
+    "error": "Hohlkreuz beim Anheben.",
+    "fix": "Bauch anspannen und leichter wählen."
+   }
+  ],
+  "safety": [
+   "Hebe die Griffe mit geradem Rücken aus den Knien auf, bevor du dich in Position stellst."
+  ]
+ },
+ "cable_fly_high": {
+  "aka": [
+   "High-to-Low Cable Fly",
+   "Kabelfliegende von oben"
+  ],
+  "summary": "Betont den unteren Teil der Brust durch den Zug von oben nach unten.",
+  "steps": [
+   "Stelle beide Rollen über Kopfhöhe ein, greife die Griffe und gehe einen Schritt nach vorn.",
+   "Neige den Oberkörper leicht vor, die Ellbogen sind leicht gebeugt.",
+   "Führe die Hände im Bogen nach unten und vor der Hüfte zusammen.",
+   "Lass die Arme langsam wieder nach oben außen gleiten."
+  ],
+  "cue": "Schultern tief, Hände zur Hüfte.",
+  "breathing": "Beim Zusammenführen ausatmen, beim Öffnen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Schultern ziehen beim Ziehen hoch.",
+    "fix": "Schulterblätter unten halten."
+   },
+   {
+    "error": "Das Körpergewicht drückt die Griffe nach unten.",
+    "fix": "Oberkörper still halten und nur die Arme bewegen."
+   }
+  ],
+  "safety": [
+   "Stehe in Schrittstellung, damit dich der Zug nicht nach hinten aus dem Gleichgewicht bringt."
+  ]
+ },
+ "pec_deck": {
+  "aka": [
+   "Pec Deck",
+   "Butterfly-Maschine",
+   "Machine Fly"
+  ],
+  "summary": "Isoliert die Brust auf geführter Bahn, die vordere Schulter hilft mit. Leicht zu erlernen.",
+  "steps": [
+   "Stelle den Sitz so ein, dass Griffe oder Polster etwa auf Brusthöhe liegen.",
+   "Lehne den Rücken an und greife die Griffe mit leicht gebeugten Armen.",
+   "Führe die Arme vor der Brust zusammen.",
+   "Öffne sie langsam, bis die Hände etwa auf Höhe der Schultern sind."
+  ],
+  "cue": "Langsam öffnen, fest schließen.",
+  "breathing": "Beim Schließen ausatmen, beim Öffnen einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rücken löst sich vom Polster.",
+    "fix": "Gewicht verringern und angelehnt bleiben."
+   },
+   {
+    "error": "Die Arme werden weit nach hinten gerissen.",
+    "fix": "Öffnung am Gerät begrenzen und langsam bewegen."
+   }
+  ],
+  "safety": [
+   "Stelle die Startposition der Arme so ein, dass die Schultern beim Einsteigen nicht überdehnt werden."
+  ]
+ },
+ "dips_chest": {
+  "aka": [
+   "Chest Dips",
+   "Brustdips",
+   "Barrenstütz"
+  ],
+  "summary": "Schwere Körpergewichtsübung für die untere Brust, mit Trizeps und vorderer Schulter.",
+  "steps": [
+   "Stütze dich mit fast gestreckten Armen auf die Barren und halte die Schultern tief.",
+   "Neige den Oberkörper nach vorn und winkle die Beine an.",
+   "Senke dich langsam, bis die Oberarme etwa waagerecht sind.",
+   "Drücke dich nach oben, ohne die Ellbogen hart zu strecken."
+  ],
+  "cue": "Vorlehnen, Schultern tief.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Du sinkst zu tief ab.",
+    "fix": "Stoppen, wenn die Oberarme waagerecht sind."
+   },
+   {
+    "error": "Die Schultern sacken zu den Ohren.",
+    "fix": "Aktiv vom Barren wegdrücken."
+   }
+  ],
+  "safety": [
+   "Steige über eine Stufe ein und aus, statt in die Stütze zu springen.",
+   "Bei Schmerz in Schulter oder Brustbein sofort abbrechen und die Variante mit Unterstützung nutzen."
+  ]
+ },
+ "dips_assisted": {
+  "aka": [
+   "Assisted Dips",
+   "Unterstützte Dips"
+  ],
+  "summary": "Erleichterte Dips für untere Brust, Trizeps und vordere Schulter. Bereitet auf freie Dips vor.",
+  "steps": [
+   "Stelle die Unterstützung an der Maschine ein oder befestige ein Band sicher an den Barren.",
+   "Greife die Barren, bringe die Knie auf Polster oder Band und strecke die Arme.",
+   "Senke dich kontrolliert, bis die Oberarme etwa waagerecht sind.",
+   "Drücke dich wieder nach oben."
+  ],
+  "cue": "Kontrolliert tief, gleichmäßig hoch.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Das Polster federt dich nach oben.",
+    "fix": "Unten nicht wippen, langsam die Richtung wechseln."
+   },
+   {
+    "error": "Die Schultern fallen nach vorn.",
+    "fix": "Brust aufrichten und Schultern tief halten."
+   }
+  ],
+  "safety": [
+   "An der Maschine bedeutet mehr Gewicht mehr Hilfe. Prüfe die Einstellung vor dem Einsteigen.",
+   "Nimm die Knie erst vom Polster oder Band, wenn du sicher auf den Stufen stehst."
+  ]
+ },
+ "dips_triceps": {
+  "aka": [
+   "Triceps Dips",
+   "Trizepsdips"
+  ],
+  "summary": "Aufrechte Dips mit Schwerpunkt auf dem Trizeps, dazu untere Brust und vordere Schulter.",
+  "steps": [
+   "Stütze dich auf die Barren, die Arme fast gestreckt und die Schultern tief.",
+   "Halte den Oberkörper aufrecht und die Ellbogen nah am Körper.",
+   "Senke dich, bis die Ellbogen etwa rechtwinklig gebeugt sind.",
+   "Drücke dich hoch, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Aufrecht bleiben, Ellbogen hinten.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen weichen nach außen aus.",
+    "fix": "Ellbogen gerade nach hinten führen."
+   },
+   {
+    "error": "Du schwingst mit den Beinen.",
+    "fix": "Rumpf anspannen und die Beine ruhig halten."
+   }
+  ],
+  "safety": [
+   "Nutze stabile Barren und steige über eine Stufe ein und aus.",
+   "Bei Schmerz in Schulter oder Ellbogen abbrechen und eine leichtere Variante wählen."
+  ]
+ },
+ "pullover_dumbbell": {
+  "aka": [
+   "Dumbbell Pullover",
+   "Überzüge"
+  ],
+  "summary": "Trainiert den breiten Rückenmuskel, auch untere Brust und Trizeps arbeiten mit.",
+  "steps": [
+   "Lege dich auf die Bank und halte eine Hantel mit beiden Händen über der Brust.",
+   "Beuge die Ellbogen leicht und spanne den Bauch an.",
+   "Führe die Hantel im Bogen hinter den Kopf, soweit die Schultern es bequem zulassen.",
+   "Ziehe sie im selben Bogen zurück über die Brust."
+  ],
+  "cue": "Rippen unten, Bogen ruhig.",
+  "breathing": "Beim Zurückführen nach hinten einatmen, beim Hochziehen ausatmen.",
+  "mistakes": [
+   {
+    "error": "Der untere Rücken wölbt sich stark.",
+    "fix": "Bauch anspannen und den Weg verkürzen."
+   },
+   {
+    "error": "Die Arme beugen und strecken sich.",
+    "fix": "Ellbogenwinkel gleich halten."
+   }
+  ],
+  "safety": [
+   "Umfasse die Hantelscheibe fest mit beiden Händen und prüfe den Verschluss, da sie über dem Kopf ist."
+  ]
+ },
+ "overhead_press_barbell": {
+  "aka": [
+   "Overhead Press",
+   "Military Press",
+   "Langhantel-Überkopfdrücken"
+  ],
+  "summary": "Grundübung für die vordere Schulter, mit seitlicher Schulter, Trizeps, oberem Rücken und Rumpf.",
+  "steps": [
+   "Lege die Stange im Ständer auf Höhe der oberen Brust ab und greife etwas breiter als schulterbreit.",
+   "Hebe sie aus, stehe hüftbreit und spanne Bauch und Gesäß an.",
+   "Drücke die Stange nah am Gesicht nach oben, bis sie über dem Kopf steht.",
+   "Senke sie kontrolliert zur oberen Brust und lege sie nach dem Satz im Ständer ab."
+  ],
+  "cue": "Gesäß fest, Stange nah am Gesicht.",
+  "breathing": "Oben ausatmen, beim Absenken wieder einatmen.",
+  "mistakes": [
+   {
+    "error": "Starkes Zurücklehnen ins Hohlkreuz.",
+    "fix": "Gesäß und Bauch anspannen, Gewicht verringern."
+   },
+   {
+    "error": "Die Stange bleibt vor dem Körper.",
+    "fix": "Kopf oben leicht durch die Arme nach vorn schieben."
+   }
+  ],
+  "safety": [
+   "Stelle die Ablagen passend ein, nutze Verschlüsse und sorge für freien Platz über und um dich.",
+   "Steigere das Gewicht in kleinen Schritten und höre auf, bevor der Rücken ausweicht."
+  ]
+ },
+ "overhead_press_dumbbell": {
+  "aka": [
+   "Seated Dumbbell Shoulder Press",
+   "Kurzhantel-Schulterdrücken"
+  ],
+  "summary": "Kräftigt vordere und seitliche Schulter sowie den Trizeps. Die Lehne stützt den Rücken.",
+  "steps": [
+   "Stelle die Lehne fast senkrecht und setze dich mit den Hanteln auf den Oberschenkeln.",
+   "Bringe die Hanteln auf Schulterhöhe, der Rücken liegt an, die Füße stehen fest.",
+   "Drücke die Hanteln nach oben, bis die Arme fast gestreckt sind.",
+   "Senke sie kontrolliert bis etwa auf Ohrhöhe."
+  ],
+  "cue": "Rücken an die Lehne, Blick nach vorn.",
+  "breathing": "Beim Hochdrücken ausatmen, beim Absenken einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rücken löst sich von der Lehne.",
+    "fix": "Bauch anspannen und leichter wählen."
+   },
+   {
+    "error": "Die Ellbogen zeigen ganz nach hinten außen.",
+    "fix": "Ellbogen leicht vor den Körper nehmen."
+   }
+  ],
+  "safety": [
+   "Hebe die Hanteln mit Schwung aus den Knien einzeln an und setze sie ebenso kontrolliert ab."
+  ]
+ },
+ "overhead_press_standing_dumbbell": {
+  "aka": [
+   "Standing Dumbbell Press",
+   "Kurzhantel-Überkopfdrücken"
+  ],
+  "summary": "Trainiert die Schultern mit Trizeps und fordert im Stehen Rumpf und oberen Rücken.",
+  "steps": [
+   "Stehe hüftbreit und halte die Hanteln auf Schulterhöhe.",
+   "Spanne Bauch und Gesäß an, die Knie sind locker.",
+   "Drücke die Hanteln nach oben, bis die Arme fast gestreckt sind.",
+   "Senke sie langsam zurück auf Schulterhöhe."
+  ],
+  "cue": "Stehe wie eine Säule.",
+  "breathing": "Beim Hochdrücken ausatmen, beim Absenken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Beine geben Schwung.",
+    "fix": "Knie ruhig halten und Gewicht verringern."
+   },
+   {
+    "error": "Der Rücken biegt sich nach hinten.",
+    "fix": "Gesäß anspannen und die Rippen unten halten."
+   }
+  ],
+  "safety": [
+   "Sorge für freien Platz über dem Kopf und wähle das Gewicht so, dass du ohne Zurücklehnen drückst."
+  ]
+ },
+ "overhead_press_band": {
+  "aka": [
+   "Band Shoulder Press",
+   "Schulterdrücken mit Widerstandsband"
+  ],
+  "summary": "Kräftigt vordere und seitliche Schulter und den Trizeps mit dem Band. Gut für zu Hause.",
+  "steps": [
+   "Stelle dich mittig auf das Band und halte die Enden auf Schulterhöhe.",
+   "Spanne den Bauch an, die Handgelenke sind gerade.",
+   "Drücke die Hände nach oben, bis die Arme fast gestreckt sind.",
+   "Führe sie gegen den Zug langsam zurück."
+  ],
+  "cue": "Hoch drücken, langsam bremsen.",
+  "breathing": "Beim Hochdrücken ausatmen, beim Absenken einatmen.",
+  "mistakes": [
+   {
+    "error": "Das Band zieht die Arme nach vorn.",
+    "fix": "Band hinter den Armen führen und senkrecht drücken."
+   },
+   {
+    "error": "Hohlkreuz am oberen Punkt.",
+    "fix": "Leichteres Band nehmen und den Bauch anspannen."
+   }
+  ],
+  "safety": [
+   "Prüfe das Band auf Risse und stehe mit ganzer Sohle darauf, damit es nicht hochschnellt."
+  ]
+ },
+ "arnold_press": {
+  "aka": [
+   "Arnold Press",
+   "Arnold-Drücken"
+  ],
+  "summary": "Schulterdrücken mit Drehung für vordere und seitliche Schulter, Trizeps und obere Brust.",
+  "steps": [
+   "Setze dich aufrecht und halte die Hanteln vor den Schultern, die Handflächen zeigen zu dir.",
+   "Öffne die Ellbogen nach außen und drehe dabei die Handflächen nach vorn.",
+   "Drücke die Hanteln fließend nach oben, bis die Arme fast gestreckt sind.",
+   "Senke sie und drehe auf dem Weg zurück in die Ausgangsposition."
+  ],
+  "cue": "Drehen und drücken in einem Fluss.",
+  "breathing": "Beim Hochdrücken ausatmen, beim Absenken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Drehung ist ruckartig.",
+    "fix": "Langsamer bewegen und leichter wählen."
+   },
+   {
+    "error": "Der Rücken geht ins Hohlkreuz.",
+    "fix": "Gegen die Lehne setzen und den Bauch anspannen."
+   }
+  ],
+  "safety": [
+   "Übe die Drehung erst mit sehr leichten Hanteln und lass sie weg, wenn die Schulter zwickt."
+  ]
+ },
+ "shoulder_press_machine": {
+  "aka": [
+   "Shoulder Press",
+   "Schulterdrücken Maschine"
+  ],
+  "summary": "Trainiert vordere und seitliche Schulter sowie Trizeps auf geführter Bahn. Gut für den Einstieg.",
+  "steps": [
+   "Stelle den Sitz so ein, dass die Griffe etwa auf Schulterhöhe liegen.",
+   "Lehne den Rücken an, stelle die Füße fest auf und greife die Griffe.",
+   "Drücke nach oben, bis die Arme fast gestreckt sind.",
+   "Senke die Griffe langsam, ohne die Gewichte abzusetzen."
+  ],
+  "cue": "Angelehnt nach oben.",
+  "breathing": "Beim Hochdrücken ausatmen, beim Absenken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Schultern ziehen zu den Ohren.",
+    "fix": "Schultern tief halten und Gewicht verringern."
+   },
+   {
+    "error": "Das Gesäß rutscht nach vorn.",
+    "fix": "Ganz hinten sitzen bleiben."
+   }
+  ],
+  "safety": [
+   "Achte auf die richtige Sitzhöhe, damit die Schultern unten nicht überdehnt werden."
+  ]
+ },
+ "landmine_press": {
+  "aka": [
+   "Landmine Press",
+   "Einarmiges Schrägdrücken"
+  ],
+  "summary": "Schräges Drücken für die vordere Schulter, mit oberer Brust, Trizeps und Rumpf. Schulterfreundliche Bahn.",
+  "steps": [
+   "Sichere ein Ende der Langhantel im Drehgelenk oder in einer Raumecke.",
+   "Stehe in leichter Schrittstellung und halte das freie Ende mit einer Hand vor der Schulter.",
+   "Drücke die Stange schräg nach vorn oben, bis der Arm fast gestreckt ist.",
+   "Führe sie kontrolliert zurück und wechsle nach dem Satz die Seite."
+  ],
+  "cue": "Schräg nach vorn, Rumpf ruhig.",
+  "breathing": "Beim Drücken ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Oberkörper dreht mit.",
+    "fix": "Bauch anspannen und die Hüfte nach vorn ausrichten."
+   },
+   {
+    "error": "Der Ellbogen klappt nach außen.",
+    "fix": "Ellbogen nah vor dem Körper führen."
+   }
+  ],
+  "safety": [
+   "Prüfe, dass das Stangenende nicht wegrutschen kann, und sichere die Scheibe mit einem Verschluss."
+  ]
+ },
+ "kettlebell_press": {
+  "aka": [
+   "Single Arm Kettlebell Press",
+   "Kettlebell Military Press"
+  ],
+  "summary": "Einarmiges Drücken für vordere und seitliche Schulter und Trizeps, das die Rumpfspannung schult.",
+  "steps": [
+   "Bringe die Kugel mit beiden Händen in die Halteposition vor der Schulter.",
+   "Halte das Handgelenk gerade, die Kugel liegt außen am Unterarm.",
+   "Drücke sie nach oben, bis der Arm fast gestreckt neben dem Ohr steht.",
+   "Senke sie kontrolliert zurück und wechsle nach dem Satz die Seite."
+  ],
+  "cue": "Faust zur Decke, Rumpf fest.",
+  "breathing": "Beim Hochdrücken ausatmen, beim Absenken einatmen.",
+  "mistakes": [
+   {
+    "error": "Das Handgelenk knickt nach hinten.",
+    "fix": "Griff schräg in die Handfläche legen und Faust bilden."
+   },
+   {
+    "error": "Du neigst dich zur Gegenseite.",
+    "fix": "Gesäß anspannen und leichter wählen."
+   }
+  ],
+  "safety": [
+   "Beginne mit leichter Kugel und halte den Platz frei, damit du sie im Notfall sicher abstellen kannst."
+  ]
+ },
+ "pike_push_up": {
+  "aka": [
+   "Pike Push-up",
+   "Schulterliegestütz"
+  ],
+  "summary": "Körpergewichtsdrücken für die Schultern, mit Trizeps und oberer Brust. Vorstufe zum Handstanddrücken.",
+  "steps": [
+   "Gehe in den Liegestütz und schiebe die Hüfte hoch, bis der Körper ein umgedrehtes V bildet.",
+   "Setze die Hände schulterbreit auf und halte den Rücken lang.",
+   "Beuge die Arme und führe den Kopf schräg vor die Hände Richtung Boden.",
+   "Drücke dich zurück in die Ausgangsposition."
+  ],
+  "cue": "Hüfte hoch, Kopf nach vorn.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Bewegung wird zum normalen Liegestütz.",
+    "fix": "Hüfte oben halten und Füße näher zu den Händen."
+   },
+   {
+    "error": "Die Ellbogen gehen weit nach außen.",
+    "fix": "Ellbogen schräg nach hinten führen."
+   }
+  ],
+  "safety": [
+   "Lege eine Matte vor die Hände und senke den Kopf langsam, ohne aufzuschlagen."
+  ]
+ },
+ "handstand_push_up": {
+  "aka": [
+   "Handstand Push-up",
+   "HSPU",
+   "Handstanddrücken"
+  ],
+  "summary": "Sehr anspruchsvolles Drücken für die Schultern, mit Trizeps, oberem Rücken und Rumpf.",
+  "steps": [
+   "Setze die Hände schulterbreit etwas vor der Wand auf und schwinge kontrolliert in den Handstand.",
+   "Spanne den ganzen Körper an, die Fersen lehnen leicht an der Wand.",
+   "Senke den Kopf langsam bis kurz über eine Matte, die Ellbogen zeigen schräg nach vorn.",
+   "Drücke dich hoch und komme nach dem Satz Fuß für Fuß sicher herunter."
+  ],
+  "cue": "Fest wie ein Pfahl, langsam runter.",
+  "breathing": "Vor dem Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Starkes Hohlkreuz an der Wand.",
+    "fix": "Gesäß und Bauch anspannen, Rippen einziehen."
+   },
+   {
+    "error": "Unkontrolliertes Fallenlassen auf den Kopf.",
+    "fix": "Weg verkürzen und nur so tief gehen, wie du bremsen kannst."
+   }
+  ],
+  "safety": [
+   "Nur mit sicherem Handstand, weicher Matte und am besten mit Hilfsperson üben, nie auf dem Kopf abstützen.",
+   "Bei Beschwerden in Nacken, Schulter oder Handgelenk oder bei Schwindel sofort abbrechen."
+  ]
+ },
+ "handstand_hold": {
+  "aka": [
+   "Wall Handstand",
+   "Handstand an der Wand"
+  ],
+  "summary": "Haltübung für Schultern, oberen Rücken, Rumpf und Unterarme. Schult Körperspannung über Kopf.",
+  "steps": [
+   "Setze die Hände schulterbreit vor der Wand auf und schwinge oder laufe in den Handstand.",
+   "Strecke die Arme, schiebe die Schultern aktiv zu den Ohren und spanne den Körper an.",
+   "Halte die Position ruhig und blicke zwischen die Hände.",
+   "Komm kontrolliert Fuß für Fuß zurück auf den Boden, bevor die Kraft nachlässt."
+  ],
+  "cue": "Boden wegschieben, Körper lang.",
+  "breathing": "Ruhig und gleichmäßig weiteratmen, die Luft nicht anhalten.",
+  "mistakes": [
+   {
+    "error": "Die Schultern sinken ein.",
+    "fix": "Aktiv vom Boden wegdrücken."
+   },
+   {
+    "error": "Der Körper hängt im Hohlkreuz.",
+    "fix": "Becken aufrichten und Gesäß anspannen."
+   }
+  ],
+  "safety": [
+   "Übe auf rutschfestem Boden mit freiem Platz und übe vorher das seitliche Aussteigen.",
+   "Beende das Halten rechtzeitig und setze dich bei Schwindel hin."
+  ]
+ },
+ "lateral_raise_dumbbell": {
+  "aka": [
+   "Lateral Raise",
+   "Side Raise",
+   "Kurzhantel-Seitheben"
+  ],
+  "summary": "Gezielte Übung für die seitliche Schulter, der obere Rücken hilft mit.",
+  "steps": [
+   "Stehe hüftbreit, die Hanteln seitlich am Körper, die Ellbogen leicht gebeugt.",
+   "Hebe die Arme seitlich und leicht nach vorn bis etwa auf Schulterhöhe.",
+   "Halte kurz, ohne die Schultern hochzuziehen.",
+   "Senke die Hanteln langsam zurück."
+  ],
+  "cue": "Die Ellbogen führen.",
+  "breathing": "Beim Anheben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du holst Schwung aus dem Oberkörper.",
+    "fix": "Leichter wählen und ruhig stehen."
+   },
+   {
+    "error": "Die Schultern ziehen zu den Ohren.",
+    "fix": "Schultern tief halten und nur bis Schulterhöhe heben."
+   }
+  ],
+  "safety": [
+   "Wähle leichte Hanteln, denn der lange Arm belastet die Schulter stark."
+  ]
+ },
+ "lateral_raise_cable": {
+  "aka": [
+   "Cable Lateral Raise",
+   "Einarmiges Seitheben am Kabel"
+  ],
+  "summary": "Trainiert die seitliche Schulter einarmig mit gleichmäßigem Zug.",
+  "steps": [
+   "Stelle die Rolle ganz nach unten und stehe seitlich zum Gerät.",
+   "Greife mit der entfernten Hand den Griff, der Arm ist leicht gebeugt.",
+   "Hebe den Arm seitlich bis etwa auf Schulterhöhe.",
+   "Senke ihn langsam und wechsle nach dem Satz die Seite."
+  ],
+  "cue": "Weit nach außen statt hoch hinaus.",
+  "breathing": "Beim Anheben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du lehnst dich vom Gerät weg und schwingst.",
+    "fix": "Aufrecht stehen und Gewicht verringern."
+   },
+   {
+    "error": "Die Hand führt vor dem Ellbogen.",
+    "fix": "Ellbogen und Hand gemeinsam auf einer Höhe heben."
+   }
+  ],
+  "safety": [
+   "Halte dich bei Bedarf am Gestell fest und lass das Gewicht nie zurückfallen."
+  ]
+ },
+ "lateral_raise_machine": {
+  "aka": [
+   "Machine Lateral Raise",
+   "Seithebemaschine"
+  ],
+  "summary": "Isoliert die seitliche Schulter auf geführter Bahn und ist leicht zu erlernen.",
+  "steps": [
+   "Stelle den Sitz so ein, dass die Drehpunkte etwa auf Höhe der Schultergelenke liegen.",
+   "Setze dich aufrecht und lege die Arme an die Polster.",
+   "Hebe die Arme seitlich bis etwa auf Schulterhöhe.",
+   "Senke sie langsam, ohne die Gewichte abzusetzen."
+  ],
+  "cue": "Polster mit den Armen heben.",
+  "breathing": "Beim Anheben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Hände ziehen statt der Oberarme.",
+    "fix": "Druck mit den Armen ins Polster geben, Griff locker."
+   },
+   {
+    "error": "Die Schultern zucken mit nach oben.",
+    "fix": "Gewicht verringern und Nacken lang halten."
+   }
+  ],
+  "safety": [
+   "Richte die Drehpunkte des Geräts an deinen Schultern aus, bevor du Gewicht wählst."
+  ]
+ },
+ "lateral_raise_band": {
+  "aka": [
+   "Band Lateral Raise",
+   "Seitheben mit Widerstandsband"
+  ],
+  "summary": "Kräftigt die seitliche Schulter mit dem Band. Gut für zu Hause und zum Aufwärmen.",
+  "steps": [
+   "Stelle dich auf das Band und halte die Enden seitlich am Körper.",
+   "Beuge die Ellbogen leicht und spanne den Bauch an.",
+   "Hebe die Arme seitlich bis etwa auf Schulterhöhe.",
+   "Senke sie langsam gegen den Zug ab."
+  ],
+  "cue": "Gleichmäßig heben, langsam senken.",
+  "breathing": "Beim Anheben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Arme schnellen zurück.",
+    "fix": "Den Rückweg bewusst bremsen."
+   },
+   {
+    "error": "Oben wird gerissen.",
+    "fix": "Schwächeres Band wählen."
+   }
+  ],
+  "safety": [
+   "Prüfe das Band auf Risse und stehe sicher darauf, damit es nicht ins Gesicht schnellt."
+  ]
+ },
+ "front_raise_dumbbell": {
+  "aka": [
+   "Front Raise",
+   "Vorheben"
+  ],
+  "summary": "Isoliert die vordere Schulter, seitliche Schulter und obere Brust helfen mit.",
+  "steps": [
+   "Stehe hüftbreit und halte die Hanteln vor den Oberschenkeln.",
+   "Spanne Bauch und Gesäß an, die Ellbogen sind leicht gebeugt.",
+   "Hebe die Arme nach vorn bis auf Schulterhöhe.",
+   "Senke die Hanteln langsam wieder ab."
+  ],
+  "cue": "Nur die Arme bewegen sich.",
+  "breathing": "Beim Anheben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Oberkörper schwingt nach hinten.",
+    "fix": "Leichter wählen oder die Arme abwechselnd heben."
+   },
+   {
+    "error": "Die Arme gehen weit über Schulterhöhe.",
+    "fix": "Auf Schulterhöhe stoppen."
+   }
+  ],
+  "safety": [
+   "Achte auf freien Platz vor dir und wähle ein leichtes Gewicht."
+  ]
+ },
+ "rear_delt_fly_dumbbell": {
+  "aka": [
+   "Reverse Fly",
+   "Vorgebeugtes Seitheben"
+  ],
+  "summary": "Trainiert die hintere Schulter, dazu den oberen Rücken und den Trapezmuskel.",
+  "steps": [
+   "Beuge dich mit geradem Rücken aus der Hüfte weit vor, die Knie sind leicht gebeugt.",
+   "Lass die Hanteln unter der Brust hängen, die Handflächen zeigen zueinander.",
+   "Hebe die Arme mit leicht gebeugten Ellbogen seitlich bis auf Höhe des Rückens.",
+   "Senke sie langsam zurück."
+  ],
+  "cue": "Weit öffnen, Nacken lang.",
+  "breathing": "Beim Anheben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rücken wird rund.",
+    "fix": "Brust aufrichten, Bauch anspannen, Blick zum Boden."
+   },
+   {
+    "error": "Der Oberkörper wippt mit.",
+    "fix": "Leichter wählen und die Position halten."
+   }
+  ],
+  "safety": [
+   "Bei Beschwerden im unteren Rücken die Brust auf eine Schrägbank legen."
+  ]
+ },
+ "rear_delt_fly_cable": {
+  "aka": [
+   "Cable Reverse Fly",
+   "Reverse Cable Crossover"
+  ],
+  "summary": "Kräftigt die hintere Schulter und den oberen Rücken mit gleichmäßigem Zug.",
+  "steps": [
+   "Stelle beide Rollen auf Schulterhöhe und greife über Kreuz das jeweils gegenüberliegende Kabel.",
+   "Stehe aufrecht mit leicht gebeugten Armen vor dem Körper.",
+   "Ziehe die Arme in weitem Bogen nach außen, bis sie seitlich neben den Schultern sind.",
+   "Führe sie langsam wieder nach vorn."
+  ],
+  "cue": "Arme weit, Schultern tief.",
+  "breathing": "Beim Öffnen ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen beugen sich zum Rudern.",
+    "fix": "Ellbogenwinkel fest halten."
+   },
+   {
+    "error": "Du lehnst dich zurück.",
+    "fix": "Gewicht verringern und in Schrittstellung stehen."
+   }
+  ],
+  "safety": [
+   "Halte die Kabel auf Schulterhöhe vom Gesicht fern und führe sie kontrolliert zurück."
+  ]
+ },
+ "reverse_pec_deck": {
+  "aka": [
+   "Reverse Pec Deck",
+   "Butterfly Reverse"
+  ],
+  "summary": "Isoliert die hintere Schulter mit oberem Rücken. Die Brustauflage gibt Halt.",
+  "steps": [
+   "Setze dich mit der Brust zum Polster und stelle die Griffe auf Schulterhöhe ein.",
+   "Greife die Griffe mit leicht gebeugten Armen.",
+   "Führe die Arme weit nach außen hinten, bis sie etwa neben den Schultern sind.",
+   "Lass sie langsam zurück nach vorn gleiten."
+  ],
+  "cue": "Brust ans Polster, Arme weit.",
+  "breathing": "Beim Öffnen ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Brust hebt vom Polster ab.",
+    "fix": "Gewicht verringern und angelehnt bleiben."
+   },
+   {
+    "error": "Die Schultern ziehen hoch.",
+    "fix": "Sitz anpassen und Schultern tief halten."
+   }
+  ],
+  "safety": [
+   "Stelle Sitz und Arme ein, bevor du Gewicht wählst, und öffne nicht weiter als angenehm."
+  ]
+ },
+ "face_pull": {
+  "aka": [
+   "Face Pull",
+   "Seilzug zum Gesicht"
+  ],
+  "summary": "Kräftigt hintere Schulter, oberen Rücken und Trapezmuskel. Guter Ausgleich zum Drücken.",
+  "steps": [
+   "Befestige das Seil etwa auf Gesichtshöhe und greife beide Enden mit den Daumen nach hinten.",
+   "Tritt zurück, bis das Seil gespannt ist, und stehe stabil.",
+   "Ziehe das Seil Richtung Stirn, die Ellbogen bleiben hoch und die Hände gehen auseinander.",
+   "Strecke die Arme langsam wieder nach vorn."
+  ],
+  "cue": "Ellbogen hoch, Seil auseinander.",
+  "breathing": "Beim Ziehen ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen sinken ab.",
+    "fix": "Ellbogen auf Schulterhöhe oder leicht darüber führen."
+   },
+   {
+    "error": "Du ziehst mit dem Körpergewicht.",
+    "fix": "Gewicht verringern und aufrecht bleiben."
+   }
+  ],
+  "safety": [
+   "Wähle ein leichtes Gewicht und ziehe langsam, damit das Seil nicht ins Gesicht schlägt."
+  ]
+ },
+ "band_pull_apart": {
+  "aka": [
+   "Band Pull-Apart",
+   "Banddehnen vor der Brust"
+  ],
+  "summary": "Trainiert hintere Schulter und oberen Rücken mit dem Band. Gut zum Aufwärmen und für zwischendurch.",
+  "steps": [
+   "Halte das Band mit fast gestreckten Armen schulterbreit vor der Brust.",
+   "Ziehe die Hände nach außen, bis das Band die Brust fast berührt.",
+   "Halte kurz und lass die Schultern tief.",
+   "Führe die Hände langsam zurück."
+  ],
+  "cue": "Schulterblätter zusammen.",
+  "breathing": "Beim Auseinanderziehen ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Schultern ziehen hoch.",
+    "fix": "Schultern senken und ein leichteres Band nehmen."
+   },
+   {
+    "error": "Der Rücken geht ins Hohlkreuz.",
+    "fix": "Bauch anspannen und Rippen unten halten."
+   }
+  ],
+  "safety": [
+   "Prüfe das Band auf Risse und halte es fest, damit es nicht zurückschnellt."
+  ]
+ },
+ "upright_row_dumbbell": {
+  "aka": [
+   "Upright Row",
+   "Kurzhantel-Rudern aufrecht"
+  ],
+  "summary": "Kräftigt die seitliche Schulter, dazu oberen Rücken und Bizeps.",
+  "steps": [
+   "Stehe aufrecht und halte die Hanteln vor den Oberschenkeln, die Handrücken zeigen nach vorn.",
+   "Ziehe die Hanteln nah am Körper hoch, die Ellbogen führen nach außen.",
+   "Stoppe, wenn die Ellbogen knapp unter Schulterhöhe sind.",
+   "Senke die Hanteln langsam ab."
+  ],
+  "cue": "Ellbogen führen, nicht zu hoch.",
+  "breathing": "Beim Hochziehen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen gehen über Schulterhöhe.",
+    "fix": "Früher stoppen, das schont die Schulter."
+   },
+   {
+    "error": "Du schwingst aus der Hüfte.",
+    "fix": "Leichter wählen und ruhig stehen."
+   }
+  ],
+  "safety": [
+   "Bei Zwicken in der Schulter abbrechen und stattdessen Seitheben wählen."
+  ]
+ },
+ "external_rotation_band": {
+  "aka": [
+   "Band External Rotation",
+   "Rotatorentraining mit Band"
+  ],
+  "summary": "Kräftigt die Außendreher der Schulter und den oberen Rücken. Gut zum Aufwärmen.",
+  "steps": [
+   "Befestige das Band auf Ellbogenhöhe und stehe seitlich dazu.",
+   "Greife mit der entfernten Hand, der Ellbogen liegt rechtwinklig gebeugt am Körper.",
+   "Drehe den Unterarm langsam nach außen, ohne den Ellbogen zu lösen.",
+   "Führe ihn kontrolliert zurück und wechsle nach dem Satz die Seite."
+  ],
+  "cue": "Ellbogen bleibt angeklebt.",
+  "breathing": "Beim Drehen ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Ellbogen wandert vom Körper weg.",
+    "fix": "Ein gerolltes Handtuch zwischen Ellbogen und Rumpf klemmen."
+   },
+   {
+    "error": "Der Oberkörper dreht mit.",
+    "fix": "Rumpf still halten und ein leichteres Band nehmen."
+   }
+  ],
+  "safety": [
+   "Nutze nur leichten Widerstand und befestige das Band so, dass es sich nicht lösen kann."
+  ]
+ },
+ "external_rotation_dumbbell": {
+  "aka": [
+   "Side Lying External Rotation",
+   "Rotatorentraining mit Kurzhantel"
+  ],
+  "summary": "Gezielte Übung für die Außendreher der Schulter, der obere Rücken hilft mit.",
+  "steps": [
+   "Lege dich auf die Seite und stütze den Kopf ab.",
+   "Halte die Hantel in der oberen Hand, der Ellbogen liegt rechtwinklig gebeugt an der Hüfte.",
+   "Drehe den Unterarm langsam nach oben, soweit es bequem geht.",
+   "Senke ihn ebenso langsam und wechsle nach dem Satz die Seite."
+  ],
+  "cue": "Klein, langsam, sauber.",
+  "breathing": "Beim Anheben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Ellbogen hebt von der Seite ab.",
+    "fix": "Ein gerolltes Handtuch darunterlegen und dort halten."
+   },
+   {
+    "error": "Du rollst den Oberkörper zurück.",
+    "fix": "Schultern übereinander halten und leichter wählen."
+   }
+  ],
+  "safety": [
+   "Beginne mit sehr leichtem Gewicht, die kleinen Schultermuskeln ermüden schnell."
+  ]
+ },
+ "prone_y_raise": {
+  "aka": [
+   "Prone Y Raise",
+   "Y-Raise"
+  ],
+  "summary": "Trainiert vor allem den Trapezmuskel, dazu hintere Schulter und oberen Rücken.",
+  "steps": [
+   "Lege dich auf den Bauch und strecke die Arme schräg nach vorn zu einem Y, die Daumen zeigen nach oben.",
+   "Spanne das Gesäß leicht an und lass die Stirn knapp über dem Boden.",
+   "Hebe die gestreckten Arme einige Zentimeter an und halte kurz.",
+   "Senke sie langsam wieder ab."
+  ],
+  "cue": "Daumen zur Decke, Nacken lang.",
+  "breathing": "Beim Anheben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Kopf geht in den Nacken.",
+    "fix": "Blick zum Boden richten."
+   },
+   {
+    "error": "Der untere Rücken hebt mit ab.",
+    "fix": "Brust liegen lassen und nur die Arme heben."
+   }
+  ],
+  "safety": [
+   "Übe ohne Zusatzgewicht auf einer Matte und hebe nur so hoch, wie es in den Schultern angenehm ist."
+  ]
+ },
+ "pull_up": {
+  "aka": [
+   "Pull-up",
+   "Klimmzüge"
+  ],
+  "summary": "Grundübung für den breiten Rücken, mit oberem Rücken, Bizeps, Unterarmen und hinterer Schulter.",
+  "steps": [
+   "Greife die Stange im Obergriff etwas breiter als schulterbreit und hänge mit fast gestreckten Armen.",
+   "Ziehe zuerst die Schultern nach unten und spanne den Rumpf an.",
+   "Ziehe dich hoch, bis das Kinn über der Stange ist, die Ellbogen führen nach unten.",
+   "Senke dich langsam zurück in den Hang."
+  ],
+  "cue": "Ellbogen zu den Rippen.",
+  "breathing": "Beim Hochziehen ausatmen, beim Ablassen einatmen.",
+  "mistakes": [
+   {
+    "error": "Du schwingst mit den Beinen.",
+    "fix": "Rumpf anspannen oder die Variante mit Unterstützung nutzen."
+   },
+   {
+    "error": "Unten fällst du in die Schultern.",
+    "fix": "Langsam ablassen und die Schultern aktiv halten."
+   }
+  ],
+  "safety": [
+   "Prüfe den festen Sitz der Stange und halte den Platz darunter frei.",
+   "Nutze eine Stufe zum Aufsteigen und lass dich nicht aus der Höhe fallen."
+  ]
+ }
+}

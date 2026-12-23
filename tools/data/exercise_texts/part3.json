@@ -1,0 +1,1589 @@
+{
+ "deadlift_romanian_dumbbell": {
+  "aka": [
+   "Romanian Deadlift mit Kurzhanteln",
+   "RDL",
+   "Gestrecktes Kreuzheben"
+  ],
+  "summary": "Trainiert die hintere Oberschenkelmuskulatur, dazu Gesäß, unteren Rücken und Griffkraft. Gut, um die Hüftbeuge mit Gewicht zu festigen.",
+  "steps": [
+   "Stehe hüftbreit, halte die Kurzhanteln vor den Oberschenkeln und beuge die Knie leicht.",
+   "Schiebe die Hüfte weit nach hinten und lass die Hanteln dicht an den Beinen nach unten gleiten.",
+   "Gehe nur so tief, wie der Rücken gerade bleibt, meist bis knapp unter die Knie.",
+   "Schiebe die Hüfte nach vorn und richte dich auf, ohne dich ins Hohlkreuz zu lehnen."
+  ],
+  "cue": "Hüfte zurück, Rücken lang.",
+  "breathing": "Beim Absenken einatmen, beim Aufrichten ausatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rücken wird rund.",
+    "fix": "Brust anheben, Bauch anspannen und nicht tiefer als möglich sinken."
+   },
+   {
+    "error": "Aus der Bewegung wird eine Kniebeuge.",
+    "fix": "Knie nur leicht gebeugt lassen und die Hüfte nach hinten schieben."
+   },
+   {
+    "error": "Die Hanteln wandern nach vorn.",
+    "fix": "Schultern anspannen und die Gewichte nah an den Beinen führen."
+   }
+  ],
+  "safety": [
+   "Beginne mit leichten Hanteln und steigere erst, wenn der Rücken in jeder Wiederholung gerade bleibt."
+  ]
+ },
+ "deadlift_single_leg": {
+  "aka": [
+   "Single Leg Deadlift",
+   "Standwaage mit Hantel",
+   "Einbeiniges Rumänisches Kreuzheben"
+  ],
+  "summary": "Kräftigt hintere Oberschenkel und Gesäß, fordert die seitliche Hüfte und den Rumpf und schult das Gleichgewicht.",
+  "steps": [
+   "Stehe auf einem Bein mit leicht gebeugtem Knie und halte die Hantel in der Hand der anderen Seite.",
+   "Neige den Oberkörper aus der Hüfte nach vorn, während das freie Bein gestreckt nach hinten wandert.",
+   "Stoppe, bevor sich die Hüfte aufdreht oder der Rücken rund wird.",
+   "Richte dich über die Hüfte wieder auf, absolviere alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Ein langer Hebel von Kopf bis Ferse.",
+  "breathing": "Beim Vorneigen einatmen, beim Aufrichten ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Hüfte dreht zur Seite auf.",
+    "fix": "Die Zehen des freien Beins zum Boden zeigen lassen."
+   },
+   {
+    "error": "Du verlierst ständig das Gleichgewicht.",
+    "fix": "Blick auf einen festen Punkt am Boden und langsamer bewegen."
+   },
+   {
+    "error": "Der Rücken wird rund.",
+    "fix": "Weniger tief gehen und die Brust lang nach vorn schieben."
+   }
+  ],
+  "safety": [
+   "Halte dich bei unsicherem Stand mit der freien Hand an einer Wand oder einem Gestell fest."
+  ]
+ },
+ "hip_hinge_drill": {
+  "aka": [
+   "Hip Hinge",
+   "Hüftscharnier",
+   "Hüftbeuge mit Stab"
+  ],
+  "summary": "Lehrt das Beugen aus der Hüfte mit geradem Rücken. Gute Vorbereitung für Kreuzheben, die hintere Oberschenkel und Gesäß beansprucht.",
+  "steps": [
+   "Stelle dich eine Fußlänge vor eine Wand, Rücken zur Wand, Füße hüftbreit, Knie locker.",
+   "Lege die Hände an die Hüfte und schiebe das Gesäß nach hinten, bis es die Wand berührt.",
+   "Halte den Rücken gerade, der Oberkörper neigt sich dabei von selbst nach vorn.",
+   "Schiebe die Hüfte nach vorn und stelle dich wieder aufrecht hin."
+  ],
+  "cue": "Mit dem Po die Wand suchen.",
+  "breathing": "Beim Zurückschieben einatmen, beim Aufrichten ausatmen.",
+  "mistakes": [
+   {
+    "error": "Du gehst in die Knie, statt die Hüfte zu schieben.",
+    "fix": "Unterschenkel fast senkrecht lassen und das Gesäß nach hinten führen."
+   },
+   {
+    "error": "Der Rücken rundet sich.",
+    "fix": "Brust offen halten und nur so weit beugen, wie der Rücken gerade bleibt."
+   }
+  ],
+  "safety": [
+   "Stelle den Abstand zur Wand so ein, dass du sie ohne Gleichgewichtsverlust erreichst."
+  ]
+ },
+ "kettlebell_swing": {
+  "aka": [
+   "Russian Swing",
+   "Kugelhantelschwung",
+   "Kettlebellschwingen"
+  ],
+  "summary": "Schnellkräftige Hüftstreckung für Gesäß, hintere Oberschenkel, unteren Rücken und Rumpf. Für alle, die die Hüftbeuge sicher beherrschen.",
+  "steps": [
+   "Stehe etwas breiter als hüftbreit, die Kettlebell liegt eine Armlänge vor dir auf dem Boden.",
+   "Beuge dich aus der Hüfte, greife mit beiden Händen und schwinge die Kugel zwischen den Beinen zurück.",
+   "Strecke die Hüfte kraftvoll, sodass die Kugel mit langen Armen bis etwa Brusthöhe fliegt.",
+   "Lass sie zurückfallen und gib erst spät mit der Hüfte nach, dann beginnt der nächste Schwung.",
+   "Zum Beenden den Schwung auslaufen lassen und die Kugel kontrolliert vor dir abstellen."
+  ],
+  "cue": "Die Hüfte schwingt, die Arme führen nur.",
+  "breathing": "Beim Zurückschwingen einatmen, bei der Hüftstreckung kräftig ausatmen.",
+  "mistakes": [
+   {
+    "error": "Du hebst die Kugel mit den Armen.",
+    "fix": "Arme locker lassen und den Schwung allein aus der Hüfte erzeugen."
+   },
+   {
+    "error": "Die Bewegung wird zur Kniebeuge.",
+    "fix": "Gesäß nach hinten schieben und die Knie nur mäßig beugen."
+   },
+   {
+    "error": "Oben lehnst du dich weit zurück.",
+    "fix": "Aufrecht stehen und Bauch und Gesäß fest anspannen."
+   }
+  ],
+  "safety": [
+   "Sorge für viel freien Platz vor und hinter dir, ohne Personen oder Gegenstände in der Schwungbahn.",
+   "Wähle ein Gewicht, das du technisch sauber führst, und höre auf, sobald der Rücken rund wird."
+  ]
+ },
+ "hip_thrust_barbell": {
+  "aka": [
+   "Barbell Hip Thrust",
+   "Hüftstoß mit Langhantel",
+   "Beckenheben an der Bank"
+  ],
+  "summary": "Kräftigt vor allem das Gesäß, unterstützt von den hinteren Oberschenkeln. Eignet sich gut, um die Hüftstreckung schwer zu trainieren.",
+  "steps": [
+   "Lehne die unteren Schulterblätter an eine Bank und lege die gepolsterte Stange in die Hüftbeuge.",
+   "Stelle die Füße hüftbreit so auf, dass die Schienbeine oben etwa senkrecht stehen.",
+   "Drücke dich über die Fersen hoch, bis Rumpf und Oberschenkel eine Linie bilden.",
+   "Halte kurz mit angespanntem Gesäß und senke das Becken kontrolliert wieder ab."
+  ],
+  "cue": "Rippen unten, Becken hoch.",
+  "breathing": "Beim Hochdrücken ausatmen, beim Absenken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du gehst oben ins Hohlkreuz.",
+    "fix": "Kinn leicht zur Brust, Rippen senken und nur bis zur geraden Hüfte heben."
+   },
+   {
+    "error": "Die Knie fallen nach innen.",
+    "fix": "Knie in Richtung der Zehen nach außen drücken."
+   },
+   {
+    "error": "Die Füße stehen zu weit weg oder zu nah.",
+    "fix": "Abstand so wählen, dass die Schienbeine oben senkrecht sind."
+   }
+  ],
+  "safety": [
+   "Sichere die Bank gegen Verrutschen und benutze Verschlüsse an der Stange.",
+   "Polstere die Stange und lass dir bei schwerem Gewicht beim Positionieren helfen."
+  ]
+ },
+ "hip_thrust": {
+  "aka": [
+   "Bodyweight Hip Thrust",
+   "Hüftstoß",
+   "Beckenheben an der Bank ohne Gewicht"
+  ],
+  "summary": "Kräftigt das Gesäß und die hinteren Oberschenkel mit dem eigenen Körpergewicht. Ein guter Einstieg vor der Variante mit Langhantel.",
+  "steps": [
+   "Lehne die unteren Schulterblätter an eine Bankkante und stelle die Füße hüftbreit auf.",
+   "Lass das Becken Richtung Boden sinken und spanne den Bauch an.",
+   "Drücke dich über die Fersen hoch, bis Rumpf und Oberschenkel eine Linie bilden.",
+   "Halte oben kurz und senke das Becken langsam wieder ab."
+  ],
+  "cue": "Oben eine gerade Tischplatte.",
+  "breathing": "Beim Heben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Der untere Rücken übernimmt die Arbeit.",
+    "fix": "Rippen senken, Gesäß anspannen und nicht überstrecken."
+   },
+   {
+    "error": "Du drückst dich über die Zehenspitzen hoch.",
+    "fix": "Gewicht auf die Fersen und den Mittelfuß legen."
+   }
+  ],
+  "safety": [
+   "Stelle die Bank oder Kiste an eine Wand oder so auf, dass sie nicht wegrutschen kann."
+  ]
+ },
+ "glute_bridge": {
+  "aka": [
+   "Glute Bridge",
+   "Brücke",
+   "Schulterbrücke"
+  ],
+  "summary": "Aktiviert und kräftigt das Gesäß, die hinteren Oberschenkel arbeiten mit. Ideal für Einsteiger, zum Aufwärmen und für zu Hause.",
+  "steps": [
+   "Lege dich auf den Rücken, stelle die Füße hüftbreit nah am Gesäß auf, die Arme liegen neben dir.",
+   "Spanne den Bauch an und drücke den unteren Rücken sanft Richtung Boden.",
+   "Hebe das Becken an, bis Schultern, Hüfte und Knie eine Linie bilden.",
+   "Halte kurz und rolle das Becken langsam wieder zum Boden."
+  ],
+  "cue": "Gesäß anspannen, dann heben.",
+  "breathing": "Beim Heben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du hebst so hoch, dass der Rücken durchhängt.",
+    "fix": "Nur bis zur geraden Linie heben und die Rippen unten halten."
+   },
+   {
+    "error": "Die Knie kippen nach außen oder innen.",
+    "fix": "Knie während der ganzen Bewegung hüftbreit halten."
+   }
+  ],
+  "safety": [
+   "Der Kopf bleibt ruhig liegen und das Gewicht ruht auf den Schultern, nicht auf dem Nacken."
+  ]
+ },
+ "glute_bridge_single": {
+  "aka": [
+   "Single Leg Glute Bridge",
+   "Einbeinige Brücke"
+  ],
+  "summary": "Kräftigt jede Gesäßseite einzeln, mit Hilfe der hinteren Oberschenkel. Passend, wenn die Brücke mit beiden Beinen zu leicht wird.",
+  "steps": [
+   "Lege dich auf den Rücken, stelle einen Fuß nah am Gesäß auf und strecke das andere Bein oder zieh es an.",
+   "Spanne den Bauch an und richte das Becken gerade aus.",
+   "Drücke dich über die Ferse hoch, bis Schultern, Hüfte und Standknie eine Linie bilden.",
+   "Senke das Becken langsam ab, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Das Becken bleibt waagerecht.",
+  "breathing": "Beim Heben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Das Becken kippt zur freien Seite.",
+    "fix": "Beide Hüftknochen auf gleicher Höhe halten, notfalls weniger hoch heben."
+   },
+   {
+    "error": "Du holst Schwung mit dem freien Bein.",
+    "fix": "Das freie Bein ruhig halten und langsam heben."
+   }
+  ],
+  "safety": [
+   "Bei Krämpfen im hinteren Oberschenkel den Fuß näher ans Gesäß stellen oder pausieren."
+  ]
+ },
+ "cable_pull_through": {
+  "aka": [
+   "Cable Pull Through",
+   "Kabelzug durch die Beine"
+  ],
+  "summary": "Trainiert die Hüftstreckung für Gesäß, hintere Oberschenkel und unteren Rücken. Gut, um die Hüftbeuge unter Zug zu üben.",
+  "steps": [
+   "Befestige ein Seil unten am Kabelzug, stelle dich mit dem Rücken dazu und führe es zwischen den Beinen.",
+   "Gehe einen Schritt nach vorn, bis das Kabel gespannt ist, und stelle die Füße etwas breiter auf.",
+   "Schiebe die Hüfte mit geradem Rücken nach hinten, die Hände wandern zwischen die Beine.",
+   "Strecke die Hüfte kraftvoll und kontrolliert, bis du aufrecht stehst."
+  ],
+  "cue": "Die Hüfte zieht, die Arme halten nur.",
+  "breathing": "Beim Zurückschieben einatmen, beim Aufrichten ausatmen.",
+  "mistakes": [
+   {
+    "error": "Du ziehst das Seil mit den Armen.",
+    "fix": "Arme lang lassen und nur die Hüfte bewegen."
+   },
+   {
+    "error": "Du lehnst dich oben nach hinten.",
+    "fix": "Aufrecht stoppen und das Gesäß anspannen."
+   },
+   {
+    "error": "Die Knie beugen sich stark.",
+    "fix": "Knie leicht gebeugt halten und das Gesäß weit zurückschieben."
+   }
+  ],
+  "safety": [
+   "Wähle das Gewicht so, dass dich der Zug nicht nach hinten reißt, und stehe rutschfest."
+  ]
+ },
+ "cable_kickback": {
+  "aka": [
+   "Cable Kickback",
+   "Glute Kickback am Kabel"
+  ],
+  "summary": "Kräftigt das Gesäß einseitig, die hinteren Oberschenkel helfen mit. Eignet sich als gezielte Ergänzung nach schweren Grundübungen.",
+  "steps": [
+   "Befestige die Fußmanschette unten am Kabelzug, stelle dich davor und halte dich am Gestell fest.",
+   "Neige den Oberkörper leicht vor, beuge das Standbein etwas und spanne den Bauch an.",
+   "Führe das Bein mit der Manschette kontrolliert nach hinten, bis die Hüfte gestreckt ist.",
+   "Lass es langsam zurückkommen, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Nur das Bein bewegt sich.",
+  "breathing": "Beim Strecken ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Du schwingst das Bein hoch ins Hohlkreuz.",
+    "fix": "Kleiner bewegen und am Ende der Hüftstreckung stoppen."
+   },
+   {
+    "error": "Die Hüfte dreht nach außen auf.",
+    "fix": "Beide Hüftknochen zum Gerät ausrichten."
+   }
+  ],
+  "safety": [
+   "Prüfe vor dem ersten Zug, ob Manschette und Karabiner fest sitzen."
+  ]
+ },
+ "donkey_kick": {
+  "aka": [
+   "Donkey Kick",
+   "Eselstritt",
+   "Kickback ohne Gerät"
+  ],
+  "summary": "Trainiert das Gesäß, unterstützt von den hinteren Oberschenkeln und dem Rumpf. Ohne Geräte, gut zum Aufwärmen oder für zu Hause.",
+  "steps": [
+   "Gehe in den Vierfüßlerstand, Hände unter den Schultern, Knie unter der Hüfte.",
+   "Spanne den Bauch an und hebe ein gebeugtes Bein, die Fußsohle zeigt zur Decke.",
+   "Hebe nur so weit, bis der Oberschenkel etwa in Höhe des Rumpfes ist.",
+   "Senke das Knie kontrolliert, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Ferse zur Decke, Rücken still.",
+  "breathing": "Beim Heben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Der untere Rücken hängt durch.",
+    "fix": "Bauch anspannen und das Bein weniger hoch heben."
+   },
+   {
+    "error": "Das Gewicht kippt auf die Gegenseite.",
+    "fix": "Becken parallel zum Boden halten und langsam bewegen."
+   }
+  ],
+  "safety": [
+   "Bei Druck im Handgelenk auf die Unterarme gehen und die Knie auf einer Matte polstern."
+  ]
+ },
+ "leg_curl_lying": {
+  "aka": [
+   "Leg Curl liegend",
+   "Beincurl in Bauchlage",
+   "Lying Leg Curl"
+  ],
+  "summary": "Trainiert gezielt die hinteren Oberschenkel, die Waden helfen mit. Gut als Ergänzung zu Übungen mit Hüftbeuge.",
+  "steps": [
+   "Lege dich bäuchlings auf die Maschine, die Knie auf Höhe der Drehachse, das Polster über den Fersen.",
+   "Greife die Haltegriffe und drücke die Hüfte in das Polster.",
+   "Beuge die Knie und ziehe die Fersen kontrolliert Richtung Gesäß.",
+   "Senke das Gewicht langsam ab, bis die Beine fast gestreckt sind."
+  ],
+  "cue": "Hüfte bleibt am Polster.",
+  "breathing": "Beim Beugen ausatmen, beim Strecken einatmen.",
+  "mistakes": [
+   {
+    "error": "Das Becken hebt sich vom Polster.",
+    "fix": "Gewicht verringern und den Bauch anspannen."
+   },
+   {
+    "error": "Du lässt das Gewicht zurückfallen.",
+    "fix": "Den Rückweg bewusst bremsen."
+   }
+  ],
+  "safety": [
+   "Stelle Drehachse und Fußpolster vor dem Satz auf deine Beinlänge ein."
+  ]
+ },
+ "leg_curl_seated": {
+  "aka": [
+   "Leg Curl sitzend",
+   "Beincurl im Sitzen",
+   "Seated Leg Curl"
+  ],
+  "summary": "Kräftigt die hinteren Oberschenkel bei gebeugter Hüfte, die Waden arbeiten mit. Gut geführt und auch für Einsteiger geeignet.",
+  "steps": [
+   "Setze dich mit dem Rücken an die Lehne, die Knie auf Höhe der Drehachse, das Polster hinter den Fersen.",
+   "Senke das Oberschenkelpolster fest ab und greife die Griffe.",
+   "Ziehe die Fersen gleichmäßig nach unten und hinten, so weit es angenehm geht.",
+   "Lass die Beine langsam zurückkommen, ohne die Knie ruckartig zu strecken."
+  ],
+  "cue": "Fest sitzen, ruhig ziehen.",
+  "breathing": "Beim Beugen ausatmen, beim Strecken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du rutschst auf dem Sitz nach vorn.",
+    "fix": "Oberschenkelpolster enger einstellen und an der Lehne bleiben."
+   },
+   {
+    "error": "Du holst Schwung mit dem Oberkörper.",
+    "fix": "Rumpf still halten und weniger Gewicht wählen."
+   }
+  ],
+  "safety": [
+   "Richte die Knie genau an der Drehachse aus und stelle beide Polster passend ein."
+  ]
+ },
+ "leg_curl_slider": {
+  "aka": [
+   "Handtuch Leg Curl",
+   "Sliding Leg Curl",
+   "Beinbeuger am Boden"
+  ],
+  "summary": "Fordert die hinteren Oberschenkel, dazu Gesäß und Rumpf. Braucht nur ein Handtuch und glatten Boden und bereitet auf den Nordic Curl vor.",
+  "steps": [
+   "Lege dich auf glattem Boden auf den Rücken, die Fersen auf einem Handtuch, die Knie gebeugt.",
+   "Hebe das Becken an, bis Schultern, Hüfte und Knie eine Linie bilden.",
+   "Lass die Fersen langsam von dir weg gleiten, während das Becken oben bleibt.",
+   "Ziehe die Fersen wieder zum Gesäß oder lege das Becken ab und beginne neu."
+  ],
+  "cue": "Becken oben, Fersen gleiten.",
+  "breathing": "Beim Heranziehen ausatmen, beim Wegschieben einatmen.",
+  "mistakes": [
+   {
+    "error": "Das Becken sackt beim Strecken ab.",
+    "fix": "Gesäß fest anspannen oder den Weg verkürzen."
+   },
+   {
+    "error": "Die Füße schnellen nach vorn.",
+    "fix": "Langsam gleiten lassen und nur so weit strecken, wie du bremsen kannst."
+   }
+  ],
+  "safety": [
+   "Teste, ob das Handtuch gut gleitet, und höre bei einem Krampf im Oberschenkel sofort auf."
+  ]
+ },
+ "nordic_curl": {
+  "aka": [
+   "Nordic Hamstring Curl",
+   "Nordisches Beinbeugen"
+  ],
+  "summary": "Sehr anspruchsvolle Übung für die hinteren Oberschenkel, das Gesäß hilft mit. Für Fortgeschrittene, vor allem mit langsamem Absenken.",
+  "steps": [
+   "Knie auf einer dicken Matte, die Fersen werden von einer Person oder einer festen Stange gehalten.",
+   "Richte den Körper von den Knien bis zum Kopf gerade aus und spanne Gesäß und Bauch an.",
+   "Lass dich so langsam wie möglich nach vorn sinken und bremse mit den hinteren Oberschenkeln.",
+   "Fange dich mit den Händen ab und drücke dich kräftig zurück in die Ausgangsposition."
+  ],
+  "cue": "Langsam fallen, gerade bleiben.",
+  "breathing": "Vor dem Absenken einatmen, beim Zurückkommen ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Hüfte knickt ein.",
+    "fix": "Gesäß anspannen und den Körper als Einheit neigen."
+   },
+   {
+    "error": "Du fällst ungebremst nach vorn.",
+    "fix": "Nur so weit sinken, wie du bremsen kannst, und dann abstützen."
+   }
+  ],
+  "safety": [
+   "Prüfe vor jedem Satz, ob die Fersen sicher fixiert sind, und polstere die Knie gut.",
+   "Starte mit wenigen Wiederholungen und kleinem Weg, bei Knieschmerzen oder Ziehen abbrechen."
+  ]
+ },
+ "hip_abduction_machine": {
+  "aka": [
+   "Abduktion an der Maschine",
+   "Beinspreizer",
+   "Hip Abduction"
+  ],
+  "summary": "Kräftigt die Abduktoren an der Hüftaußenseite, das Gesäß arbeitet mit. Geführt und leicht zu lernen.",
+  "steps": [
+   "Setze dich aufrecht an die Lehne, die Polster liegen außen an den Knien.",
+   "Stelle den Startwinkel so ein, dass du ohne Ziehen beginnen kannst, und halte die Griffe.",
+   "Drücke die Beine kontrolliert auseinander.",
+   "Halte kurz und führe die Beine langsam zurück, ohne die Gewichte abzusetzen."
+  ],
+  "cue": "Weit öffnen, langsam schließen.",
+  "breathing": "Beim Öffnen ausatmen, beim Schließen einatmen.",
+  "mistakes": [
+   {
+    "error": "Du schwingst die Beine nach außen.",
+    "fix": "Gewicht verringern und gleichmäßig drücken."
+   },
+   {
+    "error": "Die Gewichte knallen zurück.",
+    "fix": "Den Rückweg über etwa zwei Sekunden bremsen."
+   }
+  ],
+  "safety": [
+   "Stelle Polster und Startwinkel vor dem Satz ein und beginne mit leichtem Gewicht."
+  ]
+ },
+ "hip_adduction_machine": {
+  "aka": [
+   "Adduktion an der Maschine",
+   "Beinschließer",
+   "Hip Adduction"
+  ],
+  "summary": "Kräftigt die Adduktoren an der Innenseite der Oberschenkel. Gut dosierbar und auch für Einsteiger geeignet.",
+  "steps": [
+   "Setze dich aufrecht an die Lehne, die Polster liegen innen an den Knien.",
+   "Wähle eine Öffnung, in der du nur eine leichte Dehnung spürst.",
+   "Führe die Beine gleichmäßig zusammen.",
+   "Halte kurz und öffne die Beine langsam wieder bis zum Start."
+  ],
+  "cue": "Sanft schließen, gebremst öffnen.",
+  "breathing": "Beim Schließen ausatmen, beim Öffnen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Startposition ist viel zu weit.",
+    "fix": "Öffnung verkleinern, bis sich die Leiste entspannt anfühlt."
+   },
+   {
+    "error": "Du reißt die Beine zusammen.",
+    "fix": "Ohne Schwung arbeiten und weniger Gewicht wählen."
+   }
+  ],
+  "safety": [
+   "Beginne mit kleiner Öffnung und wenig Gewicht, um die Leiste nicht zu überdehnen."
+  ]
+ },
+ "hip_abduction_lying": {
+  "aka": [
+   "Seitliches Beinheben",
+   "Side Leg Raise",
+   "Abduktion im Liegen"
+  ],
+  "summary": "Kräftigt die Abduktoren der Hüfte mit Unterstützung des Gesäßes. Ohne Geräte, gut zum Einstieg und zum Aufwärmen.",
+  "steps": [
+   "Lege dich auf die Seite, das untere Bein leicht gebeugt, den Kopf auf dem Arm.",
+   "Strecke das obere Bein in Verlängerung des Rumpfes, die Zehen zeigen nach vorn.",
+   "Hebe das Bein kontrolliert an, ohne das Becken zu kippen.",
+   "Senke es langsam ab, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Ferse führt nach oben.",
+  "breathing": "Beim Heben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Zehen drehen zur Decke.",
+    "fix": "Fuß waagerecht halten und mit der Ferse voran heben."
+   },
+   {
+    "error": "Das Becken rollt nach hinten.",
+    "fix": "Hüftknochen übereinander halten und weniger hoch heben."
+   }
+  ],
+  "safety": [
+   "Lege dich auf eine Matte und hebe nur so hoch, wie es ohne Zwicken in der Hüfte geht."
+  ]
+ },
+ "hip_adduction_lying": {
+  "aka": [
+   "Innenschenkelheben",
+   "Side Lying Adduction"
+  ],
+  "summary": "Kräftigt die Adduktoren ohne Geräte. Geeignet als leichter Einstieg, bevor anspruchsvollere Übungen folgen.",
+  "steps": [
+   "Lege dich auf die Seite, stelle das obere Bein vor oder hinter dem unteren auf.",
+   "Strecke das untere Bein lang aus und halte das Becken senkrecht.",
+   "Hebe das untere Bein einige Zentimeter vom Boden und halte kurz.",
+   "Senke es langsam ab, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Kleine Bewegung, volle Kontrolle.",
+  "breathing": "Beim Heben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du holst Schwung.",
+    "fix": "Langsam heben und oben kurz halten."
+   },
+   {
+    "error": "Der Oberkörper rollt nach hinten.",
+    "fix": "Schulter und Hüfte übereinander halten und den Bauch anspannen."
+   }
+  ],
+  "safety": [
+   "Zieht es in der Leiste, verkleinere den Weg oder höre auf."
+  ]
+ },
+ "clamshell": {
+  "aka": [
+   "Clamshell",
+   "Muschelübung",
+   "Außenrotation in Seitenlage"
+  ],
+  "summary": "Trainiert die Abduktoren und das Gesäß mit kleiner, gezielter Bewegung. Beliebt zum Aufwärmen vor Beinübungen.",
+  "steps": [
+   "Lege dich auf die Seite, Knie angewinkelt, Fersen aufeinander, ein Band optional über den Knien.",
+   "Richte die Hüftknochen übereinander aus und spanne den Bauch leicht an.",
+   "Öffne das obere Knie, während die Fersen zusammenbleiben.",
+   "Schließe langsam, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Fersen zusammen, Becken still.",
+  "breathing": "Beim Öffnen ausatmen, beim Schließen einatmen.",
+  "mistakes": [
+   {
+    "error": "Das Becken dreht mit nach hinten.",
+    "fix": "Nur so weit öffnen, wie die Hüfte ruhig bleibt."
+   },
+   {
+    "error": "Die Füße lösen sich voneinander.",
+    "fix": "Fersen während der ganzen Bewegung aneinander drücken."
+   }
+  ],
+  "safety": [
+   "Wähle ein leichtes Band, damit die Hüfte nicht ausweichen muss."
+  ]
+ },
+ "band_lateral_walk": {
+  "aka": [
+   "Lateral Band Walk",
+   "Monster Walk seitwärts",
+   "Seitschritte mit Miniband"
+  ],
+  "summary": "Kräftigt die Abduktoren, Gesäß und vordere Oberschenkel arbeiten mit. Gut zum Aufwärmen vor Kniebeugen oder Sport.",
+  "steps": [
+   "Lege das Band über den Knien oder um die Knöchel und stehe hüftbreit mit gespanntem Band.",
+   "Beuge Knie und Hüfte leicht und halte den Oberkörper aufrecht.",
+   "Setze einen Schritt zur Seite und ziehe das andere Bein kontrolliert nach.",
+   "Gehe alle Schritte in eine Richtung und wechsle dann die Seite."
+  ],
+  "cue": "Band immer gespannt, Knie außen.",
+  "breathing": "Ruhig und gleichmäßig weiteratmen.",
+  "mistakes": [
+   {
+    "error": "Die Knie fallen nach innen.",
+    "fix": "Knie nach außen über die Füße schieben."
+   },
+   {
+    "error": "Die Füße kommen ganz zusammen.",
+    "fix": "Mindestens hüftbreit bleiben, damit das Band gespannt ist."
+   },
+   {
+    "error": "Der Oberkörper pendelt hin und her.",
+    "fix": "Kleinere Schritte machen und den Rumpf ruhig halten."
+   }
+  ],
+  "safety": [
+   "Sorge für eine freie, rutschfeste Strecke und prüfe das Band vorher auf Risse."
+  ]
+ },
+ "cable_hip_abduction": {
+  "aka": [
+   "Cable Hip Abduction",
+   "Beinabspreizen am Kabel"
+  ],
+  "summary": "Trainiert die Abduktoren im Stand, das Gesäß hilft mit. Fordert nebenbei das Gleichgewicht auf dem Standbein.",
+  "steps": [
+   "Befestige die Manschette unten am Kabelzug am äußeren Bein und stelle dich seitlich zum Gerät.",
+   "Halte dich am Gestell fest und stehe aufrecht auf dem inneren Bein.",
+   "Führe das Bein mit der Manschette kontrolliert zur Seite, die Zehen zeigen nach vorn.",
+   "Führe es langsam zurück, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Aufrecht bleiben, Bein führen.",
+  "breathing": "Beim Abspreizen ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Oberkörper neigt sich zur Gegenseite.",
+    "fix": "Gewicht verringern und den Rumpf senkrecht halten."
+   },
+   {
+    "error": "Der Fuß dreht nach außen.",
+    "fix": "Zehen nach vorn richten und die Ferse führen."
+   }
+  ],
+  "safety": [
+   "Halte dich immer am Gestell fest und prüfe den Sitz der Manschette."
+  ]
+ },
+ "cable_hip_adduction": {
+  "aka": [
+   "Cable Hip Adduction",
+   "Beinheranziehen am Kabel"
+  ],
+  "summary": "Kräftigt die Adduktoren im Stand und verlangt zugleich einen stabilen Stand auf dem anderen Bein.",
+  "steps": [
+   "Befestige die Manschette unten am Kabelzug am inneren Bein und stelle dich seitlich zum Gerät.",
+   "Halte dich fest und gehe so weit weg, dass das Kabel das Bein leicht zur Seite zieht.",
+   "Ziehe das Bein vor oder am Standbein vorbei nach innen.",
+   "Lass es langsam zurückgleiten, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Stabil stehen, sauber heranziehen.",
+  "breathing": "Beim Heranziehen ausatmen, beim Öffnen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Hüfte dreht mit.",
+    "fix": "Becken nach vorn ausgerichtet lassen."
+   },
+   {
+    "error": "Das Kabel reißt das Bein nach außen.",
+    "fix": "Rückweg bremsen und weniger Gewicht wählen."
+   }
+  ],
+  "safety": [
+   "Beginne leicht und mit kleinem Weg, damit die Leiste nicht überdehnt wird."
+  ]
+ },
+ "copenhagen_plank": {
+  "aka": [
+   "Adduktoren-Seitstütz",
+   "Kopenhagener Stütz",
+   "Copenhagen Adduction"
+  ],
+  "summary": "Fordernder Seitstütz für die Adduktoren, die schrägen Bauchmuskeln und den Rumpf. Für Fortgeschrittene.",
+  "steps": [
+   "Lege dich seitlich neben eine Bank und stütze den Unterarm unter der Schulter auf.",
+   "Lege das obere Bein auf die Bank, zum Einstieg mit dem Knie, fortgeschritten mit dem Fuß.",
+   "Hebe die Hüfte, bis der Körper eine gerade Linie bildet, das untere Bein folgt zur Bank.",
+   "Halte die Position, senke dich kontrolliert ab und wechsle dann die Seite."
+  ],
+  "cue": "Oberes Bein drückt, Hüfte hoch.",
+  "breathing": "Während des Haltens ruhig weiteratmen.",
+  "mistakes": [
+   {
+    "error": "Die Hüfte sackt ab.",
+    "fix": "Kürzer halten oder mit dem Knie statt dem Fuß auf der Bank beginnen."
+   },
+   {
+    "error": "Die Hüfte knickt nach hinten ab.",
+    "fix": "Gesäß anspannen und Becken nach vorn schieben."
+   },
+   {
+    "error": "Die Schulter sinkt ein.",
+    "fix": "Den Unterarm aktiv in den Boden drücken."
+   }
+  ],
+  "safety": [
+   "Steigere langsam, beginne mit dem Knie auf der Bank und brich bei Ziehen in der Leiste ab.",
+   "Die Bank muss stabil stehen. Bei Beschwerden in Schulter oder Knie eine leichtere Übung wählen."
+  ]
+ },
+ "fire_hydrant": {
+  "aka": [
+   "Hydrant",
+   "Seitliches Beinheben im Vierfüßlerstand"
+  ],
+  "summary": "Kräftigt die Abduktoren, Gesäß und Rumpf helfen mit. Ohne Geräte und gut zum Aufwärmen.",
+  "steps": [
+   "Gehe in den Vierfüßlerstand, Hände unter den Schultern, Knie unter der Hüfte.",
+   "Spanne den Bauch an und halte den Rücken gerade.",
+   "Hebe ein gebeugtes Bein zur Seite, ohne das Becken mitzudrehen.",
+   "Senke das Knie langsam, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Knie seitlich, Rumpf ruhig.",
+  "breathing": "Beim Heben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du verlagerst das Gewicht weit zur Gegenseite.",
+    "fix": "Beide Hände gleich belasten und das Bein weniger hoch heben."
+   },
+   {
+    "error": "Die Arme knicken ein.",
+    "fix": "Ellbogen locker gestreckt halten und den Boden wegschieben."
+   }
+  ],
+  "safety": [
+   "Polstere die Knie und stütze bei Druck im Handgelenk auf den Unterarmen."
+  ]
+ },
+ "hip_flexor_march": {
+  "aka": [
+   "Band March",
+   "Kniehebemarsch mit Band",
+   "Hüftbeuger mit Miniband"
+  ],
+  "summary": "Kräftigt die Hüftbeuger, Bauch und vordere Oberschenkel arbeiten mit. Nützlich für Läufer und als Ergänzung zum Sitzalltag.",
+  "steps": [
+   "Lege ein kleines Band um beide Füße und stehe aufrecht, bei Bedarf nahe einer Wand.",
+   "Spanne den Bauch an und verlagere das Gewicht auf ein Bein.",
+   "Hebe das andere Knie gegen den Widerstand etwa bis auf Hüfthöhe.",
+   "Setze den Fuß langsam ab, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Groß bleiben, Knie hoch.",
+  "breathing": "Beim Anheben ausatmen, beim Absetzen einatmen.",
+  "mistakes": [
+   {
+    "error": "Du lehnst dich nach hinten.",
+    "fix": "Rippen über dem Becken halten und nur so hoch heben, wie das geht."
+   },
+   {
+    "error": "Du lässt das Bein fallen.",
+    "fix": "Den Fuß bewusst und leise absetzen."
+   }
+  ],
+  "safety": [
+   "Achte darauf, dass das Band sicher am Fuß sitzt und nicht abrutschen und zurückschnellen kann."
+  ]
+ },
+ "psoas_hold": {
+  "aka": [
+   "Psoas Hold",
+   "Knie halten im Einbeinstand",
+   "Hüftbeuger halten"
+  ],
+  "summary": "Statisches Halten für die Hüftbeuger, Bauch und seitliche Hüfte stabilisieren. Schult nebenbei das Gleichgewicht.",
+  "steps": [
+   "Stehe aufrecht, bei Bedarf mit einer Hand nahe an einer Wand.",
+   "Hebe ein Knie mit beiden Händen über Hüfthöhe an und richte den Oberkörper auf.",
+   "Lass los und halte das Knie allein aus der Kraft der Hüfte so hoch wie möglich.",
+   "Setze den Fuß kontrolliert ab und wechsle dann die Seite."
+  ],
+  "cue": "Aufrecht stehen, Knie oben halten.",
+  "breathing": "Ruhig weiteratmen und die Luft nicht anhalten.",
+  "mistakes": [
+   {
+    "error": "Der Rücken wird rund oder lehnt zurück.",
+    "fix": "Brustbein anheben und das Knie etwas tiefer halten."
+   },
+   {
+    "error": "Die Hüfte des Standbeins schiebt zur Seite.",
+    "fix": "Gesäß des Standbeins anspannen und das Becken gerade halten."
+   }
+  ],
+  "safety": [
+   "Übe nahe an einer Wand und höre bei Zwicken in der Leiste auf."
+  ]
+ },
+ "calf_raise": {
+  "aka": [
+   "Calf Raise",
+   "Fersenheben",
+   "Zehenstand"
+  ],
+  "summary": "Kräftigt die Waden mit dem eigenen Körpergewicht. Überall machbar, auf einer Stufe mit größerem Bewegungsweg.",
+  "steps": [
+   "Stehe hüftbreit, auf Wunsch mit den Ballen auf einer Stufe, und halte dich leicht fest.",
+   "Drücke dich über die Fußballen so hoch wie möglich.",
+   "Halte oben kurz.",
+   "Senke die Fersen langsam ab, bis du eine angenehme Dehnung spürst."
+  ],
+  "cue": "Ganz hoch, langsam tief.",
+  "breathing": "Beim Hochgehen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du federst schnell auf und ab.",
+    "fix": "Oben und unten kurz anhalten."
+   },
+   {
+    "error": "Du knickst über die Außenkante.",
+    "fix": "Druck auf Großzehenballen und zweiter Zehe halten."
+   }
+  ],
+  "safety": [
+   "Auf einer Stufe immer festhalten und bei gereizter Achillessehne nicht tief absenken."
+  ]
+ },
+ "calf_raise_single": {
+  "aka": [
+   "Single Leg Calf Raise",
+   "Einbeiniges Fersenheben"
+  ],
+  "summary": "Kräftigt jede Wade einzeln und deutlich intensiver als beidbeinig, ohne dass du Geräte brauchst.",
+  "steps": [
+   "Stelle dich auf einen Fußballen, gern auf einer Stufe, und halte dich an einer Wand fest.",
+   "Hebe die Ferse so hoch wie möglich, das Knie bleibt fast gestreckt.",
+   "Halte oben kurz und senke die Ferse langsam ab.",
+   "Beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Eine Wade, voller Weg.",
+  "breathing": "Beim Hochgehen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du ziehst dich mit den Händen hoch.",
+    "fix": "Die Hand dient nur dem Gleichgewicht."
+   },
+   {
+    "error": "Du nutzt nur den halben Weg.",
+    "fix": "Weniger Wiederholungen machen, dafür ganz hoch und tief."
+   }
+  ],
+  "safety": [
+   "Sorge für eine rutschfeste Stufe und eine Haltemöglichkeit, bei Schmerz an der Achillessehne abbrechen."
+  ]
+ },
+ "calf_raise_dumbbell": {
+  "aka": [
+   "Wadenheben mit Gewicht",
+   "Dumbbell Calf Raise"
+  ],
+  "summary": "Trainiert die Waden mit zusätzlichem Gewicht und fordert dabei die Griffkraft. Der nächste Schritt nach dem Körpergewicht.",
+  "steps": [
+   "Halte in jeder Hand eine Kurzhantel und stehe hüftbreit, gern mit den Ballen auf einer Scheibe.",
+   "Drücke dich mit fast gestreckten Knien auf die Fußballen.",
+   "Halte oben kurz und bleibe aufrecht.",
+   "Senke die Fersen langsam wieder ab."
+  ],
+  "cue": "Senkrecht hoch wie im Aufzug.",
+  "breathing": "Beim Hochgehen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du wippst mit Knien und Hüfte.",
+    "fix": "Beine ruhig halten und nur im Sprunggelenk bewegen."
+   },
+   {
+    "error": "Du kippst nach vorn.",
+    "fix": "Blick geradeaus und Gewicht über den Ballen halten."
+   }
+  ],
+  "safety": [
+   "Die Erhöhung muss flach und kippsicher aufliegen. Wähle Hanteln, die du sicher halten kannst."
+  ]
+ },
+ "calf_raise_machine": {
+  "aka": [
+   "Standing Calf Raise",
+   "Wadenmaschine stehend"
+  ],
+  "summary": "Kräftigt die Waden geführt und mit gut steigerbarem Gewicht, bei gestreckten Knien.",
+  "steps": [
+   "Stelle die Schulterpolster passend ein, gehe darunter und setze die Ballen auf die Plattform.",
+   "Richte dich auf, spanne den Rumpf an und löse, falls vorhanden, die Sicherung.",
+   "Drücke dich so hoch wie möglich auf die Ballen.",
+   "Senke die Fersen langsam bis zur angenehmen Dehnung ab."
+  ],
+  "cue": "Gerade Säule, voller Weg.",
+  "breathing": "Beim Hochgehen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du beugst die Knie, um mehr zu bewegen.",
+    "fix": "Gewicht verringern und die Knie fast gestreckt lassen."
+   },
+   {
+    "error": "Du federst im unteren Punkt.",
+    "fix": "Unten kurz ruhen und dann gleichmäßig hochdrücken."
+   }
+  ],
+  "safety": [
+   "Stelle die Polsterhöhe richtig ein und lege nach dem Satz die Sicherung wieder ein."
+  ]
+ },
+ "calf_raise_seated": {
+  "aka": [
+   "Seated Calf Raise",
+   "Wadenmaschine sitzend"
+  ],
+  "summary": "Kräftigt die Waden bei gebeugtem Knie, was vor allem den tiefen Wadenmuskel fordert. Gut als Ergänzung zum Stehen.",
+  "steps": [
+   "Setze dich, lege das Polster knapp oberhalb der Knie auf und setze die Ballen auf die Kante.",
+   "Hebe die Fersen leicht an und löse die Sicherung.",
+   "Drücke die Fersen so hoch wie möglich.",
+   "Senke sie langsam tief ab und lege am Satzende die Sicherung wieder ein."
+  ],
+  "cue": "Fersen tief, dann ganz hoch.",
+  "breathing": "Beim Hochdrücken ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du hilfst mit den Händen nach.",
+    "fix": "Hände nur ablegen und das Gewicht anpassen."
+   },
+   {
+    "error": "Die Bewegung ist sehr klein.",
+    "fix": "Weniger Gewicht wählen und den ganzen Weg nutzen."
+   }
+  ],
+  "safety": [
+   "Sitzpolster fest über den Oberschenkeln einstellen und die Sicherung erst im stabilen Sitz lösen."
+  ]
+ },
+ "tibialis_raise": {
+  "aka": [
+   "Tibialis Raise",
+   "Schienbeinheben",
+   "Zehenheben an der Wand"
+  ],
+  "summary": "Kräftigt die Unterschenkel an der Vorderseite beim Schienbein. Eine einfache Ergänzung zum Wadentraining und für Läufer.",
+  "steps": [
+   "Lehne Rücken und Gesäß an eine Wand und stelle die Füße ein Stück davor auf.",
+   "Halte die Beine fast gestreckt.",
+   "Ziehe die Zehen und Fußballen so weit wie möglich Richtung Schienbein.",
+   "Senke die Füße langsam wieder ab, ohne sie ganz zu entlasten."
+  ],
+  "cue": "Zehen hoch, Fersen bleiben.",
+  "breathing": "Ruhig und gleichmäßig weiteratmen.",
+  "mistakes": [
+   {
+    "error": "Du schiebst die Hüfte vor und zurück.",
+    "fix": "Gesäß an der Wand lassen und nur die Füße bewegen."
+   },
+   {
+    "error": "Du lässt die Füße fallen.",
+    "fix": "Den Rückweg langsam bremsen."
+   }
+  ],
+  "safety": [
+   "Stehe auf rutschfestem Boden. Je näher die Füße an der Wand, desto leichter ist die Übung."
+  ]
+ },
+ "curl_barbell": {
+  "aka": [
+   "Langhantelcurls",
+   "Barbell Curl",
+   "Armbeugen mit Langhantel"
+  ],
+  "summary": "Der klassische Aufbau für den Bizeps, die Unterarme arbeiten mit. Mit beiden Armen lässt sich gut Gewicht steigern.",
+  "steps": [
+   "Stehe hüftbreit und halte die Stange schulterbreit im Untergriff vor den Oberschenkeln.",
+   "Spanne Bauch und Gesäß an und lass die Ellbogen nah am Körper.",
+   "Beuge die Arme, bis die Stange etwa auf Brusthöhe ist.",
+   "Senke sie langsam ab, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Ellbogen fest, Stange hoch.",
+  "breathing": "Beim Beugen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du schwingst mit dem Oberkörper.",
+    "fix": "Gewicht verringern und Rumpf anspannen."
+   },
+   {
+    "error": "Die Ellbogen wandern weit nach vorn.",
+    "fix": "Oberarme seitlich am Körper halten."
+   },
+   {
+    "error": "Die Handgelenke knicken ab.",
+    "fix": "Handgelenke in Verlängerung der Unterarme halten."
+   }
+  ],
+  "safety": [
+   "Sichere die Scheiben mit Verschlüssen. Bei Beschwerden im Handgelenk zur SZ-Stange wechseln."
+  ]
+ },
+ "curl_ez": {
+  "aka": [
+   "SZ-Curls",
+   "EZ Curl",
+   "Armbeugen mit SZ-Stange"
+  ],
+  "summary": "Kräftigt den Bizeps mit Hilfe der Unterarme. Die gewinkelten Griffe sind für viele angenehmer als eine gerade Stange.",
+  "steps": [
+   "Stehe hüftbreit und greife die SZ-Stange an den schrägen Stellen, die Handflächen zeigen nach vorn.",
+   "Lege die Oberarme an den Körper und spanne den Rumpf an.",
+   "Beuge die Ellbogen und führe die Stange Richtung Brust.",
+   "Lass sie kontrolliert sinken, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Nur die Unterarme bewegen sich.",
+  "breathing": "Beim Beugen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du holst Schwung aus der Hüfte.",
+    "fix": "Leichter wählen oder mit dem Rücken an einer Wand stehen."
+   },
+   {
+    "error": "Du bremst den Rückweg nicht.",
+    "fix": "Über etwa zwei Sekunden absenken."
+   }
+  ],
+  "safety": [
+   "Befestige Verschlüsse und wähle ein Gewicht, bei dem die Ellbogen ruhig bleiben."
+  ]
+ },
+ "curl_dumbbell": {
+  "aka": [
+   "Kurzhantelcurls",
+   "Dumbbell Curl",
+   "Armbeugen mit Kurzhanteln"
+  ],
+  "summary": "Trainiert den Bizeps und die Unterarme. Jeder Arm arbeitet für sich, die Handgelenke können sich frei drehen.",
+  "steps": [
+   "Stehe aufrecht, die Hanteln hängen seitlich, die Handflächen zeigen zum Körper.",
+   "Beuge die Arme und drehe dabei die Handflächen nach oben.",
+   "Führe die Hanteln bis vor die Schultern, die Ellbogen bleiben nah am Körper.",
+   "Senke sie langsam ab und drehe die Handflächen wieder zurück."
+  ],
+  "cue": "Beim Heben aufdrehen.",
+  "breathing": "Beim Beugen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Oberkörper pendelt mit.",
+    "fix": "Bauch anspannen und leichtere Hanteln nehmen."
+   },
+   {
+    "error": "Die Arme werden unten nicht gestreckt.",
+    "fix": "Bis fast zur Streckung absenken."
+   }
+  ],
+  "safety": [
+   "Wähle Hanteln, mit denen du ohne Schwung arbeitest, und halte seitlich Abstand zu anderen."
+  ]
+ },
+ "curl_hammer": {
+  "aka": [
+   "Hammer Curl",
+   "Hammergriff-Curls",
+   "Neutrale Curls"
+  ],
+  "summary": "Kräftigt Bizeps und Unterarme im neutralen Griff. Eine gute Ergänzung zu normalen Curls.",
+  "steps": [
+   "Stehe aufrecht, die Hanteln hängen seitlich, die Daumen zeigen nach vorn.",
+   "Lass die Oberarme am Körper und spanne den Rumpf an.",
+   "Beuge die Arme, ohne die Handgelenke zu drehen.",
+   "Senke die Hanteln langsam bis fast zur Armstreckung ab."
+  ],
+  "cue": "Daumen oben, Ellbogen still.",
+  "breathing": "Beim Beugen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen schwingen mit.",
+    "fix": "Oberarme bewusst an den Seiten halten."
+   },
+   {
+    "error": "Du ziehst die Schultern hoch.",
+    "fix": "Schultern tief lassen und weniger Gewicht nehmen."
+   }
+  ],
+  "safety": [
+   "Halte die Handgelenke gerade und steigere das Gewicht nur in kleinen Schritten."
+  ]
+ },
+ "curl_incline": {
+  "aka": [
+   "Incline Dumbbell Curl",
+   "Curls auf der Schrägbank"
+  ],
+  "summary": "Trainiert den Bizeps in gedehnter Ausgangslage, die Unterarme helfen mit. Für alle, die Curls sauber beherrschen.",
+  "steps": [
+   "Stelle die Bank auf etwa 45 bis 60 Grad und setze dich mit dem Rücken fest an die Lehne.",
+   "Lass die Arme mit den Hanteln locker hängen, die Schultern bleiben hinten.",
+   "Beuge die Arme, während die Oberarme ruhig nach unten zeigen.",
+   "Senke die Hanteln langsam ab, ohne die Ellbogen ruckartig zu strecken."
+  ],
+  "cue": "Schultern hinten, Oberarme still.",
+  "breathing": "Beim Beugen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Schultern rollen nach vorn.",
+    "fix": "Schulterblätter an der Lehne halten."
+   },
+   {
+    "error": "Die Ellbogen wandern nach vorn.",
+    "fix": "Leichtere Hanteln nehmen und nur die Unterarme bewegen."
+   }
+  ],
+  "safety": [
+   "Nimm deutlich weniger Gewicht als im Stehen. Bei Ziehen in der Schulter die Lehne steiler stellen."
+  ]
+ },
+ "curl_concentration": {
+  "aka": [
+   "Concentration Curl",
+   "Sitzcurls am Knie"
+  ],
+  "summary": "Isoliert den Bizeps eines Arms. Durch die Abstützung am Oberschenkel gelingt das ohne Schwung.",
+  "steps": [
+   "Setze dich breitbeinig auf die Bank und stütze den Ellbogen an der Innenseite des Oberschenkels ab.",
+   "Lass die Hantel mit fast gestrecktem Arm hängen und halte den Rücken gerade.",
+   "Beuge den Arm, bis die Hantel nahe der Schulter ist.",
+   "Senke sie langsam, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Ellbogen anlehnen, nichts schwingen.",
+  "breathing": "Beim Beugen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du hilfst mit dem Oberkörper.",
+    "fix": "Rumpf still halten und weniger Gewicht wählen."
+   },
+   {
+    "error": "Der Ellbogen verrutscht.",
+    "fix": "Fest an der Oberschenkelinnenseite abstützen."
+   }
+  ],
+  "safety": [
+   "Den Arm unten nicht überstrecken und die Füße stabil aufstellen."
+  ]
+ },
+ "curl_preacher": {
+  "aka": [
+   "Preacher Curl",
+   "Curls an der Scottbank",
+   "Larry-Scott-Curls"
+  ],
+  "summary": "Trainiert den Bizeps mit aufgelegten Oberarmen, die Unterarme arbeiten mit. Verhindert Schwung weitgehend.",
+  "steps": [
+   "Stelle den Sitz so ein, dass die Achseln nahe an der Polsterkante liegen und die Oberarme aufliegen.",
+   "Greife die SZ-Stange an den schrägen Stellen im Untergriff.",
+   "Beuge die Arme, bis die Unterarme fast senkrecht stehen.",
+   "Senke die Stange sehr kontrolliert ab und stoppe kurz vor der Streckung."
+  ],
+  "cue": "Unten nie fallen lassen.",
+  "breathing": "Beim Beugen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du streckst unten ruckartig durch.",
+    "fix": "Langsam senken und kurz vor der Streckung umkehren."
+   },
+   {
+    "error": "Das Gesäß hebt vom Sitz ab.",
+    "fix": "Gewicht verringern und sitzen bleiben."
+   }
+  ],
+  "safety": [
+   "Die Ellbogen sind hier stark belastet: moderat wählen und nie federnd in die Streckung gehen.",
+   "Lass dir die Stange anreichen oder nutze die Ablage, statt sie aus der Streckung aufzunehmen."
+  ]
+ },
+ "curl_cable": {
+  "aka": [
+   "Cable Curl",
+   "Kabelcurls"
+  ],
+  "summary": "Kräftigt Bizeps und Unterarme mit gleichmäßigem Zug über den ganzen Weg. Leicht zu erlernen.",
+  "steps": [
+   "Befestige eine Stange unten am Kabelzug und greife sie im Untergriff.",
+   "Stehe aufrecht nahe am Gerät, die Ellbogen am Körper.",
+   "Beuge die Arme und führe die Stange Richtung Brust.",
+   "Lass sie langsam zurück, ohne die Gewichte abzusetzen."
+  ],
+  "cue": "Zug halten, Ellbogen halten.",
+  "breathing": "Beim Beugen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du lehnst dich weit zurück.",
+    "fix": "Gewicht verringern und senkrecht stehen."
+   },
+   {
+    "error": "Die Ellbogen ziehen nach hinten.",
+    "fix": "Oberarme neben dem Rumpf ruhen lassen."
+   }
+  ],
+  "safety": [
+   "Prüfe, ob der Griff sicher eingehängt ist, bevor du ziehst."
+  ]
+ },
+ "curl_band": {
+  "aka": [
+   "Band Curl",
+   "Curls mit Widerstandsband",
+   "Armbeugen mit Band"
+  ],
+  "summary": "Trainiert Bizeps und Unterarme mit einem Widerstandsband. Praktisch für zu Hause und unterwegs.",
+  "steps": [
+   "Stelle dich mittig auf das Band und halte die Enden mit den Handflächen nach vorn.",
+   "Lege die Ellbogen an den Körper und stehe aufrecht.",
+   "Beuge die Arme gegen den Zug bis vor die Schultern.",
+   "Führe die Hände langsam zurück, das Band bleibt leicht gespannt."
+  ],
+  "cue": "Gegen den Zug, auch zurück.",
+  "breathing": "Beim Beugen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Das Band schnellt zurück.",
+    "fix": "Den Rückweg bewusst bremsen."
+   },
+   {
+    "error": "Die Ellbogen wandern nach vorn.",
+    "fix": "Oberarme am Rumpf halten oder ein leichteres Band nehmen."
+   }
+  ],
+  "safety": [
+   "Prüfe das Band auf Risse und stelle dich so darauf, dass es nicht unter den Füßen wegrutscht."
+  ]
+ },
+ "curl_reverse": {
+  "aka": [
+   "Curls im Obergriff",
+   "Umgekehrte Curls",
+   "Reverse Curl"
+  ],
+  "summary": "Kräftigt vor allem die Unterarme, Bizeps und Handgelenke arbeiten mit. Gut für die Griffkraft.",
+  "steps": [
+   "Stehe aufrecht und greife die Stange schulterbreit im Obergriff.",
+   "Halte die Ellbogen am Körper und die Handgelenke gerade.",
+   "Beuge die Arme, bis die Stange etwa auf Brusthöhe ist.",
+   "Senke sie langsam ab, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Handrücken nach oben, Gelenk gerade.",
+  "breathing": "Beim Beugen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Handgelenke klappen nach unten.",
+    "fix": "Leichter wählen und die Handgelenke fest halten."
+   },
+   {
+    "error": "Die Ellbogen stehen seitlich ab.",
+    "fix": "Oberarme eng am Körper führen."
+   }
+  ],
+  "safety": [
+   "Nimm deutlich weniger als bei normalen Curls und wähle die SZ-Stange, wenn das Handgelenk zwickt."
+  ]
+ },
+ "curl_machine": {
+  "aka": [
+   "Machine Curl",
+   "Bizepsmaschine"
+  ],
+  "summary": "Trainiert den Bizeps in geführter Bahn. Durch die Führung gut für Einsteiger und saubere Sätze geeignet.",
+  "steps": [
+   "Stelle den Sitz so ein, dass die Ellbogen auf Höhe der Drehachse liegen.",
+   "Lege die Oberarme auf das Polster und greife die Griffe.",
+   "Beuge die Arme gleichmäßig, so weit die Maschine es zulässt.",
+   "Senke das Gewicht langsam bis fast zur Streckung."
+  ],
+  "cue": "Ellbogen an die Achse.",
+  "breathing": "Beim Beugen ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen heben vom Polster ab.",
+    "fix": "Gewicht verringern und die Oberarme aufliegen lassen."
+   },
+   {
+    "error": "Du streckst unten hart durch.",
+    "fix": "Kurz vor der Streckung sanft umkehren."
+   }
+  ],
+  "safety": [
+   "Sitzhöhe vor dem Satz einstellen, damit die Ellbogen nicht verdreht belastet werden."
+  ]
+ },
+ "triceps_pushdown": {
+  "aka": [
+   "Triceps Pushdown",
+   "Trizeps am Kabel",
+   "Armstrecken am Seil"
+  ],
+  "summary": "Isoliert den Trizeps mit gleichmäßigem Zug. Einfach zu lernen und gut steigerbar.",
+  "steps": [
+   "Befestige Stange oder Seil oben am Kabelzug und greife mit gebeugten Armen.",
+   "Stehe leicht vorgeneigt, die Oberarme liegen am Körper.",
+   "Strecke die Arme nach unten, bis sie fast ganz gerade sind.",
+   "Lass die Unterarme langsam bis etwa zum rechten Winkel oder etwas höher zurückkommen."
+  ],
+  "cue": "Ellbogen kleben an den Seiten.",
+  "breathing": "Beim Strecken ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen wandern nach vorn.",
+    "fix": "Oberarme fest am Rumpf halten."
+   },
+   {
+    "error": "Du drückst mit dem Körpergewicht.",
+    "fix": "Gewicht verringern und den Oberkörper ruhig halten."
+   }
+  ],
+  "safety": [
+   "Prüfe den Karabiner und lass den Griff nicht unkontrolliert nach oben schnellen."
+  ]
+ },
+ "triceps_overhead_cable": {
+  "aka": [
+   "Overhead Extension am Kabel",
+   "Armstrecken über Kopf"
+  ],
+  "summary": "Trainiert den Trizeps in gedehnter Position über Kopf. Passend, wenn das Drücken nach unten sicher gelingt.",
+  "steps": [
+   "Befestige ein Seil am Kabelzug, greife es und drehe dich vom Gerät weg, die Hände hinter dem Kopf.",
+   "Mache einen Ausfallschritt, spanne den Bauch an und richte die Ellbogen nach vorn oben.",
+   "Strecke die Arme nach vorn oben, ohne die Oberarme zu bewegen.",
+   "Führe die Hände langsam hinter den Kopf zurück."
+  ],
+  "cue": "Oberarme still, Rumpf fest.",
+  "breathing": "Beim Strecken ausatmen, beim Beugen einatmen.",
+  "mistakes": [
+   {
+    "error": "Du gehst ins Hohlkreuz.",
+    "fix": "Bauch anspannen, Rippen senken und leichter wählen."
+   },
+   {
+    "error": "Die Ellbogen gehen weit auseinander.",
+    "fix": "Ellbogen etwa schulterbreit nach vorn ausrichten."
+   }
+  ],
+  "safety": [
+   "Nur so tief beugen, wie Schulter und Ellbogen beschwerdefrei bleiben, und sicher stehen."
+  ]
+ },
+ "triceps_overhead_dumbbell": {
+  "aka": [
+   "Overhead Extension mit Kurzhantel",
+   "French Press im Sitzen"
+  ],
+  "summary": "Kräftigt den Trizeps mit nur einer Hantel, die beide Hände halten. Im Stehen oder Sitzen möglich.",
+  "steps": [
+   "Halte eine Hantel mit beiden Händen an der oberen Scheibe senkrecht über dem Kopf.",
+   "Spanne den Bauch an, die Ellbogen zeigen nach vorn.",
+   "Senke die Hantel langsam hinter den Kopf.",
+   "Strecke die Arme wieder, ohne die Ellbogen nach außen zu drücken."
+  ],
+  "cue": "Ellbogen zeigen zur Decke.",
+  "breathing": "Beim Absenken einatmen, beim Strecken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Der untere Rücken biegt durch.",
+    "fix": "Im Sitzen mit Lehne üben oder den Rumpf stärker anspannen."
+   },
+   {
+    "error": "Die Ellbogen klappen weit auf.",
+    "fix": "Gewicht verringern und die Ellbogen schmal halten."
+   }
+  ],
+  "safety": [
+   "Prüfe, ob die Scheiben fest sitzen, denn die Hantel bewegt sich über und hinter deinem Kopf."
+  ]
+ },
+ "triceps_skullcrusher": {
+  "aka": [
+   "Skullcrusher",
+   "Stirndrücken",
+   "Lying Triceps Extension"
+  ],
+  "summary": "Trainiert den Trizeps im Liegen mit freiem Gewicht. Für alle, die ihre Ellbogen und die Stange sicher kontrollieren.",
+  "steps": [
+   "Lege dich auf die Bank und halte die SZ-Stange mit gestreckten Armen über den Schultern.",
+   "Neige die Oberarme leicht Richtung Kopf und halte sie dort.",
+   "Beuge nur die Ellbogen und senke die Stange zur Stirn oder knapp dahinter.",
+   "Strecke die Arme kontrolliert wieder bis fast zur Endposition."
+  ],
+  "cue": "Nur die Ellbogen knicken.",
+  "breathing": "Beim Absenken einatmen, beim Strecken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen driften auseinander.",
+    "fix": "Schulterbreit halten und leichter wählen."
+   },
+   {
+    "error": "Die Oberarme pendeln mit.",
+    "fix": "Oberarme in ihrer Neigung fixieren."
+   }
+  ],
+  "safety": [
+   "Das Gewicht schwebt über dem Gesicht: moderat wählen, fest greifen und bei Bedarf sichern lassen.",
+   "Benutze Verschlüsse an der Stange und brich bei Ellbogenschmerzen ab."
+  ]
+ },
+ "triceps_kickback": {
+  "aka": [
+   "Kickbacks",
+   "Armstrecken nach hinten"
+  ],
+  "summary": "Kräftigt den Trizeps, die hintere Schulter hält den Oberarm in Position. Leichte Gewichte genügen.",
+  "steps": [
+   "Beuge dich mit geradem Rücken weit vor, in jeder Hand eine leichte Hantel.",
+   "Hebe die Oberarme an, bis sie neben dem Rumpf etwa waagerecht liegen.",
+   "Strecke die Unterarme nach hinten, bis die Arme gerade sind.",
+   "Führe sie langsam in den rechten Winkel zurück."
+  ],
+  "cue": "Oberarm parkt, Unterarm arbeitet.",
+  "breathing": "Beim Strecken ausatmen, beim Beugen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Oberarme sinken ab.",
+    "fix": "Leichtere Hanteln nehmen und die Ellbogen hoch halten."
+   },
+   {
+    "error": "Du schleuderst die Hanteln.",
+    "fix": "Langsam strecken und am Ende kurz halten."
+   }
+  ],
+  "safety": [
+   "Halte den Rücken gerade. Bei Bedarf eine Hand und ein Knie auf eine Bank stützen und einarmig üben."
+  ]
+ },
+ "triceps_bench_dip": {
+  "aka": [
+   "Bench Dips",
+   "Trizepsdips an der Bank"
+  ],
+  "summary": "Kräftigt den Trizeps, vordere Schulter und Brust helfen mit. Braucht nur eine stabile Bank oder Kiste.",
+  "steps": [
+   "Stütze die Hände hinter dir auf die Bankkante, die Füße stehen mit gebeugten Knien vorn.",
+   "Hebe das Gesäß von der Bank und ziehe die Schultern nach unten.",
+   "Senke dich nah an der Kante ab, höchstens bis die Oberarme fast waagerecht sind.",
+   "Drücke dich hoch, bis die Arme fast gestreckt sind."
+  ],
+  "cue": "Schultern tief, Rücken nah.",
+  "breathing": "Beim Absenken einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Schultern ziehen zu den Ohren.",
+    "fix": "Schulterblätter nach unten drücken und Brust offen halten."
+   },
+   {
+    "error": "Du sinkst zu tief.",
+    "fix": "Früher umkehren, bevor die Schulter vorn zieht."
+   },
+   {
+    "error": "Das Gesäß entfernt sich von der Bank.",
+    "fix": "Den Rücken dicht an der Kante führen."
+   }
+  ],
+  "safety": [
+   "Die Bank darf nicht wegrutschen. Bei Beschwerden in Schulter oder Handgelenk eine andere Übung wählen."
+  ]
+ },
+ "triceps_band": {
+  "aka": [
+   "Band Pushdown",
+   "Armstrecken mit Band"
+  ],
+  "summary": "Trainiert den Trizeps mit einem Widerstandsband. Ein gelenkschonend dosierbarer Einstieg für zu Hause.",
+  "steps": [
+   "Befestige das Band sicher oben und greife die Enden mit gebeugten Armen.",
+   "Stehe aufrecht, die Ellbogen am Körper.",
+   "Strecke die Arme nach unten, bis sie fast gerade sind.",
+   "Lass die Hände langsam zurück nach oben kommen."
+  ],
+  "cue": "Nach unten strecken, sanft zurück.",
+  "breathing": "Beim Strecken ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen lösen sich vom Körper.",
+    "fix": "Oberarme an den Seiten halten."
+   },
+   {
+    "error": "Das Band zieht die Hände hoch.",
+    "fix": "Rückweg bremsen oder ein leichteres Band nutzen."
+   }
+  ],
+  "safety": [
+   "Prüfe den Befestigungspunkt und das Band, damit nichts abreißt oder ins Gesicht schnellt."
+  ]
+ },
+ "wrist_curl": {
+  "aka": [
+   "Wrist Curl",
+   "Handgelenkbeugen",
+   "Unterarmcurls"
+  ],
+  "summary": "Kräftigt die Handgelenke und Unterarme an der Innenseite. Nützlich für Griffkraft und viele Sportarten.",
+  "steps": [
+   "Setze dich, lege die Unterarme auf die Oberschenkel, Handflächen oben, Hände über die Knie hinaus.",
+   "Lass die Hanteln langsam nach unten sinken.",
+   "Beuge die Handgelenke nach oben, die Unterarme bleiben liegen.",
+   "Senke wieder kontrolliert ab."
+  ],
+  "cue": "Kleiner Weg, ruhiges Tempo.",
+  "breathing": "Ruhig und gleichmäßig weiteratmen.",
+  "mistakes": [
+   {
+    "error": "Die Unterarme heben ab.",
+    "fix": "Aufliegen lassen und nur das Handgelenk bewegen."
+   },
+   {
+    "error": "Du wippst mit Schwung.",
+    "fix": "Leichtere Hanteln nehmen und langsam arbeiten."
+   }
+  ],
+  "safety": [
+   "Beginne sehr leicht, umschließe den Griff mit dem Daumen und höre bei Schmerz im Handgelenk auf."
+  ]
+ },
+ "wrist_extension": {
+  "aka": [
+   "Reverse Wrist Curl",
+   "Handgelenkstrecken"
+  ],
+  "summary": "Kräftigt die Außenseite der Unterarme und die Handgelenke. Ein Ausgleich zu viel Greifen und Beugen.",
+  "steps": [
+   "Setze dich, lege die Unterarme auf die Oberschenkel, Handrücken oben, Hände über die Knie hinaus.",
+   "Lass die Handgelenke mit leichten Hanteln langsam nach unten sinken.",
+   "Hebe die Handrücken so weit an, wie es angenehm ist.",
+   "Senke die Hanteln langsam wieder ab."
+  ],
+  "cue": "Handrücken hoch, Arm liegt.",
+  "breathing": "Ruhig und gleichmäßig weiteratmen.",
+  "mistakes": [
+   {
+    "error": "Das Gewicht ist zu schwer.",
+    "fix": "Deutlich leichter wählen als beim Beugen."
+   },
+   {
+    "error": "Die Unterarme bewegen sich mit.",
+    "fix": "Fest auflegen und nur im Handgelenk bewegen."
+   }
+  ],
+  "safety": [
+   "Die Strecker sind schwach: mit sehr wenig Gewicht beginnen und bei Schmerz im Ellbogen aufhören."
+  ]
+ },
+ "wrist_rocks": {
+  "aka": [
+   "Wrist Rocks",
+   "Handgelenkmobilisation",
+   "Handgelenke aufwärmen"
+  ],
+  "summary": "Macht die Handgelenke beweglich und bereitet sie und die Unterarme auf Stützübungen vor.",
+  "steps": [
+   "Gehe in den Vierfüßlerstand, die Handflächen liegen flach unter den Schultern.",
+   "Verlagere das Gewicht langsam nach vorn über die Hände.",
+   "Wippe sanft zurück, ohne die Handflächen abzuheben.",
+   "Wiederhole auf Wunsch mit nach außen oder hinten gedrehten Fingern und wenig Gewicht."
+  ],
+  "cue": "Sanft wiegen, nie erzwingen.",
+  "breathing": "Ruhig und gleichmäßig weiteratmen.",
+  "mistakes": [
+   {
+    "error": "Du legst sofort viel Gewicht auf die Hände.",
+    "fix": "Klein beginnen und den Weg allmählich vergrößern."
+   },
+   {
+    "error": "Die Handballen heben ab.",
+    "fix": "Nur so weit wippen, wie die Hand flach bleiben kann."
+   }
+  ],
+  "safety": [
+   "Gehe nie in Schmerz hinein. Bei gedrehten Fingern das Gewicht besonders vorsichtig verlagern."
+  ]
+ }
+}

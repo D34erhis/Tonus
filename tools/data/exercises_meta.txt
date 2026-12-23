@@ -1,0 +1,219 @@
+# id | Name | Muster | Typ | Bereich | Level | Ausrüstung (a+b oder c/d) | primär | sekundär | Erfassung | einseitig | Gelenkbelastung | Jugend | leichter | schwerer | Wdh/Sek | Pause
+# Muskeln: cu cm cl df ds dr tr la ub lb bi ti fo wr ab ob dc qu ha gl ca ad av hf
+# Erfassung: w=Gewicht+Wdh, b=Körpergewicht+Wdh (Zusatzgewicht möglich), a=unterstützt, t=Zeit, c=Gewicht+Zeit, m=Minuten
+bench_press_barbell | Bankdrücken (Langhantel) | hpush | compound | upper | 2 | barbell+bench+rack | cm | df,ti,cl | w | 0 | sh1,wr1 | t | bench_press_dumbbell | | 6-10 | 150
+bench_press_dumbbell | Bankdrücken (Kurzhanteln) | hpush | compound | upper | 1 | dumbbell+bench | cm | df,ti,cl | w | 0 | sh1 | g | floor_press_dumbbell | bench_press_barbell | 8-12 | 120
+bench_press_smith | Bankdrücken (Multipresse) | hpush | compound | upper | 1 | machine+bench | cm | df,ti,cl | w | 0 | sh1,wr1 | t | chest_press_machine | bench_press_barbell | 8-12 | 120
+incline_press_barbell | Schrägbankdrücken (Langhantel) | hpush | compound | upper | 2 | barbell+bench+rack | cu | df,ti,cm | w | 0 | sh2,wr1 | t | incline_press_dumbbell | | 6-10 | 150
+incline_press_dumbbell | Schrägbankdrücken (Kurzhanteln) | hpush | compound | upper | 1 | dumbbell+bench | cu | df,ti,cm | w | 0 | sh1 | g | push_up_incline | incline_press_barbell | 8-12 | 120
+incline_press_machine | Schrägbrustpresse (Maschine) | hpush | compound | upper | 1 | machine | cu | df,ti,cm | w | 0 | sh1 | g | | incline_press_dumbbell | 8-12 | 90
+decline_press_dumbbell | Negativ-Bankdrücken (Kurzhanteln) | hpush | compound | upper | 2 | dumbbell+bench | cl | cm,ti | w | 0 | sh1 | t | bench_press_dumbbell | dips_chest | 8-12 | 120
+floor_press_dumbbell | Bodendrücken (Kurzhanteln) | hpush | compound | upper | 1 | dumbbell | cm | ti,df | w | 0 | | g | push_up_incline | bench_press_dumbbell | 8-12 | 90
+close_grip_bench_press | Enges Bankdrücken (Langhantel) | hpush | compound | upper | 2 | barbell+bench+rack | ti | cm,df | w | 0 | wr1,el1,sh1 | t | push_up_diamond | | 6-10 | 120
+chest_press_machine | Brustpresse (Maschine) | hpush | compound | upper | 1 | machine | cm | df,ti | w | 0 | sh1 | g | | bench_press_dumbbell | 8-12 | 90
+push_up | Liegestütz | hpush | compound | upper | 1 | none | cm | ti,df,dc | b | 0 | wr1 | g | push_up_incline | push_up_decline | 6-15 | 90
+push_up_knee | Liegestütz auf den Knien | hpush | compound | upper | 1 | none | cm | ti,df | b | 0 | wr1 | g | push_up_wall | push_up | 8-15 | 75
+push_up_incline | Liegestütz mit erhöhten Händen | hpush | compound | upper | 1 | bench/box | cl | cm,ti,df | b | 0 | | g | push_up_wall | push_up | 8-15 | 75
+push_up_decline | Liegestütz mit erhöhten Füßen | hpush | compound | upper | 2 | bench/box | cu | df,ti,cm,dc | b | 0 | wr1,sh1 | g | push_up | push_up_archer | 6-12 | 90
+push_up_diamond | Enger Liegestütz | hpush | compound | upper | 2 | none | ti | cm,df,dc | b | 0 | wr2,el1 | g | push_up_knee | | 6-12 | 90
+push_up_wall | Wandliegestütz | hpush | compound | upper | 1 | none | cm | ti,df | b | 0 | | g | | push_up_knee | 10-20 | 60
+push_up_archer | Archer-Liegestütz | hpush | compound | upper | 3 | none | cm | ti,df,dc | b | 1 | wr1,sh2 | t | push_up_decline | | 4-8 | 120
+push_up_band | Liegestütz mit Band | hpush | compound | upper | 2 | band | cm | ti,df,dc | b | 0 | wr1 | g | push_up | | 6-12 | 90
+fly_dumbbell | Fliegende (Kurzhanteln) | fly | isolation | upper | 2 | dumbbell+bench | cm | df | w | 0 | sh2 | t | pec_deck | | 10-15 | 75
+fly_incline_dumbbell | Schräge Fliegende (Kurzhanteln) | fly | isolation | upper | 2 | dumbbell+bench | cu | df | w | 0 | sh2 | t | cable_fly_low | | 10-15 | 75
+cable_fly | Fliegende am Kabelzug | fly | isolation | upper | 1 | cable | cm | df | w | 0 | sh1 | g | pec_deck | | 10-15 | 75
+cable_fly_low | Kabelzug von unten nach oben | fly | isolation | upper | 2 | cable | cu | df | w | 0 | sh1 | g | incline_press_machine | | 10-15 | 75
+cable_fly_high | Kabelzug von oben nach unten | fly | isolation | upper | 2 | cable | cl | cm | w | 0 | sh1 | g | pec_deck | | 10-15 | 75
+pec_deck | Butterfly (Maschine) | fly | isolation | upper | 1 | machine | cm | df | w | 0 | sh1 | g | | cable_fly | 10-15 | 75
+dips_chest | Dips vorgelehnt | hpush | compound | upper | 3 | dipBars | cl | ti,df | b | 0 | sh2,el1 | t | dips_assisted | | 5-10 | 120
+dips_assisted | Dips mit Unterstützung | hpush | compound | upper | 2 | machine/dipBars+band | cl | ti,df | a | 0 | sh1 | g | push_up_incline | dips_chest | 6-12 | 90
+dips_triceps | Dips aufrecht | hpush | compound | upper | 3 | dipBars | ti | cl,df | b | 0 | sh2,el1 | t | triceps_bench_dip | | 5-10 | 120
+pullover_dumbbell | Überzug (Kurzhantel) | vpull | isolation | upper | 2 | dumbbell+bench | la | cl,ti | w | 0 | sh2 | t | straight_arm_pulldown | | 10-12 | 75
+overhead_press_barbell | Schulterdrücken stehend (Langhantel) | vpush | compound | upper | 2 | barbell+rack | df | ds,ti,tr,dc | w | 0 | sh2,lb1,wr1 | t | overhead_press_dumbbell | | 6-10 | 150
+overhead_press_dumbbell | Schulterdrücken sitzend (Kurzhanteln) | vpush | compound | upper | 1 | dumbbell+bench | df | ds,ti,tr | w | 0 | sh2 | g | shoulder_press_machine | overhead_press_barbell | 8-12 | 120
+overhead_press_standing_dumbbell | Schulterdrücken stehend (Kurzhanteln) | vpush | compound | upper | 1 | dumbbell | df | ds,ti,tr,dc | w | 0 | sh2,lb1 | g | overhead_press_band | overhead_press_barbell | 8-12 | 120
+overhead_press_band | Schulterdrücken (Band) | vpush | compound | upper | 1 | band | df | ds,ti,tr | b | 0 | sh1 | g | | overhead_press_standing_dumbbell | 10-15 | 75
+arnold_press | Arnold-Press (Kurzhanteln) | vpush | compound | upper | 2 | dumbbell+bench | df | ds,ti,cu | w | 0 | sh2 | t | overhead_press_dumbbell | | 8-12 | 90
+shoulder_press_machine | Schulterpresse (Maschine) | vpush | compound | upper | 1 | machine | df | ds,ti | w | 0 | sh1 | g | | overhead_press_dumbbell | 8-12 | 90
+landmine_press | Landmine-Press | vpush | compound | upper | 2 | barbell | df | cu,ti,dc | w | 1 | sh1 | g | shoulder_press_machine | overhead_press_barbell | 8-12 | 90
+kettlebell_press | Kettlebell-Drücken einarmig | vpush | compound | upper | 2 | kettlebell | df | ds,ti,dc | w | 1 | sh2,wr1 | t | overhead_press_band | | 6-10 | 90
+pike_push_up | Pike-Liegestütz | vpush | compound | upper | 2 | none | df | ds,ti,cu | b | 0 | wr1,sh2 | g | push_up_incline | handstand_push_up | 5-12 | 90
+handstand_push_up | Handstand-Liegestütz an der Wand | vpush | compound | upper | 3 | none | df | ds,ti,tr,dc | b | 0 | wr2,sh2,ne2 | l | pike_push_up | | 3-8 | 150
+handstand_hold | Handstand an der Wand halten | vpush | stability | upper | 3 | none | df | ds,tr,dc,wr | t | 0 | wr2,sh2 | t | pike_push_up | handstand_push_up | 15-40 | 90
+lateral_raise_dumbbell | Seitheben (Kurzhanteln) | latraise | isolation | upper | 1 | dumbbell | ds | tr | w | 0 | sh1 | g | lateral_raise_band | | 10-15 | 60
+lateral_raise_cable | Seitheben am Kabelzug | latraise | isolation | upper | 2 | cable | ds | tr | w | 1 | sh1 | g | lateral_raise_dumbbell | | 10-15 | 60
+lateral_raise_machine | Seitheben (Maschine) | latraise | isolation | upper | 1 | machine | ds | | w | 0 | sh1 | g | | lateral_raise_cable | 10-15 | 60
+lateral_raise_band | Seitheben (Band) | latraise | isolation | upper | 1 | band | ds | tr | b | 0 | sh1 | g | | lateral_raise_dumbbell | 12-20 | 60
+front_raise_dumbbell | Frontheben (Kurzhanteln) | frontraise | isolation | upper | 1 | dumbbell | df | ds,cu | w | 0 | sh1 | g | | | 10-15 | 60
+rear_delt_fly_dumbbell | Reverse Flys vorgebeugt (Kurzhanteln) | reardelt | isolation | upper | 2 | dumbbell | dr | ub,tr | w | 0 | lb1 | g | band_pull_apart | | 10-15 | 60
+rear_delt_fly_cable | Reverse Flys am Kabelzug | reardelt | isolation | upper | 2 | cable | dr | ub | w | 0 | | g | band_pull_apart | | 10-15 | 60
+reverse_pec_deck | Reverse Butterfly (Maschine) | reardelt | isolation | upper | 1 | machine | dr | ub,tr | w | 0 | | g | | rear_delt_fly_cable | 10-15 | 60
+face_pull | Face Pulls | reardelt | isolation | upper | 1 | cable | dr | ub,tr | w | 0 | | g | band_pull_apart | | 12-15 | 60
+band_pull_apart | Band auseinanderziehen | reardelt | isolation | upper | 1 | band | dr | ub,tr | b | 0 | | g | | face_pull | 12-20 | 45
+upright_row_dumbbell | Aufrechtes Rudern (Kurzhanteln) | latraise | compound | upper | 2 | dumbbell | ds | tr,bi | w | 0 | sh2 | t | lateral_raise_dumbbell | | 10-12 | 75
+external_rotation_band | Außenrotation (Band) | rotator | isolation | upper | 1 | band | dr | ub | b | 1 | | g | | external_rotation_dumbbell | 12-20 | 45
+external_rotation_dumbbell | Außenrotation in Seitenlage (Kurzhantel) | rotator | isolation | upper | 1 | dumbbell | dr | ub | w | 1 | | g | external_rotation_band | | 12-15 | 45
+prone_y_raise | Y-Heben in Bauchlage | reardelt | isolation | upper | 1 | none | tr | dr,ub | b | 0 | | g | | rear_delt_fly_dumbbell | 10-15 | 45
+pull_up | Klimmzug im Obergriff | vpull | compound | upper | 3 | pullUpBar | la | ub,bi,fo,dr | b | 0 | sh1,el1 | g | pull_up_assisted | | 4-10 | 150
+chin_up | Klimmzug im Untergriff | vpull | compound | upper | 2 | pullUpBar | la | bi,ub,fo | b | 0 | sh1,el1 | g | pull_up_assisted | pull_up | 4-10 | 150
+pull_up_assisted | Klimmzug mit Unterstützung | vpull | compound | upper | 1 | pullUpBar+band/machine | la | ub,bi,fo | a | 0 | | g | lat_pulldown | chin_up | 6-12 | 120
+pull_up_negative | Negativ-Klimmzug | vpull | compound | upper | 2 | pullUpBar | la | bi,ub,fo | b | 0 | el1,sh1 | g | dead_hang | chin_up | 3-6 | 120
+dead_hang | Aktives Hängen | vpull | stability | upper | 1 | pullUpBar | fo | la,wr,tr | t | 0 | sh1 | g | | scapular_pull_up | 15-45 | 60
+scapular_pull_up | Schulterblatt-Klimmzug | vpull | isolation | upper | 1 | pullUpBar | tr | la,ub,fo | b | 0 | sh1 | g | dead_hang | pull_up_negative | 6-12 | 60
+lat_pulldown | Latzug im weiten Griff | vpull | compound | upper | 1 | cable/machine | la | ub,bi,dr | w | 0 | | g | lat_pulldown_band | pull_up_assisted | 8-12 | 90
+lat_pulldown_close | Latzug im engen Griff | vpull | compound | upper | 1 | cable/machine | la | bi,ub | w | 0 | | g | lat_pulldown_band | chin_up | 8-12 | 90
+lat_pulldown_band | Latzug (Band) | vpull | compound | upper | 1 | band | la | ub,bi | b | 0 | | g | | lat_pulldown | 10-15 | 60
+straight_arm_pulldown | Gestreckter Armzug am Kabel | vpull | isolation | upper | 1 | cable | la | ti,ab | w | 0 | | g | lat_pulldown | pullover_dumbbell | 10-15 | 60
+row_barbell | Langhantelrudern vorgebeugt | hpull | compound | upper | 2 | barbell | ub | la,bi,dr,lb | w | 0 | lb2 | t | row_dumbbell | | 6-10 | 120
+row_dumbbell | Kurzhantelrudern einarmig | hpull | compound | upper | 1 | dumbbell+bench/dumbbell+box | la | ub,bi,dr | w | 1 | lb1 | g | row_band | row_barbell | 8-12 | 75
+row_chest_supported | Rudern brustgestützt (Kurzhanteln) | hpull | compound | upper | 1 | dumbbell+bench | ub | la,dr,bi | w | 0 | | g | row_band | row_barbell | 8-12 | 90
+row_cable | Rudern am Kabelzug sitzend | hpull | compound | upper | 1 | cable | ub | la,bi,dr | w | 0 | lb1 | g | row_band | row_barbell | 8-12 | 90
+row_machine | Rudern (Maschine) | hpull | compound | upper | 1 | machine | ub | la,bi,dr | w | 0 | | g | | row_cable | 8-12 | 90
+row_t_bar | T-Bar-Rudern | hpull | compound | upper | 2 | barbell/machine | ub | la,bi,dr,lb | w | 0 | lb2 | t | row_chest_supported | row_barbell | 8-12 | 120
+row_inverted | Umgekehrtes Rudern | hpull | compound | upper | 1 | barbell+rack/pullUpBar | ub | la,bi,dr,dc | b | 0 | | g | row_band | pull_up_assisted | 6-12 | 90
+row_band | Rudern (Band) | hpull | compound | upper | 1 | band | ub | la,bi,dr | b | 0 | | g | | row_inverted | 10-20 | 60
+row_prone | Rudern in Bauchlage ohne Gerät | hpull | isolation | upper | 1 | none | ub | dr,la,lb | b | 0 | | g | | row_inverted | 10-15 | 45
+renegade_row | Renegade Row (Kurzhanteln) | hpull | stability | upper | 3 | dumbbell | ub | la,dc,ob,bi | w | 1 | wr1,lb1 | t | row_dumbbell | | 6-10 | 90
+shrug_dumbbell | Schulterheben (Kurzhanteln) | shrug | isolation | upper | 1 | dumbbell | tr | fo | w | 0 | ne1 | g | | shrug_barbell | 10-15 | 60
+shrug_barbell | Schulterheben (Langhantel) | shrug | isolation | upper | 2 | barbell | tr | fo | w | 0 | ne1 | t | shrug_dumbbell | | 8-12 | 75
+snow_angel_prone | Umgekehrter Schneeengel | reardelt | isolation | upper | 1 | none | dr | ub,tr,lb | b | 0 | sh1 | g | | prone_y_raise | 8-15 | 45
+superman | Superman | backext | isolation | core | 1 | none | lb | gl,ub | b | 0 | lb1 | g | bird_dog | back_extension | 10-15 | 45
+back_extension | Rückenstrecker (45-Grad-Bank) | backext | isolation | core | 1 | machine | lb | gl,ha | b | 0 | lb1 | g | superman | good_morning | 10-15 | 75
+good_morning | Good Morning (Langhantel) | hinge | compound | lower | 3 | barbell+rack | ha | lb,gl | w | 0 | lb3 | l | deadlift_romanian_dumbbell | | 8-10 | 120
+bird_dog | Bird Dog | antiext | stability | core | 1 | none | dc | lb,gl,dr | b | 1 | wr1 | g | | plank_shoulder_tap | 8-12 | 45
+squat_bodyweight | Kniebeuge ohne Gewicht | squat | compound | lower | 1 | none | qu | gl,ad | b | 0 | kn1 | g | squat_box | squat_goblet | 10-20 | 60
+squat_box | Kniebeuge auf die Bank | squat | compound | lower | 1 | bench/box | qu | gl | b | 0 | | g | | squat_bodyweight | 8-15 | 60
+squat_goblet | Goblet-Kniebeuge | squat | compound | lower | 1 | dumbbell/kettlebell | qu | gl,ad,dc | w | 0 | kn1 | g | squat_bodyweight | squat_front_barbell | 8-12 | 90
+squat_back_barbell | Kniebeuge (Langhantel) | squat | compound | lower | 2 | barbell+rack | qu | gl,ad,lb,ha | w | 0 | kn1,lb2 | t | squat_goblet | | 5-10 | 180
+squat_front_barbell | Frontkniebeuge (Langhantel) | squat | compound | lower | 3 | barbell+rack | qu | gl,ub,dc | w | 0 | kn1,wr2,lb1 | t | squat_goblet | | 5-8 | 180
+squat_dumbbell | Kniebeuge (Kurzhanteln) | squat | compound | lower | 1 | dumbbell | qu | gl,ad | w | 0 | kn1 | g | squat_bodyweight | squat_back_barbell | 8-12 | 90
+squat_sumo | Sumo-Kniebeuge (Kurzhantel) | squat | compound | lower | 1 | dumbbell/kettlebell | ad | gl,qu | w | 0 | kn1,hi1 | g | squat_bodyweight | deadlift_sumo | 8-12 | 90
+squat_smith | Kniebeuge (Multipresse) | squat | compound | lower | 1 | machine | qu | gl | w | 0 | kn1,lb1 | t | leg_press | squat_back_barbell | 8-12 | 120
+hack_squat | Hackenschmidt-Kniebeuge (Maschine) | squat | compound | lower | 2 | machine | qu | gl | w | 0 | kn2 | t | leg_press | squat_back_barbell | 8-12 | 120
+leg_press | Beinpresse | squat | compound | lower | 1 | machine | qu | gl,ad | w | 0 | kn1 | g | squat_box | hack_squat | 8-12 | 120
+squat_jump | Strecksprung aus der Kniebeuge | squat | plyo | lower | 2 | none | qu | gl,ca | b | 0 | kn2,an2 | g | squat_bodyweight | | 5-10 | 90
+wall_sit | Wandsitz | squat | stability | lower | 1 | none | qu | gl | t | 0 | kn1 | g | | squat_goblet | 20-60 | 60
+squat_cossack | Cossack Squat | lunge | compound | lower | 2 | none | ad | gl,qu | b | 1 | kn1,hi1 | g | lunge_lateral | | 6-10 | 60
+squat_single_leg | Einbeinige Kniebeuge zur Bank | squat | compound | lower | 3 | bench/box | qu | gl,av,ad | b | 1 | kn2 | g | split_squat | | 5-10 | 90
+squat_band | Kniebeuge mit Band | squat | compound | lower | 1 | band | qu | gl,av | b | 0 | kn1 | g | squat_bodyweight | squat_dumbbell | 10-20 | 60
+split_squat | Split Squat | lunge | compound | lower | 1 | none | qu | gl,ad | b | 1 | kn1 | g | squat_box | split_squat_bulgarian | 8-15 | 60
+split_squat_bulgarian | Bulgarian Split Squat (Kurzhanteln) | lunge | compound | lower | 2 | dumbbell+bench | qu | gl,ad,ha | w | 1 | kn2 | g | split_squat | | 8-12 | 90
+lunge_bodyweight | Ausfallschritt | lunge | compound | lower | 1 | none | qu | gl,ha,ad | b | 1 | kn1 | g | split_squat | lunge_reverse_dumbbell | 8-15 | 60
+lunge_reverse_dumbbell | Ausfallschritt rückwärts (Kurzhanteln) | lunge | compound | lower | 1 | dumbbell | gl | qu,ha,ad | w | 1 | kn1 | g | lunge_bodyweight | lunge_walking | 8-12 | 90
+lunge_walking | Ausfallschritt im Gehen (Kurzhanteln) | lunge | compound | lower | 2 | dumbbell | qu | gl,ha,ad | w | 1 | kn1 | g | lunge_reverse_dumbbell | split_squat_bulgarian | 8-12 | 90
+lunge_lateral | Seitlicher Ausfallschritt | lunge | compound | lower | 1 | none | ad | gl,qu | b | 1 | kn1,hi1 | g | | squat_cossack | 8-12 | 60
+step_up | Aufstieg auf die Bank | lunge | compound | lower | 1 | bench/box | gl | qu,ca | b | 1 | kn1 | g | | step_up_dumbbell | 8-15 | 60
+step_up_dumbbell | Aufstieg auf die Bank (Kurzhanteln) | lunge | compound | lower | 2 | dumbbell+bench/dumbbell+box | gl | qu,ca | w | 1 | kn1 | g | step_up | split_squat_bulgarian | 8-12 | 90
+leg_extension | Beinstrecker (Maschine) | kneeext | isolation | lower | 1 | machine | qu | | w | 0 | kn2 | g | wall_sit | | 10-15 | 75
+deadlift_barbell | Kreuzheben (Langhantel) | hinge | compound | lower | 3 | barbell | gl | ha,lb,tr,fo,qu | w | 0 | lb3 | t | deadlift_kettlebell | | 4-8 | 180
+deadlift_sumo | Sumo-Kreuzheben (Langhantel) | hinge | compound | lower | 3 | barbell | gl | ad,qu,ha,lb,fo | w | 0 | lb2,hi1 | t | squat_sumo | | 4-8 | 180
+deadlift_kettlebell | Kreuzheben (Kettlebell oder Kurzhantel) | hinge | compound | lower | 1 | kettlebell/dumbbell | gl | ha,lb,fo | w | 0 | lb1 | g | hip_hinge_drill | deadlift_romanian_barbell | 8-12 | 90
+deadlift_romanian_barbell | Rumänisches Kreuzheben (Langhantel) | hinge | compound | lower | 2 | barbell | ha | gl,lb,fo | w | 0 | lb2 | t | deadlift_romanian_dumbbell | deadlift_barbell | 6-10 | 150
+deadlift_romanian_dumbbell | Rumänisches Kreuzheben (Kurzhanteln) | hinge | compound | lower | 1 | dumbbell | ha | gl,lb,fo | w | 0 | lb2 | g | hip_hinge_drill | deadlift_romanian_barbell | 8-12 | 120
+deadlift_single_leg | Einbeiniges Kreuzheben (Kurzhantel) | hinge | compound | lower | 2 | dumbbell/kettlebell | ha | gl,av,dc | w | 1 | lb1 | g | deadlift_romanian_dumbbell | | 8-10 | 90
+hip_hinge_drill | Hüftbeuge üben | hinge | mobility | lower | 1 | none | ha | gl,lb | b | 0 | | g | | deadlift_kettlebell | 10-15 | 45
+kettlebell_swing | Kettlebell Swing | hinge | plyo | lower | 2 | kettlebell | gl | ha,lb,dc | w | 0 | lb2 | t | deadlift_kettlebell | | 10-20 | 75
+hip_thrust_barbell | Hip Thrust (Langhantel) | hipext | compound | lower | 2 | barbell+bench | gl | ha | w | 0 | | t | hip_thrust | | 8-12 | 120
+hip_thrust | Hip Thrust ohne Gewicht | hipext | compound | lower | 1 | bench/box | gl | ha | b | 0 | | g | glute_bridge | hip_thrust_barbell | 10-20 | 60
+glute_bridge | Beckenheben | hipext | isolation | lower | 1 | none | gl | ha,dc | b | 0 | | g | | glute_bridge_single | 12-20 | 45
+glute_bridge_single | Beckenheben einbeinig | hipext | isolation | lower | 2 | none | gl | ha,dc | b | 1 | | g | glute_bridge | hip_thrust | 8-15 | 60
+cable_pull_through | Hüftstreckung am Kabelzug | hipext | compound | lower | 1 | cable | gl | ha,lb | w | 0 | lb1 | g | glute_bridge | deadlift_romanian_barbell | 10-15 | 75
+cable_kickback | Beinstrecken nach hinten am Kabel | hipext | isolation | lower | 1 | cable | gl | ha | w | 1 | | g | donkey_kick | | 12-15 | 45
+donkey_kick | Beinheben im Vierfüßlerstand | hipext | isolation | lower | 1 | none | gl | ha,dc | b | 1 | wr1 | g | | glute_bridge_single | 12-20 | 45
+leg_curl_lying | Beinbeuger liegend (Maschine) | kneeflex | isolation | lower | 1 | machine | ha | ca | w | 0 | | g | | nordic_curl | 10-15 | 75
+leg_curl_seated | Beinbeuger sitzend (Maschine) | kneeflex | isolation | lower | 1 | machine | ha | ca | w | 0 | | g | | nordic_curl | 10-15 | 75
+leg_curl_slider | Beinbeuger mit Handtuch | kneeflex | isolation | lower | 2 | none | ha | gl,dc | b | 0 | | g | glute_bridge | nordic_curl | 6-12 | 75
+nordic_curl | Nordic Curl | kneeflex | isolation | lower | 3 | none | ha | gl | b | 0 | kn2 | t | leg_curl_slider | | 3-8 | 120
+hip_abduction_machine | Abduktorenmaschine | hipabd | isolation | lower | 1 | machine | av | gl | w | 0 | | g | | cable_hip_abduction | 12-15 | 60
+hip_adduction_machine | Adduktorenmaschine | hipadd | isolation | lower | 1 | machine | ad | | w | 0 | | g | | cable_hip_adduction | 12-15 | 60
+hip_abduction_lying | Beinheben in Seitenlage | hipabd | isolation | lower | 1 | none | av | gl | b | 1 | | g | | band_lateral_walk | 12-20 | 45
+hip_adduction_lying | Adduktoren-Heben in Seitenlage | hipadd | isolation | lower | 1 | none | ad | | b | 1 | | g | | copenhagen_plank | 12-20 | 45
+clamshell | Muschel (mit oder ohne Band) | hipabd | isolation | lower | 1 | none | av | gl | b | 1 | | g | | band_lateral_walk | 12-20 | 45
+band_lateral_walk | Seitgang mit Band | hipabd | isolation | lower | 1 | band | av | gl,qu | b | 1 | | g | hip_abduction_lying | | 10-15 | 45
+cable_hip_abduction | Abduktion am Kabelzug | hipabd | isolation | lower | 2 | cable | av | gl | w | 1 | | g | hip_abduction_lying | | 12-15 | 45
+cable_hip_adduction | Adduktion am Kabelzug | hipadd | isolation | lower | 2 | cable | ad | | w | 1 | | g | hip_adduction_lying | | 12-15 | 45
+copenhagen_plank | Copenhagen Plank | hipadd | stability | lower | 3 | bench/box | ad | ob,dc | t | 1 | kn1,sh1 | t | hip_adduction_lying | | 10-30 | 75
+fire_hydrant | Beinabspreizen im Vierfüßlerstand | hipabd | isolation | lower | 1 | none | av | gl,dc | b | 1 | wr1 | g | clamshell | | 12-20 | 45
+hip_flexor_march | Knieheben stehend (Band) | hipflex | isolation | lower | 1 | band | hf | ab,qu | b | 1 | | g | high_knees | | 10-15 | 45
+psoas_hold | Kniehalten im Stand | hipflex | stability | lower | 1 | none | hf | ab,av | t | 1 | | g | | hip_flexor_march | 15-40 | 45
+calf_raise | Wadenheben stehend | calf | isolation | lower | 1 | none | ca | | b | 0 | an1 | g | | calf_raise_single | 12-25 | 45
+calf_raise_single | Wadenheben einbeinig | calf | isolation | lower | 2 | none | ca | | b | 1 | an1 | g | calf_raise | calf_raise_dumbbell | 8-15 | 45
+calf_raise_dumbbell | Wadenheben (Kurzhanteln) | calf | isolation | lower | 1 | dumbbell | ca | fo | w | 0 | an1 | g | calf_raise | | 10-15 | 60
+calf_raise_machine | Wadenheben stehend (Maschine) | calf | isolation | lower | 1 | machine | ca | | w | 0 | an1 | g | calf_raise | | 10-15 | 60
+calf_raise_seated | Wadenheben sitzend (Maschine) | calf | isolation | lower | 1 | machine | ca | | w | 0 | an1 | g | calf_raise | | 12-20 | 60
+tibialis_raise | Fußheben an der Wand | calf | isolation | lower | 1 | none | ca | | b | 0 | an1 | g | | | 12-20 | 45
+curl_barbell | Bizepscurls (Langhantel) | curl | isolation | upper | 1 | barbell | bi | fo | w | 0 | el1,wr1 | g | curl_dumbbell | | 8-12 | 75
+curl_ez | Bizepscurls (SZ-Stange) | curl | isolation | upper | 1 | ezBar | bi | fo | w | 0 | el1 | g | curl_dumbbell | | 8-12 | 75
+curl_dumbbell | Bizepscurls (Kurzhanteln) | curl | isolation | upper | 1 | dumbbell | bi | fo | w | 0 | el1 | g | curl_band | curl_incline | 8-12 | 60
+curl_hammer | Hammercurls (Kurzhanteln) | curl | isolation | upper | 1 | dumbbell | bi | fo | w | 0 | | g | curl_band | | 8-12 | 60
+curl_incline | Schrägbankcurls (Kurzhanteln) | curl | isolation | upper | 2 | dumbbell+bench | bi | fo | w | 0 | el1,sh1 | g | curl_dumbbell | | 8-12 | 75
+curl_concentration | Konzentrationscurls (Kurzhantel) | curl | isolation | upper | 1 | dumbbell+bench | bi | | w | 1 | el1 | g | curl_dumbbell | | 8-12 | 45
+curl_preacher | Scottcurls (SZ-Stange) | curl | isolation | upper | 2 | ezBar+bench/machine | bi | fo | w | 0 | el2 | t | curl_ez | | 8-12 | 75
+curl_cable | Bizepscurls am Kabelzug | curl | isolation | upper | 1 | cable | bi | fo | w | 0 | | g | curl_band | | 10-15 | 60
+curl_band | Bizepscurls (Band) | curl | isolation | upper | 1 | band | bi | fo | b | 0 | | g | | curl_dumbbell | 12-20 | 45
+curl_reverse | Reverse Curls (SZ-Stange) | curl | isolation | upper | 2 | ezBar/barbell | fo | bi,wr | w | 0 | wr1 | g | curl_hammer | | 10-15 | 60
+curl_machine | Bizepscurls (Maschine) | curl | isolation | upper | 1 | machine | bi | | w | 0 | el1 | g | | curl_preacher | 10-12 | 60
+triceps_pushdown | Trizepsdrücken am Kabelzug | triext | isolation | upper | 1 | cable | ti | | w | 0 | | g | triceps_band | triceps_overhead_cable | 10-15 | 60
+triceps_overhead_cable | Trizepsdrücken über Kopf (Kabel) | triext | isolation | upper | 2 | cable | ti | | w | 0 | el1,sh1 | g | triceps_pushdown | | 10-15 | 60
+triceps_overhead_dumbbell | Trizepsdrücken über Kopf (Kurzhantel) | triext | isolation | upper | 1 | dumbbell | ti | | w | 0 | el1,sh1 | g | triceps_band | triceps_skullcrusher | 10-12 | 75
+triceps_skullcrusher | French Press liegend (SZ-Stange) | triext | isolation | upper | 2 | ezBar+bench | ti | | w | 0 | el2 | t | triceps_pushdown | close_grip_bench_press | 8-12 | 90
+triceps_kickback | Trizeps-Kickbacks (Kurzhanteln) | triext | isolation | upper | 1 | dumbbell | ti | dr | w | 0 | | g | triceps_band | triceps_overhead_dumbbell | 10-15 | 60
+triceps_bench_dip | Bankdips | triext | compound | upper | 1 | bench/box | ti | df,cl | b | 0 | sh2,wr1 | g | triceps_band | dips_triceps | 8-15 | 75
+triceps_band | Trizepsdrücken (Band) | triext | isolation | upper | 1 | band | ti | | b | 0 | | g | | triceps_pushdown | 12-20 | 45
+wrist_curl | Handgelenkcurls (Kurzhanteln) | wrist | isolation | upper | 1 | dumbbell | wr | fo | w | 0 | wr1 | g | | | 12-20 | 45
+wrist_extension | Umgekehrte Handgelenkcurls (Kurzhanteln) | wrist | isolation | upper | 1 | dumbbell | wr | fo | w | 0 | wr1 | g | | | 12-20 | 45
+wrist_rocks | Handgelenk-Wippen im Vierfüßlerstand | wrist | mobility | upper | 1 | none | wr | fo | b | 0 | wr1 | g | | wrist_extension | 10-20 | 30
+farmers_walk | Farmer's Walk (Kurzhanteln) | carry | compound | full | 1 | dumbbell/kettlebell | fo | tr,dc,wr,gl | c | 0 | | g | | suitcase_carry | 20-45 | 75
+suitcase_carry | Koffertragen einseitig | carry | stability | core | 1 | dumbbell/kettlebell | ob | fo,dc,av | c | 1 | | g | farmers_walk | | 20-45 | 60
+plank | Unterarmstütz | antiext | stability | core | 1 | none | dc | ab,gl,df | t | 0 | sh1 | g | plank_knee | plank_shoulder_tap | 20-60 | 60
+plank_knee | Unterarmstütz auf den Knien | antiext | stability | core | 1 | none | dc | ab | t | 0 | | g | | plank | 20-45 | 45
+plank_side | Seitstütz | lateral | stability | core | 2 | none | ob | dc,av | t | 1 | sh1 | g | plank_side_knee | | 15-45 | 45
+plank_side_knee | Seitstütz auf den Knien | lateral | stability | core | 1 | none | ob | dc,av | t | 1 | sh1 | g | | plank_side | 15-40 | 45
+plank_shoulder_tap | Plank mit Schultertippen | antiext | stability | core | 2 | none | dc | ob,ab,df | b | 1 | wr1 | g | bird_dog | ab_wheel | 8-16 | 60
+bear_hold | Bärenstand halten | antiext | stability | core | 1 | none | dc | qu,df | t | 0 | wr1 | g | bird_dog | plank_shoulder_tap | 15-40 | 45
+dead_bug | Dead Bug | antiext | stability | core | 1 | none | dc | ab,hf | b | 1 | | g | | hollow_hold | 8-12 | 45
+breathing_90_90 | Zwerchfellatmung in 90/90 | antiext | mobility | core | 1 | none | dc | | t | 0 | | g | | dead_bug | 60-120 | 30
+hollow_hold | Hollow Hold | antiext | stability | core | 2 | none | ab | dc,hf | t | 0 | lb1 | g | dead_bug | leg_raise_lying | 15-40 | 60
+crunch | Crunch | flexion | isolation | core | 1 | none | ab | ob | b | 0 | ne1 | g | dead_bug | bicycle_crunch | 10-20 | 45
+bicycle_crunch | Fahrrad-Crunch | rotation | isolation | core | 2 | none | ob | ab,hf | b | 1 | ne1 | g | crunch | | 10-20 | 45
+heel_tap | Fersentippen | rotation | isolation | core | 1 | none | ob | ab | b | 1 | ne1 | g | | bicycle_crunch | 12-20 | 45
+reverse_crunch | Reverse Crunch | flexion | isolation | core | 1 | none | ab | hf,ob | b | 0 | | g | dead_bug | leg_raise_lying | 10-15 | 45
+leg_raise_lying | Beinheben liegend | flexion | isolation | core | 2 | none | ab | hf | b | 0 | lb2 | g | reverse_crunch | knee_raise_hanging | 8-15 | 60
+knee_raise_hanging | Hängendes Knieheben | flexion | isolation | core | 2 | pullUpBar | ab | hf,fo | b | 0 | sh1 | g | reverse_crunch | leg_raise_hanging | 8-15 | 60
+leg_raise_hanging | Hängendes Beinheben | flexion | isolation | core | 3 | pullUpBar | ab | hf,fo,ob | b | 0 | sh1,lb1 | g | knee_raise_hanging | | 5-12 | 90
+v_up | Klappmesser | flexion | isolation | core | 3 | none | ab | hf | b | 0 | lb2 | g | leg_raise_lying | | 6-12 | 60
+russian_twist | Russian Twist | rotation | isolation | core | 2 | none | ob | ab,hf | b | 1 | lb2 | g | heel_tap | woodchop_cable | 12-20 | 45
+pallof_press | Pallof-Press | rotation | stability | core | 1 | cable/band | ob | dc | w | 1 | | g | bird_dog | woodchop_cable | 8-12 | 45
+woodchop_cable | Holzhacker am Kabelzug | rotation | compound | core | 2 | cable | ob | dc,df | w | 1 | lb1 | g | pallof_press | | 10-15 | 60
+cable_crunch | Crunch am Kabelzug | flexion | isolation | core | 2 | cable | ab | ob | w | 0 | lb1 | g | crunch | | 10-15 | 60
+ab_machine | Bauchtrainer (Maschine) | flexion | isolation | core | 1 | machine | ab | ob | w | 0 | lb1 | g | crunch | cable_crunch | 10-15 | 60
+ab_wheel | Bauchroller im Knien | antiext | stability | core | 3 | wheel | ab | dc,la | b | 0 | lb2,sh1 | t | plank_shoulder_tap | | 5-10 | 90
+side_bend_dumbbell | Seitbeugen (Kurzhantel) | lateral | isolation | core | 1 | dumbbell | ob | lb | w | 1 | lb1 | g | plank_side_knee | suitcase_carry | 10-15 | 45
+mountain_climber | Bergsteiger | conditioning | conditioning | full | 1 | none | dc | hf,df,qu | t | 0 | wr1 | g | bear_hold | burpee | 20-45 | 45
+burpee | Burpee | conditioning | conditioning | full | 2 | none | qu | cm,ti,gl,dc | b | 0 | wr1,kn1 | g | mountain_climber | | 5-12 | 75
+jumping_jack | Hampelmann | conditioning | conditioning | full | 1 | none | ca | ds,av | t | 0 | an1 | g | | high_knees | 30-60 | 30
+high_knees | Kniehebelauf | conditioning | conditioning | full | 1 | none | hf | qu,ca,ab | t | 0 | an1,kn1 | g | jumping_jack | | 20-45 | 45
+skater_jump | Skatersprünge | conditioning | plyo | lower | 2 | none | gl | av,qu,ca | b | 1 | kn2,an2 | g | lunge_lateral | | 8-15 | 60
+thruster_dumbbell | Thruster (Kurzhanteln) | conditioning | compound | full | 2 | dumbbell | qu | df,gl,ti,dc | w | 0 | kn1,sh2 | t | squat_dumbbell | | 8-12 | 90
+walking | Zügiges Gehen | cardio | cardio | full | 1 | none | ca | gl,ha | m | 0 | | g | | running | 10-45 | 0
+running | Laufen | cardio | cardio | full | 1 | none | ca | qu,ha,gl | m | 0 | kn1,an1 | g | walking | | 10-40 | 0
+cycling | Radfahren (Rad oder Ergometer) | cardio | cardio | full | 1 | machine | qu | gl,ca | m | 0 | | g | walking | | 10-45 | 0
+rowing_ergometer | Rudergerät | cardio | cardio | full | 1 | machine | ub | qu,la,gl | m | 0 | lb1 | g | walking | | 5-30 | 0
+cross_trainer | Crosstrainer | cardio | cardio | full | 1 | machine | qu | gl,ub | m | 0 | | g | walking | | 10-40 | 0
+cat_cow | Katze-Kuh | mobility | mobility | core | 1 | none | lb | dc,ab | b | 0 | wr1 | g | | | 8-12 | 15
+worlds_greatest_stretch | Ausfallschritt mit Rotation | mobility | mobility | full | 1 | none | hf | ad,ub,ha | b | 1 | | g | | | 4-6 | 15
+hip_flexor_stretch | Hüftbeuger-Dehnung | mobility | mobility | lower | 1 | none | hf | qu | t | 1 | kn1 | g | | | 30-45 | 10
+hamstring_stretch | Beinrückseite dehnen | mobility | mobility | lower | 1 | none | ha | ca | t | 1 | | g | | | 30-45 | 10
+quad_stretch | Oberschenkelvorderseite dehnen | mobility | mobility | lower | 1 | none | qu | hf | t | 1 | kn1 | g | | | 30-45 | 10
+calf_stretch | Waden dehnen an der Wand | mobility | mobility | lower | 1 | none | ca | | t | 1 | | g | | | 30-45 | 10
+glute_stretch | Gesäß dehnen (Vierer-Position) | mobility | mobility | lower | 1 | none | gl | av | t | 1 | | g | | | 30-45 | 10
+adductor_stretch | Adduktoren dehnen (Schmetterling) | mobility | mobility | lower | 1 | none | ad | | t | 0 | | g | | | 30-45 | 10
+chest_stretch | Brust dehnen am Türrahmen | mobility | mobility | upper | 1 | none | cm | df,bi | t | 1 | sh1 | g | | | 30-45 | 10
+lat_stretch | Kindhaltung | mobility | mobility | upper | 1 | none | la | lb,gl | t | 0 | | g | | | 30-60 | 10
+thoracic_rotation | Brustwirbelsäule drehen | mobility | mobility | upper | 1 | none | ub | ob | b | 1 | | g | | | 6-10 | 15
+arm_circles | Armkreisen | mobility | mobility | upper | 1 | none | ds | df,dr | t | 0 | | g | | | 20-40 | 10
+shoulder_pass_through | Schulterkreisen mit Band | mobility | mobility | upper | 1 | band | df | cm,la | b | 0 | sh1 | g | | | 8-12 | 15
+leg_swings | Beinpendel | mobility | mobility | lower | 1 | none | hf | ha,av | b | 1 | | g | | | 10-15 | 10
+ankle_mobility | Sprunggelenk mobilisieren | mobility | mobility | lower | 1 | none | ca | | b | 1 | | g | | | 8-12 | 10
+deep_squat_hold | Tiefe Hocke halten | mobility | mobility | lower | 1 | none | ad | gl,ca,hf | t | 0 | kn1 | g | squat_box | | 20-60 | 20
+inchworm | Raupengang | mobility | mobility | full | 1 | none | ha | df,dc | b | 0 | wr1 | g | | | 5-8 | 20

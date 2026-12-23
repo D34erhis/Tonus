@@ -1,0 +1,1559 @@
+{
+ "farmers_walk": {
+  "aka": [
+   "Farmers Walk",
+   "Koffertragen beidseitig",
+   "Farmer's Carry"
+  ],
+  "summary": "Stärkt Griffkraft und Unterarme und fordert oberen Rücken, Rumpf und Gesäß. Eine einfache Übung für Haltung und Tragkraft im Alltag.",
+  "steps": [
+   "Stelle je eine Hantel neben die Füße und greife beide fest in der Mitte.",
+   "Hebe sie mit geradem Rücken aus den Beinen an und richte dich ganz auf.",
+   "Gehe mit kurzen, ruhigen Schritten, Schultern tief und Blick nach vorn.",
+   "Bleib am Ende stehen und setze die Gewichte mit gebeugten Knien kontrolliert ab."
+  ],
+  "cue": "Groß werden und ruhig gehen.",
+  "breathing": "Atme während des Gehens ruhig und gleichmäßig weiter.",
+  "mistakes": [
+   {
+    "error": "Die Schultern fallen nach vorn.",
+    "fix": "Brust leicht anheben und die Schultern nach hinten unten ziehen."
+   },
+   {
+    "error": "Die Gewichte pendeln stark.",
+    "fix": "Kürzere Schritte machen und den Rumpf fest anspannen."
+   }
+  ],
+  "safety": [
+   "Sorge für eine freie Strecke ohne Stolperstellen und setze die Gewichte ab, bevor der Griff nachgibt."
+  ]
+ },
+ "suitcase_carry": {
+  "aka": [
+   "Suitcase Carry",
+   "Einseitiges Tragen",
+   "Kofferträger"
+  ],
+  "summary": "Trainiert die seitlichen Bauchmuskeln, die sich gegen den einseitigen Zug stemmen, dazu Unterarme und tiefe Rumpfmuskeln.",
+  "steps": [
+   "Stelle eine Hantel neben einen Fuß und greife sie mit geradem Rücken.",
+   "Richte dich aus den Beinen auf, ohne dich zur Seite zu neigen.",
+   "Gehe langsam geradeaus, beide Schultern bleiben auf gleicher Höhe.",
+   "Setze das Gewicht kontrolliert ab, wechsle die Hand und wiederhole die Strecke."
+  ],
+  "cue": "Bleib gerade, als wäre die Hand leer.",
+  "breathing": "Atme ruhig weiter und halte dabei die Bauchspannung.",
+  "mistakes": [
+   {
+    "error": "Der Oberkörper neigt sich zum Gewicht.",
+    "fix": "Rippen über das Becken bringen oder leichter wählen."
+   },
+   {
+    "error": "Du lehnst dich von der Last weg.",
+    "fix": "Aufrecht bleiben und den Kopf über der Körpermitte halten."
+   }
+  ],
+  "safety": [
+   "Wähle ein Gewicht, mit dem du gerade bleibst, und halte den Weg frei."
+  ]
+ },
+ "plank": {
+  "aka": [
+   "Plank",
+   "Planke",
+   "Forearm Plank"
+  ],
+  "summary": "Trainiert die tiefen und geraden Bauchmuskeln sowie Gesäß und vordere Schulter. Eine Grundübung für eine stabile Körpermitte.",
+  "steps": [
+   "Lege die Unterarme auf, die Ellbogen stehen unter den Schultern.",
+   "Strecke die Beine nach hinten und stelle die Zehen auf.",
+   "Spanne Bauch und Gesäß an, bis Kopf, Rücken und Beine eine Linie bilden.",
+   "Halte die Position und lege danach die Knie kontrolliert ab."
+  ],
+  "cue": "Eine Linie vom Kopf bis zur Ferse.",
+  "breathing": "Atme ruhig weiter und halte die Luft nicht an.",
+  "mistakes": [
+   {
+    "error": "Die Hüfte hängt durch.",
+    "fix": "Gesäß anspannen und das Becken leicht einrollen."
+   },
+   {
+    "error": "Das Gesäß ragt nach oben.",
+    "fix": "Hüfte senken, bis der Körper gerade ist."
+   },
+   {
+    "error": "Der Kopf liegt im Nacken.",
+    "fix": "Zum Boden zwischen die Hände schauen."
+   }
+  ],
+  "safety": [
+   "Beende den Satz, sobald du die gerade Linie nicht mehr halten kannst oder der untere Rücken zieht."
+  ]
+ },
+ "plank_knee": {
+  "aka": [
+   "Kniestütz",
+   "Knee Plank",
+   "Planke auf den Knien"
+  ],
+  "summary": "Leichtere Form des Unterarmstützes für die tiefen und geraden Bauchmuskeln. Gut geeignet, um Rumpfspannung zu lernen.",
+  "steps": [
+   "Stütze dich auf die Unterarme, die Ellbogen direkt unter den Schultern.",
+   "Setze die Knie so weit hinten auf, dass Hüfte und Oberkörper gestreckt sind.",
+   "Spanne Bauch und Gesäß an und halte eine Linie von den Knien bis zum Kopf.",
+   "Halte die Position und setze dich danach langsam zurück."
+  ],
+  "cue": "Gerade von den Knien bis zum Kopf.",
+  "breathing": "Atme ruhig und gleichmäßig weiter.",
+  "mistakes": [
+   {
+    "error": "Die Hüfte bleibt gebeugt.",
+    "fix": "Hüfte nach vorn schieben, bis sie gestreckt ist."
+   },
+   {
+    "error": "Der Rücken hängt durch.",
+    "fix": "Bauchnabel leicht einziehen und Gesäß anspannen."
+   }
+  ],
+  "safety": [
+   "Lege eine Matte oder ein gefaltetes Handtuch unter die Knie."
+  ]
+ },
+ "plank_side": {
+  "aka": [
+   "Side Plank",
+   "Seitlicher Unterarmstütz",
+   "Seitplanke"
+  ],
+  "summary": "Kräftigt die seitlichen Bauchmuskeln, die tiefe Rumpfmuskulatur und die äußere Hüfte. Schult die seitliche Stabilität.",
+  "steps": [
+   "Lege dich auf die Seite und stütze den Unterarm unter der Schulter auf.",
+   "Strecke die Beine und lege die Füße übereinander oder voreinander.",
+   "Hebe die Hüfte, bis Kopf, Rumpf und Beine eine Linie bilden.",
+   "Halte, senke die Hüfte langsam ab und wechsle die Seite."
+  ],
+  "cue": "Hüfte hoch, Körper lang.",
+  "breathing": "Atme ruhig weiter, während du hältst.",
+  "mistakes": [
+   {
+    "error": "Die Hüfte sinkt ab.",
+    "fix": "Unteren Beckenrand aktiv vom Boden wegdrücken."
+   },
+   {
+    "error": "Der Oberkörper dreht nach vorn.",
+    "fix": "Schultern und Becken übereinander ausrichten."
+   },
+   {
+    "error": "Du hängst in der Schulter.",
+    "fix": "Mit dem Unterarm kräftig vom Boden wegschieben."
+   }
+  ],
+  "safety": [
+   "Bei Beschwerden in der Schulter abbrechen oder auf die Variante auf den Knien wechseln."
+  ]
+ },
+ "plank_side_knee": {
+  "aka": [
+   "Seitstütz kniend",
+   "Knee Side Plank"
+  ],
+  "summary": "Leichterer Seitstütz für die seitlichen Bauchmuskeln, die tiefe Rumpfmuskulatur und die äußere Hüfte.",
+  "steps": [
+   "Lege dich auf die Seite, der Ellbogen liegt unter der Schulter.",
+   "Winkle die Knie an, Oberschenkel und Oberkörper bleiben in einer Linie.",
+   "Hebe die Hüfte, bis sie zwischen Knien und Schulter eine Linie bildet.",
+   "Halte, senke langsam ab und wechsle die Seite."
+  ],
+  "cue": "Von Knie bis Schulter gerade.",
+  "breathing": "Atme ruhig weiter und bleib entspannt im Nacken.",
+  "mistakes": [
+   {
+    "error": "Das Gesäß schiebt nach hinten.",
+    "fix": "Hüfte nach vorn strecken."
+   },
+   {
+    "error": "Die Schulter rückt ans Ohr.",
+    "fix": "Unterarm in den Boden drücken und den Hals lang machen."
+   }
+  ],
+  "safety": [
+   "Polstere Knie und Ellbogen mit einer Matte."
+  ]
+ },
+ "plank_shoulder_tap": {
+  "aka": [
+   "Shoulder Taps",
+   "Stütz mit Schultertippen",
+   "Plank Taps"
+  ],
+  "summary": "Trainiert die Rumpfstabilität gegen Verdrehen und Durchhängen und fordert Bauch und vordere Schulter.",
+  "steps": [
+   "Gehe in den Liegestütz, Hände unter den Schultern, Füße etwa hüftbreit oder weiter.",
+   "Spanne Bauch und Gesäß an und halte das Becken parallel zum Boden.",
+   "Hebe eine Hand und tippe die gegenüberliegende Schulter an.",
+   "Setze sie leise ab und wechsle die Seite."
+  ],
+  "cue": "Die Hüfte bleibt still.",
+  "breathing": "Atme beim Antippen aus und beim Absetzen ein.",
+  "mistakes": [
+   {
+    "error": "Das Becken schaukelt mit.",
+    "fix": "Füße weiter auseinander stellen und langsamer tippen."
+   },
+   {
+    "error": "Die Hüfte hängt durch.",
+    "fix": "Gesäß fester anspannen oder auf die Knie gehen."
+   }
+  ],
+  "safety": [
+   "Bei Druck im Handgelenk auf Griffen stützen oder die Übung beenden."
+  ]
+ },
+ "bear_hold": {
+  "aka": [
+   "Bear Hold",
+   "Bärenstütz",
+   "Bear Plank"
+  ],
+  "summary": "Stärkt die tiefe Rumpfmuskulatur und fordert Oberschenkel und vordere Schulter. Eine gute Vorstufe für Stützübungen.",
+  "steps": [
+   "Beginne auf allen vieren, Hände unter den Schultern und Knie unter der Hüfte.",
+   "Stelle die Zehen auf und spanne den Bauch an.",
+   "Hebe die Knie wenige Zentimeter an, der Rücken bleibt flach.",
+   "Halte still und setze die Knie dann sanft wieder ab."
+  ],
+  "cue": "Knie knapp über dem Boden.",
+  "breathing": "Atme ruhig weiter, ohne die Spannung zu verlieren.",
+  "mistakes": [
+   {
+    "error": "Das Gesäß geht weit hoch.",
+    "fix": "Knie nur knapp anheben und den Rücken waagerecht halten."
+   },
+   {
+    "error": "Der Rücken wölbt sich stark.",
+    "fix": "Becken neutral ausrichten und Blick zum Boden richten."
+   }
+  ],
+  "safety": [
+   "Verteile den Druck auf die ganze Hand und gespreizte Finger, um die Handgelenke zu entlasten."
+  ]
+ },
+ "dead_bug": {
+  "aka": [
+   "Toter Käfer",
+   "Käfer-Übung"
+  ],
+  "summary": "Schult die tiefe Bauchmuskulatur, den Rumpf ruhig zu halten, während Arme und Beine sich bewegen.",
+  "steps": [
+   "Lege dich auf den Rücken, Arme zur Decke, Hüfte und Knie im rechten Winkel.",
+   "Drücke den unteren Rücken sanft gegen den Boden und spanne den Bauch an.",
+   "Strecke langsam einen Arm nach hinten und das gegenüberliegende Bein nach vorn.",
+   "Kehre zur Mitte zurück und wechsle die Seite."
+  ],
+  "cue": "Der Rücken bleibt am Boden.",
+  "breathing": "Beim Strecken ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Der untere Rücken hebt ab.",
+    "fix": "Bein weniger tief senken und den Bauch fester anspannen."
+   },
+   {
+    "error": "Die Bewegung ist hastig.",
+    "fix": "Jede Wiederholung langsam und kontrolliert ausführen."
+   }
+  ],
+  "safety": [
+   "Geh nur so weit, wie der Rücken Kontakt zum Boden hält."
+  ]
+ },
+ "breathing_90_90": {
+  "aka": [
+   "90/90 Atmung",
+   "Bauchatmung in Rückenlage",
+   "90/90 Breathing"
+  ],
+  "summary": "Übt die Atmung mit dem Zwerchfell und eine sanfte Spannung der tiefen Bauchmuskeln. Gut zum Aufwärmen oder Herunterfahren.",
+  "steps": [
+   "Lege dich auf den Rücken und die Unterschenkel auf eine Bank oder einen Stuhl.",
+   "Lege eine Hand auf den Bauch und eine auf die unteren Rippen.",
+   "Atme ruhig durch die Nase ein, Bauch und Flanken weiten sich.",
+   "Atme lang aus, lass die Rippen sinken und wiederhole in gleichem Tempo."
+  ],
+  "cue": "Lang ausatmen, Rippen sinken lassen.",
+  "breathing": "Ruhig durch die Nase einatmen und langsam, länger wieder ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Schultern heben sich beim Einatmen.",
+    "fix": "Schultern locker lassen und in den Bauch atmen."
+   },
+   {
+    "error": "Du atmest zu tief und zu schnell.",
+    "fix": "Sanft atmen und nach dem Ausatmen kurz pausieren."
+   }
+  ],
+  "safety": [
+   "Bei Schwindel normal weiteratmen und erst langsam über die Seite aufstehen."
+  ]
+ },
+ "hollow_hold": {
+  "aka": [
+   "Schiffchen in Rückenlage",
+   "Hollow Body Hold",
+   "Bananenhalte"
+  ],
+  "summary": "Fordert die geraden und tiefen Bauchmuskeln sowie die Hüftbeuger. Eine anspruchsvolle Halteübung für Körperspannung.",
+  "steps": [
+   "Lege dich auf den Rücken und drücke den unteren Rücken in den Boden.",
+   "Hebe Kopf und Schulterblätter leicht an und strecke die Arme nach vorn.",
+   "Hebe die Beine an, so tief wie der Rücken am Boden bleiben kann.",
+   "Halte die Spannung und lege dann Beine und Oberkörper langsam ab."
+  ],
+  "cue": "Unterer Rücken klebt am Boden.",
+  "breathing": "Atme flach und ruhig weiter.",
+  "mistakes": [
+   {
+    "error": "Der Rücken hebt ab.",
+    "fix": "Beine höher halten oder die Knie anwinkeln."
+   },
+   {
+    "error": "Das Kinn drückt auf die Brust.",
+    "fix": "Eine Faustbreit Platz unter dem Kinn lassen."
+   }
+  ],
+  "safety": [
+   "Beginne mit angewinkelten Beinen und beende den Satz, wenn der untere Rücken abhebt."
+  ]
+ },
+ "crunch": {
+  "aka": [
+   "Bauchpresse",
+   "Sit-up verkürzt",
+   "Crunches"
+  ],
+  "summary": "Trainiert vor allem die geraden Bauchmuskeln, unterstützt von den seitlichen. Einfach zu lernen und ohne Gerät möglich.",
+  "steps": [
+   "Lege dich auf den Rücken und stelle die Füße hüftbreit auf.",
+   "Lege die Fingerspitzen an die Schläfen oder kreuze die Arme vor der Brust.",
+   "Rolle Kopf und Schulterblätter vom Boden, die Rippen gehen Richtung Becken.",
+   "Senke den Oberkörper langsam wieder ab."
+  ],
+  "cue": "Rippen zum Becken rollen.",
+  "breathing": "Beim Aufrollen ausatmen, beim Absenken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Hände ziehen am Kopf.",
+    "fix": "Hände nur leicht anlegen, die Kraft kommt aus dem Bauch."
+   },
+   {
+    "error": "Du holst Schwung.",
+    "fix": "Langsam bewegen und oben kurz halten."
+   }
+  ],
+  "safety": [
+   "Halte den Nacken lang und brich ab, wenn er schmerzt."
+  ]
+ },
+ "bicycle_crunch": {
+  "aka": [
+   "Bicycle Crunch",
+   "Radfahr-Crunch",
+   "Fahrradfahren liegend"
+  ],
+  "summary": "Trainiert die seitlichen und geraden Bauchmuskeln zusammen mit den Hüftbeugern durch Drehen im Wechsel.",
+  "steps": [
+   "Lege dich auf den Rücken, Hände leicht an den Kopf, Beine angewinkelt angehoben.",
+   "Hebe die Schulterblätter an und spanne den Bauch an.",
+   "Drehe eine Schulter zum gegenüberliegenden Knie und strecke das andere Bein.",
+   "Wechsle langsam und fließend die Seite."
+  ],
+  "cue": "Die Schulter dreht zum Knie.",
+  "breathing": "Bei jeder Drehung ausatmen.",
+  "mistakes": [
+   {
+    "error": "Nur die Ellbogen bewegen sich.",
+    "fix": "Aus dem Brustkorb drehen, die Ellbogen bleiben offen."
+   },
+   {
+    "error": "Das Tempo ist zu hoch.",
+    "fix": "Jede Seite bewusst und ruhig ausführen."
+   }
+  ],
+  "safety": [
+   "Zieh nicht am Kopf und halte das gestreckte Bein höher, falls der Rücken abhebt."
+  ]
+ },
+ "heel_tap": {
+  "aka": [
+   "Heel Taps",
+   "Fersenberührungen",
+   "Heel Touches"
+  ],
+  "summary": "Kräftigt die seitlichen und geraden Bauchmuskeln mit kleiner Bewegung. Ein guter Einstieg ins Training der Flanken.",
+  "steps": [
+   "Lege dich auf den Rücken, die Füße stehen etwas breiter als hüftbreit auf.",
+   "Hebe Kopf und Schultern leicht an, die Arme liegen lang neben dem Körper.",
+   "Neige den Oberkörper seitlich und tippe mit der Hand an die Ferse.",
+   "Komm zur Mitte zurück und wechsle die Seite."
+  ],
+  "cue": "Seitlich beugen, nicht schaukeln.",
+  "breathing": "Beim Tippen ausatmen, in der Mitte einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Kopf wird nach vorn gedrückt.",
+    "fix": "Blick schräg nach oben richten und den Nacken lang lassen."
+   },
+   {
+    "error": "Die Schultern liegen ab.",
+    "fix": "Schulterblätter während des Satzes leicht angehoben halten."
+   }
+  ],
+  "safety": [
+   "Mache eine Pause und lege den Kopf ab, wenn der Nacken ermüdet."
+  ]
+ },
+ "reverse_crunch": {
+  "aka": [
+   "Umgekehrter Crunch",
+   "Beckenheben für den Bauch"
+  ],
+  "summary": "Trainiert die geraden Bauchmuskeln durch Einrollen des Beckens, unterstützt von Hüftbeugern und seitlichem Bauch.",
+  "steps": [
+   "Lege dich auf den Rücken, Arme neben dem Körper, Knie über der Hüfte angewinkelt.",
+   "Spanne den Bauch an und rolle das Becken Richtung Brustkorb.",
+   "Hebe das Gesäß dabei nur wenig vom Boden ab.",
+   "Rolle Wirbel für Wirbel langsam zurück."
+  ],
+  "cue": "Becken einrollen statt Beine werfen.",
+  "breathing": "Beim Einrollen ausatmen, beim Zurückrollen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Beine holen Schwung.",
+    "fix": "Knie gleich gebeugt halten und nur aus dem Bauch rollen."
+   },
+   {
+    "error": "Die Hände drücken stark in den Boden.",
+    "fix": "Arme locker lassen und die Bewegung verkleinern."
+   }
+  ],
+  "safety": [
+   "Rolle nur so weit ein, dass Schultern und Nacken entspannt liegen bleiben."
+  ]
+ },
+ "leg_raise_lying": {
+  "aka": [
+   "Liegendes Beinheben",
+   "Leg Raises",
+   "Beinheben am Boden"
+  ],
+  "summary": "Fordert die geraden Bauchmuskeln und die Hüftbeuger. Für Geübte, die den Rücken dabei am Boden halten können.",
+  "steps": [
+   "Lege dich auf den Rücken, die Hände neben oder knapp unter das Gesäß.",
+   "Hebe die fast gestreckten Beine senkrecht und drücke den Rücken in den Boden.",
+   "Senke die Beine langsam, solange der untere Rücken liegen bleibt.",
+   "Führe sie ohne Schwung wieder nach oben."
+  ],
+  "cue": "Nur so tief, wie der Rücken liegt.",
+  "breathing": "Beim Absenken einatmen, beim Anheben ausatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rücken geht ins Hohlkreuz.",
+    "fix": "Weniger tief senken oder die Knie beugen."
+   },
+   {
+    "error": "Die Beine fallen schnell ab.",
+    "fix": "Das Absenken über mehrere Sekunden bremsen."
+   }
+  ],
+  "safety": [
+   "Belastet den unteren Rücken stark: Bei Ziehen abbrechen und mit angewinkelten Knien üben."
+  ]
+ },
+ "knee_raise_hanging": {
+  "aka": [
+   "Hanging Knee Raise",
+   "Knieheben an der Stange"
+  ],
+  "summary": "Trainiert die geraden Bauchmuskeln, Hüftbeuger und Griffkraft im Hang. Eine gute Vorstufe zum Beinheben.",
+  "steps": [
+   "Greife die Stange schulterbreit und hänge mit aktiven Schultern.",
+   "Spanne den Bauch an und halte den Körper ruhig.",
+   "Ziehe die Knie zur Brust und rolle das Becken dabei ein.",
+   "Senke die Beine langsam, bis sie wieder unten sind."
+  ],
+  "cue": "Becken einrollen, nicht pendeln.",
+  "breathing": "Beim Anheben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Körper schwingt.",
+    "fix": "Langsamer bewegen und unten kurz zur Ruhe kommen."
+   },
+   {
+    "error": "Die Schultern hängen ganz passiv.",
+    "fix": "Schultern leicht nach unten ziehen."
+   }
+  ],
+  "safety": [
+   "Prüfe, ob die Stange fest sitzt, und steige ab, bevor der Griff versagt."
+  ]
+ },
+ "leg_raise_hanging": {
+  "aka": [
+   "Hanging Leg Raise",
+   "Beinheben an der Stange",
+   "Gestrecktes Beinheben im Hang"
+  ],
+  "summary": "Anspruchsvolle Übung für gerade und seitliche Bauchmuskeln, Hüftbeuger und Griffkraft. Für Fortgeschrittene.",
+  "steps": [
+   "Greife die Stange schulterbreit und ziehe die Schultern leicht nach unten.",
+   "Spanne Bauch und Gesäß an und bring den Körper zur Ruhe.",
+   "Hebe die gestreckten Beine mindestens bis zur Waagerechten und rolle das Becken ein.",
+   "Senke die Beine langsam und ohne Schwung ab."
+  ],
+  "cue": "Langsam hoch, noch langsamer runter.",
+  "breathing": "Beim Anheben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Du holst mit dem Rumpf Schwung.",
+    "fix": "Vor jeder Wiederholung ruhig hängen."
+   },
+   {
+    "error": "Nur die Hüfte beugt, das Becken bleibt.",
+    "fix": "Becken am Ende aktiv nach oben einrollen."
+   }
+  ],
+  "safety": [
+   "Beherrsche zuerst das Knieheben; bei Beschwerden in Schulter oder unterem Rücken abbrechen."
+  ]
+ },
+ "v_up": {
+  "aka": [
+   "V-up",
+   "V-Sit-up",
+   "Jackknife"
+  ],
+  "summary": "Fortgeschrittene Übung für gerade Bauchmuskeln und Hüftbeuger, bei der sich Oberkörper und Beine zugleich heben.",
+  "steps": [
+   "Lege dich gestreckt auf den Rücken, die Arme über dem Kopf.",
+   "Spanne den Bauch an und hebe Arme und Beine gleichzeitig.",
+   "Führe die Hände Richtung Füße, sodass der Körper ein V bildet.",
+   "Senke Oberkörper und Beine kontrolliert wieder ab."
+  ],
+  "cue": "Hände und Füße treffen sich oben.",
+  "breathing": "Beim Hochkommen ausatmen, beim Ablegen einatmen.",
+  "mistakes": [
+   {
+    "error": "Du reißt dich mit Schwung hoch.",
+    "fix": "Langsamer arbeiten oder die Knie anwinkeln."
+   },
+   {
+    "error": "Du plumpst auf den Rücken.",
+    "fix": "Den Rückweg bremsen und weich ablegen."
+   }
+  ],
+  "safety": [
+   "Nutze eine Matte und wechsle auf liegendes Beinheben, wenn der untere Rücken zieht."
+  ]
+ },
+ "russian_twist": {
+  "aka": [
+   "Russische Drehung",
+   "Sitzende Rumpfdrehung"
+  ],
+  "summary": "Trainiert die seitlichen Bauchmuskeln mit Drehbewegungen, unterstützt von geradem Bauch und Hüftbeugern.",
+  "steps": [
+   "Setze dich mit angewinkelten Knien hin, die Fersen berühren den Boden.",
+   "Lehne den geraden Oberkörper leicht zurück und falte die Hände.",
+   "Drehe Brustkorb und Schultern langsam zu einer Seite.",
+   "Drehe zurück durch die Mitte und wechsle die Seite."
+  ],
+  "cue": "Brustkorb drehen, Rücken lang.",
+  "breathing": "Bei jeder Drehung ausatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rücken wird rund.",
+    "fix": "Weniger weit zurücklehnen und die Brust anheben."
+   },
+   {
+    "error": "Nur die Arme schwingen.",
+    "fix": "Die Bewegung aus dem Oberkörper führen."
+   }
+  ],
+  "safety": [
+   "Belastet den unteren Rücken: erst ohne Gewicht üben und die Füße am Boden lassen."
+  ]
+ },
+ "pallof_press": {
+  "aka": [
+   "Pallof Press",
+   "Anti-Rotations-Drücken"
+  ],
+  "summary": "Schult die seitlichen und tiefen Bauchmuskeln, sich gegen eine Verdrehung zu wehren. Rückenfreundlich dosierbar.",
+  "steps": [
+   "Stelle Kabel oder Band auf Brusthöhe ein und stehe seitlich dazu.",
+   "Halte den Griff mit beiden Händen vor dem Brustbein, Knie leicht gebeugt.",
+   "Drücke die Hände gerade nach vorn, ohne dich zum Gerät zu drehen.",
+   "Halte kurz, führe die Hände zurück und wechsle nach dem Satz die Seite."
+  ],
+  "cue": "Lass dich nicht verdrehen.",
+  "breathing": "Beim Ausstrecken ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rumpf dreht zum Zug hin.",
+    "fix": "Weniger Widerstand wählen und das Becken gerade halten."
+   },
+   {
+    "error": "Die Schultern ziehen hoch.",
+    "fix": "Schultern tief und locker halten."
+   }
+  ],
+  "safety": [
+   "Prüfe die Befestigung von Band oder Kabel, bevor du dich in den Zug stellst."
+  ]
+ },
+ "woodchop_cable": {
+  "aka": [
+   "Cable Woodchop",
+   "Holzfäller",
+   "Diagonaler Kabelzug"
+  ],
+  "summary": "Trainiert die seitlichen und tiefen Bauchmuskeln samt Schultern in einer diagonalen Drehbewegung.",
+  "steps": [
+   "Stelle den Zug hoch ein, stehe seitlich dazu und greife mit beiden Händen.",
+   "Stelle die Füße etwas breiter als hüftbreit, die Arme sind fast gestreckt.",
+   "Ziehe den Griff schräg nach unten zur anderen Hüfte und drehe den Fuß mit.",
+   "Lass den Griff gebremst nach oben gleiten und wechsle nach dem Satz die Seite."
+  ],
+  "cue": "Drehung aus Rumpf und Hüfte.",
+  "breathing": "Beim Ziehen ausatmen, beim Zurückführen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Arme ziehen allein.",
+    "fix": "Arme lang lassen und aus dem Rumpf drehen."
+   },
+   {
+    "error": "Der Rücken rundet sich unten.",
+    "fix": "Aufrecht bleiben und die Knie leicht beugen."
+   }
+  ],
+  "safety": [
+   "Beginne mit leichtem Gewicht, denn schnelles Drehen unter Last reizt den unteren Rücken."
+  ]
+ },
+ "cable_crunch": {
+  "aka": [
+   "Cable Crunch",
+   "Kniender Kabel-Crunch"
+  ],
+  "summary": "Kräftigt die geraden Bauchmuskeln mit einstellbarem Widerstand, unterstützt von den seitlichen.",
+  "steps": [
+   "Befestige das Seil oben am Zug und knie dich davor.",
+   "Halte die Seilenden neben dem Kopf, die Hüfte bleibt leicht gebeugt.",
+   "Rolle den Oberkörper ein, die Ellbogen gehen Richtung Oberschenkel.",
+   "Richte dich langsam wieder auf, ohne die Spannung zu verlieren."
+  ],
+  "cue": "Die Wirbelsäule rollt, die Hüfte bleibt.",
+  "breathing": "Beim Einrollen ausatmen, beim Aufrichten einatmen.",
+  "mistakes": [
+   {
+    "error": "Du setzt dich Richtung Fersen.",
+    "fix": "Hüfte fixieren und nur den Oberkörper einrollen."
+   },
+   {
+    "error": "Die Arme ziehen das Gewicht.",
+    "fix": "Hände am Kopf ruhig halten."
+   }
+  ],
+  "safety": [
+   "Wähle ein moderates Gewicht und polstere die Knie mit einer Matte."
+  ]
+ },
+ "ab_machine": {
+  "aka": [
+   "Bauchmaschine",
+   "Crunch-Maschine",
+   "Ab Crunch Machine"
+  ],
+  "summary": "Trainiert die geraden Bauchmuskeln geführt und gut dosierbar, unterstützt von den seitlichen.",
+  "steps": [
+   "Stelle Sitz und Polster so ein, dass die Drehachse etwa auf Bauchhöhe liegt.",
+   "Setze dich aufrecht hin und greife die Griffe locker.",
+   "Rolle den Oberkörper aus dem Bauch nach vorn unten ein.",
+   "Gehe langsam zurück, bevor die Gewichte aufsetzen."
+  ],
+  "cue": "Einrollen, nicht ziehen.",
+  "breathing": "Beim Einrollen ausatmen, beim Zurückgehen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Arme übernehmen die Arbeit.",
+    "fix": "Griffe nur führen und die Kraft aus dem Bauch holen."
+   },
+   {
+    "error": "Die Gewichte knallen zurück.",
+    "fix": "Den Rückweg bewusst bremsen."
+   }
+  ],
+  "safety": [
+   "Stelle das Gerät vor dem Satz passend ein und starte mit leichtem Gewicht."
+  ]
+ },
+ "ab_wheel": {
+  "aka": [
+   "Ab Wheel Rollout",
+   "Bauchrad",
+   "Bauchtrainer-Rolle"
+  ],
+  "summary": "Sehr fordernde Übung für gerade und tiefe Bauchmuskeln sowie den breiten Rückenmuskel. Für Fortgeschrittene.",
+  "steps": [
+   "Knie dich auf eine Matte und halte die Rolle unter den Schultern.",
+   "Spanne Bauch und Gesäß an und kippe das Becken leicht ein.",
+   "Rolle langsam nach vorn, nur so weit, wie der Rücken stabil bleibt.",
+   "Ziehe dich aus Bauch und Armen zum Start zurück."
+  ],
+  "cue": "Rücken rund gespannt, nie durchhängen.",
+  "breathing": "Beim Ausrollen einatmen, beim Zurückrollen ausatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rücken hängt durch.",
+    "fix": "Kürzer rollen und das Gesäß anspannen."
+   },
+   {
+    "error": "Die Hüfte bleibt hinten.",
+    "fix": "Hüfte und Schultern gemeinsam nach vorn bewegen."
+   }
+  ],
+  "safety": [
+   "Übe zuerst kleine Wege, etwa bis zu einer Wand, und brich bei Schmerz in Rücken oder Schulter ab."
+  ]
+ },
+ "side_bend_dumbbell": {
+  "aka": [
+   "Side Bend",
+   "Seitliches Rumpfbeugen",
+   "Dumbbell Side Bend"
+  ],
+  "summary": "Trainiert die seitlichen Bauchmuskeln, unterstützt vom unteren Rücken. Mit moderatem Gewicht gut steuerbar.",
+  "steps": [
+   "Stehe hüftbreit und halte eine Hantel in einer Hand neben dem Oberschenkel.",
+   "Neige den Oberkörper langsam zur Seite der Hantel.",
+   "Richte dich mit den Muskeln der Gegenseite wieder auf.",
+   "Beende den Satz und wechsle die Hand."
+  ],
+  "cue": "Seitlich wie zwischen zwei Wänden.",
+  "breathing": "Beim Neigen einatmen, beim Aufrichten ausatmen.",
+  "mistakes": [
+   {
+    "error": "Der Oberkörper kippt nach vorn.",
+    "fix": "Brust offen halten und nur zur Seite neigen."
+   },
+   {
+    "error": "Du federst unten.",
+    "fix": "Langsam bis zu einer angenehmen Tiefe gehen."
+   }
+  ],
+  "safety": [
+   "Nimm ein moderates Gewicht und nur eine Hantel, um den unteren Rücken zu schonen."
+  ]
+ },
+ "mountain_climber": {
+  "aka": [
+   "Mountain Climbers",
+   "Kletterer"
+  ],
+  "summary": "Bringt den Kreislauf in Schwung und fordert Rumpf, Hüftbeuger, Schultern und Oberschenkel.",
+  "steps": [
+   "Gehe in den Liegestütz, Hände unter den Schultern.",
+   "Spanne den Bauch an und halte die Hüfte auf Schulterhöhe.",
+   "Ziehe ein Knie zur Brust und setze den Fuß zurück.",
+   "Wechsle die Beine im flüssigen Tempo, ohne die Haltung zu verlieren."
+  ],
+  "cue": "Schnelle Beine, ruhiger Rumpf.",
+  "breathing": "Atme im Rhythmus der Beine gleichmäßig weiter.",
+  "mistakes": [
+   {
+    "error": "Das Gesäß wandert nach oben.",
+    "fix": "Hüfte senken und die Schultern über den Händen halten."
+   },
+   {
+    "error": "Die Füße stampfen.",
+    "fix": "Leise auf den Fußballen aufsetzen."
+   }
+  ],
+  "safety": [
+   "Sorge für rutschfesten Untergrund; bei Druck im Handgelenk auf Griffen stützen."
+  ]
+ },
+ "burpee": {
+  "aka": [
+   "Burpees",
+   "Liegestützsprung"
+  ],
+  "summary": "Ganzkörperübung für Ausdauer und Kraft in Beinen, Brust, Trizeps, Gesäß und Rumpf.",
+  "steps": [
+   "Stehe hüftbreit, gehe in die Hocke und setze die Hände auf den Boden.",
+   "Springe oder steige mit den Füßen nach hinten in den Stütz.",
+   "Bring die Füße wieder nach vorn zwischen oder hinter die Hände.",
+   "Richte dich auf und springe leicht mit den Armen nach oben."
+  ],
+  "cue": "Sauber vor schnell.",
+  "breathing": "Atme fortlaufend und beim Aufspringen kräftig aus.",
+  "mistakes": [
+   {
+    "error": "Im Stütz hängt die Hüfte durch.",
+    "fix": "Bauch anspannen, bevor die Füße nach hinten gehen."
+   },
+   {
+    "error": "Du landest hart und steif.",
+    "fix": "Auf dem Vorfuß landen und die Knie beugen."
+   }
+  ],
+  "safety": [
+   "Lass die Sprünge weg und steige zurück, wenn Knie oder Handgelenke sich melden."
+  ]
+ },
+ "jumping_jack": {
+  "aka": [
+   "Jumping Jacks",
+   "Hampelmannsprung"
+  ],
+  "summary": "Einfache Ausdauerübung zum Aufwärmen, die den Kreislauf anregt und Waden, Schultern und äußere Hüfte fordert.",
+  "steps": [
+   "Stehe aufrecht, die Füße zusammen, die Arme neben dem Körper.",
+   "Springe in die Grätsche und führe die Arme seitlich nach oben.",
+   "Springe zurück und senke die Arme.",
+   "Wiederhole das in gleichmäßigem Rhythmus."
+  ],
+  "cue": "Leicht und leise landen.",
+  "breathing": "Atme locker im Takt der Sprünge weiter.",
+  "mistakes": [
+   {
+    "error": "Du landest auf den Fersen.",
+    "fix": "Auf den Fußballen federn und die Knie weich lassen."
+   },
+   {
+    "error": "Die Arme bleiben auf halber Höhe.",
+    "fix": "Arme bis über den Kopf führen, soweit es angenehm ist."
+   }
+  ],
+  "safety": [
+   "Springe auf ebenem, federndem Boden oder tippe die Füße abwechselnd zur Seite."
+  ]
+ },
+ "high_knees": {
+  "aka": [
+   "High Knees",
+   "Kniehebellauf",
+   "Skippings"
+  ],
+  "summary": "Intensiver Lauf auf der Stelle, der Hüftbeuger, Oberschenkel, Waden und Bauch fordert und den Puls anhebt.",
+  "steps": [
+   "Stehe aufrecht, die Füße hüftbreit, die Arme angewinkelt.",
+   "Hebe abwechselnd die Knie bis etwa auf Hüfthöhe.",
+   "Lande auf den Fußballen und schwinge die Arme gegengleich.",
+   "Werde am Ende langsamer und gehe locker aus."
+  ],
+  "cue": "Aufrecht bleiben, Knie hoch.",
+  "breathing": "Atme gleichmäßig weiter und halte die Luft nicht an.",
+  "mistakes": [
+   {
+    "error": "Du lehnst dich zurück.",
+    "fix": "Rumpf anspannen und Schultern über der Hüfte halten."
+   },
+   {
+    "error": "Die Füße klatschen auf.",
+    "fix": "Kurze, federnde Bodenkontakte suchen."
+   }
+  ],
+  "safety": [
+   "Wärme Waden und Knie vorher auf und beginne in ruhigem Tempo."
+  ]
+ },
+ "skater_jump": {
+  "aka": [
+   "Skater Jumps",
+   "Eisläufersprünge",
+   "Seitsprünge"
+  ],
+  "summary": "Seitliche Sprünge für Gesäß, äußere Hüfte, Oberschenkel und Waden. Schult Sprungkraft und Gleichgewicht.",
+  "steps": [
+   "Stehe auf einem Bein, das Knie leicht gebeugt, das andere dahinter angehoben.",
+   "Stoße dich seitlich ab und springe auf das andere Bein.",
+   "Lande weich mit gebeugtem Knie und halte kurz das Gleichgewicht.",
+   "Springe zurück und wechsle so fortlaufend die Seite."
+  ],
+  "cue": "Weit abstoßen, leise landen.",
+  "breathing": "Beim Absprung ausatmen, beim Landen wieder einatmen.",
+  "mistakes": [
+   {
+    "error": "Das Knie kippt nach innen.",
+    "fix": "Knie in Richtung der Fußspitze führen."
+   },
+   {
+    "error": "Du landest mit steifem Bein.",
+    "fix": "Hüfte und Knie beugen und die Landung abfedern."
+   }
+  ],
+  "safety": [
+   "Beginne mit kleinen Sprüngen auf rutschfestem Boden und halte seitlich genug Platz frei."
+  ]
+ },
+ "thruster_dumbbell": {
+  "aka": [
+   "Dumbbell Thruster",
+   "Kniebeuge mit Drücken"
+  ],
+  "summary": "Verbindet Kniebeuge und Schulterdrücken und trainiert Oberschenkel, Gesäß, Schultern, Trizeps und Rumpf.",
+  "steps": [
+   "Halte zwei Hanteln an den Schultern, die Füße etwa schulterbreit.",
+   "Gehe in die Kniebeuge, die Brust bleibt aufrecht.",
+   "Drücke dich kraftvoll hoch und schiebe die Hanteln in einem Zug über den Kopf.",
+   "Führe die Hanteln zurück an die Schultern und beginne neu."
+  ],
+  "cue": "Aus den Beinen in die Arme.",
+  "breathing": "In der Hocke einatmen, beim Hochdrücken ausatmen.",
+  "mistakes": [
+   {
+    "error": "Beim Drücken entsteht ein Hohlkreuz.",
+    "fix": "Bauch und Gesäß anspannen, Gewicht verringern."
+   },
+   {
+    "error": "Die Knie fallen nach innen.",
+    "fix": "Knie über die Fußspitzen schieben."
+   }
+  ],
+  "safety": [
+   "Lerne Kniebeuge und Schulterdrücken zuerst einzeln und wähle leichte Hanteln."
+  ]
+ },
+ "walking": {
+  "aka": [
+   "Walking",
+   "Spazierengehen",
+   "Power Walking"
+  ],
+  "summary": "Gelenkschonende Ausdauer für Herz und Kreislauf, die auch Gesäß und Beinrückseite fordert. Ideal zum Einstieg.",
+  "steps": [
+   "Trage bequeme Schuhe und beginne einige Minuten in lockerem Tempo.",
+   "Gehe aufrecht, rolle von der Ferse über den ganzen Fuß ab.",
+   "Schwinge die Arme mit und steigere das Tempo, bis du etwas schneller atmest.",
+   "Werde zum Ende langsamer und gehe locker aus."
+  ],
+  "cue": "Zügig, aber noch gesprächsfähig.",
+  "breathing": "Atme ruhig und gleichmäßig im Gehtempo.",
+  "mistakes": [
+   {
+    "error": "Der Blick klebt am Boden.",
+    "fix": "Kopf heben und einige Meter voraus schauen."
+   },
+   {
+    "error": "Die Schritte sind übertrieben lang.",
+    "fix": "Kürzer und dafür etwas schneller treten."
+   }
+  ],
+  "safety": [
+   "Achte im Freien auf Verkehr und Untergrund und trage bei Dunkelheit Reflektoren."
+  ]
+ },
+ "running": {
+  "aka": [
+   "Joggen",
+   "Running",
+   "Dauerlauf"
+  ],
+  "summary": "Trainiert die Ausdauer von Herz und Kreislauf und fordert Oberschenkel, Beinrückseite und Gesäß.",
+  "steps": [
+   "Gehe oder trabe einige Minuten zum Aufwärmen.",
+   "Laufe aufrecht und setze die Füße möglichst unter dem Körper auf.",
+   "Halte die Arme locker angewinkelt und die Schultern entspannt.",
+   "Laufe in ruhigem Tempo aus und gehe zum Schluss ein Stück."
+  ],
+  "cue": "Locker laufen, leise landen.",
+  "breathing": "Atme gleichmäßig; du solltest noch kurze Sätze sprechen können.",
+  "mistakes": [
+   {
+    "error": "Du startest zu schnell.",
+    "fix": "Langsam beginnen und erst später steigern."
+   },
+   {
+    "error": "Der Fuß setzt weit vor dem Körper auf.",
+    "fix": "Kleinere Schritte mit höherer Frequenz machen."
+   }
+  ],
+  "safety": [
+   "Steigere den Umfang langsam und pausiere bei Schmerzen in Knie, Schienbein oder Sprunggelenk."
+  ]
+ },
+ "cycling": {
+  "aka": [
+   "Cycling",
+   "Ergometer",
+   "Fahrradfahren"
+  ],
+  "summary": "Gelenkschonendes Ausdauertraining, das vor allem Oberschenkel, Gesäß und Waden fordert.",
+  "steps": [
+   "Stelle den Sattel so ein, dass das Knie unten noch leicht gebeugt ist.",
+   "Setze den Fußballen auf das Pedal und greife den Lenker locker.",
+   "Tritt gleichmäßig rund und beginne mit geringem Widerstand.",
+   "Fahre zum Ende einige Minuten locker aus."
+  ],
+  "cue": "Rund treten, Oberkörper ruhig.",
+  "breathing": "Atme gleichmäßig weiter und passe das Tempo an deine Luft an.",
+  "mistakes": [
+   {
+    "error": "Der Sattel ist zu niedrig.",
+    "fix": "Höher stellen, bis das Knie unten fast gestreckt ist."
+   },
+   {
+    "error": "Die Hüfte wippt hin und her.",
+    "fix": "Sattel etwas senken und ruhig sitzen."
+   }
+  ],
+  "safety": [
+   "Prüfe die Sattelklemmung; draußen gehören Helm, Licht und funktionierende Bremsen dazu."
+  ]
+ },
+ "rowing_ergometer": {
+  "aka": [
+   "Rowing",
+   "Ruderergometer",
+   "Rudermaschine"
+  ],
+  "summary": "Ausdauertraining für den ganzen Körper mit Beinen, oberem und breitem Rücken sowie Gesäß.",
+  "steps": [
+   "Schnalle die Füße fest und greife den Griff mit geradem Rücken, Knie gebeugt.",
+   "Drücke zuerst mit den Beinen kräftig nach hinten.",
+   "Neige den Oberkörper leicht zurück und ziehe den Griff zum unteren Brustkorb.",
+   "Strecke die Arme, beuge aus der Hüfte vor und dann erst die Knie."
+  ],
+  "cue": "Beine, Rumpf, Arme und umgekehrt zurück.",
+  "breathing": "Beim Ziehen ausatmen, beim Vorrollen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Arme ziehen zuerst.",
+    "fix": "Erst die Beine strecken, dann mit den Armen ziehen."
+   },
+   {
+    "error": "Der Rücken wird rund.",
+    "fix": "Brust aufrichten und aus der Hüfte beugen."
+   }
+  ],
+  "safety": [
+   "Starte mit niedrigem Widerstand und achte auf die Rückenhaltung, besonders bei Müdigkeit."
+  ]
+ },
+ "cross_trainer": {
+  "aka": [
+   "Ellipsentrainer",
+   "Elliptical"
+  ],
+  "summary": "Gelenkschonende Ausdauer, die Oberschenkel, Gesäß und mit den Armhebeln auch den Oberkörper fordert.",
+  "steps": [
+   "Halte dich fest und steige nacheinander auf die Trittflächen.",
+   "Starte mit leichtem Widerstand und tritt gleichmäßig in Ellipsen.",
+   "Drücke und ziehe die Armhebel mit, der Oberkörper bleibt aufrecht.",
+   "Werde langsamer und steige erst ab, wenn die Pedale stehen."
+  ],
+  "cue": "Aufrecht und gleichmäßig.",
+  "breathing": "Atme ruhig und regelmäßig weiter.",
+  "mistakes": [
+   {
+    "error": "Du stützt dich schwer auf die Griffe.",
+    "fix": "Gewicht auf die Füße bringen und locker greifen."
+   },
+   {
+    "error": "Die Fersen heben ständig ab.",
+    "fix": "Den ganzen Fuß auf der Trittfläche lassen."
+   }
+  ],
+  "safety": [
+   "Halte dich beim Auf- und Absteigen an den festen Griffen, nicht an den beweglichen Hebeln."
+  ]
+ },
+ "cat_cow": {
+  "aka": [
+   "Cat-Cow",
+   "Katzenbuckel und Pferderücken"
+  ],
+  "summary": "Bewegt die Wirbelsäule sanft durch Beugung und Streckung. Gut zum Aufwärmen für unteren Rücken und Rumpf.",
+  "steps": [
+   "Gehe in den Vierfüßlerstand, Hände unter den Schultern, Knie unter der Hüfte.",
+   "Runde den Rücken langsam und lass Kopf und Becken sinken.",
+   "Senke dann den Bauch, hebe Brust und Sitzbeine leicht an.",
+   "Wechsle fließend zwischen beiden Positionen."
+  ],
+  "cue": "Wirbel für Wirbel.",
+  "breathing": "Beim Runden ausatmen, beim Öffnen einatmen.",
+  "mistakes": [
+   {
+    "error": "Nur der Nacken bewegt sich.",
+    "fix": "Die Bewegung im Becken beginnen und durch den Rücken führen."
+   },
+   {
+    "error": "Die Ellbogen knicken ein.",
+    "fix": "Arme gestreckt halten, ohne sie durchzudrücken."
+   }
+  ],
+  "safety": [
+   "Bewege dich im angenehmen Bereich; die Handgelenke kannst du auf den Fäusten entlasten."
+  ]
+ },
+ "worlds_greatest_stretch": {
+  "aka": [
+   "World's Greatest Stretch",
+   "Ausfallschritt mit Drehung"
+  ],
+  "summary": "Mobilisiert Hüfte, Beinrückseite, Leisten und Brustwirbelsäule in einem Ablauf. Ideal zum Aufwärmen.",
+  "steps": [
+   "Mache aus dem Stütz einen großen Schritt und setze den Fuß außen neben die Hand.",
+   "Lass die Hüfte sinken, das hintere Bein bleibt lang.",
+   "Drehe den Oberkörper zum vorderen Bein und strecke den Arm zur Decke.",
+   "Setze die Hand ab, steige zurück und wechsle die Seite."
+  ],
+  "cue": "Tief sinken, weit öffnen.",
+  "breathing": "Beim Aufdrehen ausatmen, beim Zurückdrehen einatmen.",
+  "mistakes": [
+   {
+    "error": "Das vordere Knie kippt nach innen.",
+    "fix": "Knie über dem Fuß halten."
+   },
+   {
+    "error": "Die Drehung kommt nur aus dem Arm.",
+    "fix": "Brustkorb mitdrehen und der Hand nachschauen."
+   }
+  ],
+  "safety": [
+   "Setze das hintere Knie ab, wenn dir die Position zu anstrengend ist."
+  ]
+ },
+ "hip_flexor_stretch": {
+  "aka": [
+   "Hip Flexor Stretch",
+   "Halbkniende Hüftdehnung"
+  ],
+  "summary": "Dehnt die Hüftbeuger und die vordere Oberschenkelmuskulatur. Angenehm nach langem Sitzen.",
+  "steps": [
+   "Knie dich auf ein Bein und stelle den anderen Fuß vor dir auf.",
+   "Richte den Oberkörper auf und spanne das Gesäß des knienden Beins an.",
+   "Schiebe die Hüfte sanft nach vorn, bis du vorn eine Dehnung spürst.",
+   "Halte, löse langsam und wechsle die Seite."
+  ],
+  "cue": "Becken einrollen, dann vorschieben.",
+  "breathing": "Atme ruhig und tief weiter.",
+  "mistakes": [
+   {
+    "error": "Du gehst ins Hohlkreuz.",
+    "fix": "Gesäß anspannen und die Rippen unten halten."
+   },
+   {
+    "error": "Der Oberkörper kippt vor.",
+    "fix": "Aufrecht bleiben, bei Bedarf an einer Wand stützen."
+   }
+  ],
+  "safety": [
+   "Lege ein Polster unter das kniende Bein."
+  ]
+ },
+ "hamstring_stretch": {
+  "aka": [
+   "Hamstring Stretch",
+   "Ischios dehnen",
+   "Hintere Oberschenkel dehnen"
+  ],
+  "summary": "Dehnt die Beinrückseite und leicht die Wade. Passt gut ans Ende des Beintrainings.",
+  "steps": [
+   "Stelle eine Ferse vor dir auf, das Bein ist fast gestreckt.",
+   "Beuge das Standbein leicht und halte den Rücken lang.",
+   "Kippe aus der Hüfte nach vorn, bis du hinten eine Dehnung spürst.",
+   "Halte, richte dich langsam auf und wechsle die Seite."
+  ],
+  "cue": "Brust vor, Rücken lang.",
+  "breathing": "Atme ruhig weiter und sinke beim Ausatmen etwas tiefer.",
+  "mistakes": [
+   {
+    "error": "Der Rücken wird rund.",
+    "fix": "Aus der Hüfte beugen und die Brust nach vorn führen."
+   },
+   {
+    "error": "Das Knie wird durchgedrückt.",
+    "fix": "Eine kleine Beugung im Knie lassen."
+   }
+  ],
+  "safety": [
+   "Dehne ohne Wippen und nur bis zu einem milden Zug, nie in den Schmerz."
+  ]
+ },
+ "quad_stretch": {
+  "aka": [
+   "Quad Stretch",
+   "Quadrizeps dehnen"
+  ],
+  "summary": "Dehnt die Oberschenkelvorderseite und die Hüftbeuger im Stehen. Gut nach Laufen oder Beintraining.",
+  "steps": [
+   "Stehe aufrecht und halte dich bei Bedarf an einer Wand fest.",
+   "Beuge ein Knie und greife den Knöchel hinter dir.",
+   "Führe die Ferse Richtung Gesäß, die Knie bleiben nebeneinander.",
+   "Halte, lass den Fuß sanft los und wechsle die Seite."
+  ],
+  "cue": "Knie zusammen, Becken aufrecht.",
+  "breathing": "Atme ruhig und gleichmäßig weiter.",
+  "mistakes": [
+   {
+    "error": "Du gehst ins Hohlkreuz.",
+    "fix": "Gesäß anspannen und das Becken leicht einrollen."
+   },
+   {
+    "error": "Das Knie wandert zur Seite.",
+    "fix": "Knie nah am Standbein halten."
+   }
+  ],
+  "safety": [
+   "Zieh nicht ruckartig am Fuß; bei Druck im Knie weniger stark beugen."
+  ]
+ },
+ "calf_stretch": {
+  "aka": [
+   "Wadendehnung",
+   "Calf Stretch"
+  ],
+  "summary": "Dehnt die Wadenmuskulatur mit Hilfe einer Wand. Sinnvoll nach Laufen, Springen oder langem Stehen.",
+  "steps": [
+   "Stehe vor einer Wand und stütze beide Hände auf Schulterhöhe ab.",
+   "Stelle ein Bein nach hinten, beide Füße zeigen nach vorn.",
+   "Beuge das vordere Knie, die hintere Ferse bleibt am Boden.",
+   "Halte, komm ruhig aus der Dehnung und wechsle die Seite."
+  ],
+  "cue": "Die Ferse bleibt unten.",
+  "breathing": "Atme ruhig weiter, während du hältst.",
+  "mistakes": [
+   {
+    "error": "Der hintere Fuß dreht nach außen.",
+    "fix": "Zehen gerade zur Wand ausrichten."
+   },
+   {
+    "error": "Die Ferse hebt ab.",
+    "fix": "Den hinteren Fuß etwas näher heranstellen."
+   }
+  ],
+  "safety": [
+   "Stehe rutschfest und steigere die Dehnung langsam, ohne zu wippen."
+  ]
+ },
+ "glute_stretch": {
+  "aka": [
+   "Figure Four Stretch",
+   "Piriformis-Dehnung",
+   "Vierer-Dehnung"
+  ],
+  "summary": "Dehnt das Gesäß und die äußere Hüfte in Rückenlage. Gut zum Abschluss des Trainings.",
+  "steps": [
+   "Lege dich auf den Rücken und stelle beide Füße auf.",
+   "Lege einen Knöchel knapp über das Knie des anderen Beins.",
+   "Fasse den unteren Oberschenkel und ziehe ihn sanft zur Brust.",
+   "Halte, stelle die Füße ab und wechsle die Seite."
+  ],
+  "cue": "Kopf und Schultern bleiben liegen.",
+  "breathing": "Atme ruhig und lass beim Ausatmen locker.",
+  "mistakes": [
+   {
+    "error": "Der Kopf hebt ab.",
+    "fix": "Näher an den Oberschenkel greifen oder ein Handtuch nutzen."
+   },
+   {
+    "error": "Das Knie wird nach außen gedrückt.",
+    "fix": "Nur am Bein ziehen und das Knie nicht belasten."
+   }
+  ],
+  "safety": [
+   "Bei Ziehen im Knie den Fuß anders ablegen oder die Dehnung beenden."
+  ]
+ },
+ "adductor_stretch": {
+  "aka": [
+   "Schmetterlingssitz",
+   "Butterfly Stretch",
+   "Leisten dehnen"
+  ],
+  "summary": "Dehnt die Adduktoren an der Innenseite der Oberschenkel im Sitzen.",
+  "steps": [
+   "Setze dich aufrecht hin und lege die Fußsohlen aneinander.",
+   "Ziehe die Fersen so nah heran, wie es angenehm ist.",
+   "Lass die Knie nach außen sinken und neige dich mit geradem Rücken leicht vor.",
+   "Halte die Dehnung und richte dich dann langsam wieder auf."
+  ],
+  "cue": "Lang werden, dann vorneigen.",
+  "breathing": "Atme ruhig weiter und entspanne die Leisten beim Ausatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rücken rundet sich.",
+    "fix": "Auf ein Kissen setzen und die Brust anheben."
+   },
+   {
+    "error": "Die Knie werden heruntergedrückt.",
+    "fix": "Die Knie durch ihr eigenes Gewicht sinken lassen."
+   }
+  ],
+  "safety": [
+   "Federe nicht mit den Knien und bleib bei einem milden Zug in den Leisten."
+  ]
+ },
+ "chest_stretch": {
+  "aka": [
+   "Türrahmen-Dehnung",
+   "Doorway Stretch",
+   "Brustdehnung"
+  ],
+  "summary": "Dehnt Brust, vordere Schulter und Bizeps am Türrahmen. Angenehm nach Drückübungen oder langem Sitzen.",
+  "steps": [
+   "Stelle dich in einen Türrahmen und lege einen Unterarm seitlich daran.",
+   "Halte den Ellbogen etwa auf Schulterhöhe oder knapp darunter.",
+   "Mache einen kleinen Schritt vor und drehe den Rumpf sanft weg.",
+   "Halte, tritt langsam zurück und wechsle die Seite."
+  ],
+  "cue": "Brust öffnen, Schulter tief.",
+  "breathing": "Atme ruhig in den Brustkorb weiter.",
+  "mistakes": [
+   {
+    "error": "Die Schulter schiebt nach vorn oben.",
+    "fix": "Schulter tief halten und weniger weit drehen."
+   },
+   {
+    "error": "Du gehst ins Hohlkreuz.",
+    "fix": "Bauch leicht anspannen und den Rumpf gerade halten."
+   }
+  ],
+  "safety": [
+   "Dehne vorsichtig und brich ab, wenn es vorn in der Schulter sticht oder der Arm kribbelt."
+  ]
+ },
+ "lat_stretch": {
+  "aka": [
+   "Child's Pose",
+   "Päckchenstellung",
+   "Latissimus dehnen"
+  ],
+  "summary": "Ruhige Position, die den breiten Rückenmuskel, den unteren Rücken und das Gesäß sanft dehnt.",
+  "steps": [
+   "Knie dich hin, die großen Zehen berühren sich, die Knie sind leicht geöffnet.",
+   "Schiebe das Gesäß Richtung Fersen.",
+   "Strecke die Arme weit nach vorn und lege die Stirn ab.",
+   "Halte entspannt und richte dich langsam Wirbel für Wirbel auf."
+  ],
+  "cue": "Arme weit, Gesäß zurück.",
+  "breathing": "Atme tief und ruhig in den Rücken.",
+  "mistakes": [
+   {
+    "error": "Die Schultern sind angespannt.",
+    "fix": "Schultern locker lassen und die Ellbogen ablegen."
+   },
+   {
+    "error": "Das Gesäß bleibt weit oben und drückt.",
+    "fix": "Ein Kissen zwischen Gesäß und Fersen legen."
+   }
+  ],
+  "safety": [
+   "Bei Beschwerden in den Knien ein Polster unterlegen oder weniger tief gehen."
+  ]
+ },
+ "thoracic_rotation": {
+  "aka": [
+   "Open Book",
+   "Brustwirbelsäulen-Rotation",
+   "T-Spine Rotation"
+  ],
+  "summary": "Verbessert die Drehbeweglichkeit des oberen Rückens, unterstützt von den seitlichen Bauchmuskeln.",
+  "steps": [
+   "Lege dich auf die Seite, Knie im rechten Winkel, Arme nach vorn gestreckt.",
+   "Halte die Knie zusammen am Boden.",
+   "Öffne den oberen Arm in einem Bogen nach hinten und schaue ihm nach.",
+   "Führe ihn langsam zurück und wechsle nach dem Satz die Seite."
+  ],
+  "cue": "Die Knie bleiben liegen.",
+  "breathing": "Beim Öffnen ausatmen, beim Schließen einatmen.",
+  "mistakes": [
+   {
+    "error": "Das obere Knie hebt ab.",
+    "fix": "Ein Kissen zwischen die Knie klemmen oder weniger weit drehen."
+   },
+   {
+    "error": "Der Arm wird nach unten gezwungen.",
+    "fix": "Nur so weit öffnen, wie der Brustkorb mitgeht."
+   }
+  ],
+  "safety": [
+   "Lege den Kopf auf ein Kissen und drehe ohne Schwung."
+  ]
+ },
+ "arm_circles": {
+  "aka": [
+   "Arm Circles",
+   "Armekreisen",
+   "Schulterkreisen mit Armen"
+  ],
+  "summary": "Lockert und erwärmt die Schultern vor dem Training, besonders den seitlichen, vorderen und hinteren Anteil.",
+  "steps": [
+   "Stehe hüftbreit und strecke die Arme seitlich auf Schulterhöhe aus.",
+   "Kreise zuerst klein nach vorn und vergrößere die Kreise allmählich.",
+   "Wechsle die Richtung und kreise nach hinten.",
+   "Lass die Arme sinken und schüttle sie locker aus."
+  ],
+  "cue": "Von klein nach groß.",
+  "breathing": "Atme locker und gleichmäßig weiter.",
+  "mistakes": [
+   {
+    "error": "Die Schultern ziehen zu den Ohren.",
+    "fix": "Schultern tief halten."
+   },
+   {
+    "error": "Du schleuderst die Arme.",
+    "fix": "Die Kreise ruhig und kontrolliert führen."
+   }
+  ],
+  "safety": [
+   "Achte auf genug Platz zur Seite und verkleinere die Kreise, wenn die Schulter zwickt."
+  ]
+ },
+ "shoulder_pass_through": {
+  "aka": [
+   "Shoulder Pass Through",
+   "Schulterdehnung mit Band",
+   "Banddurchzüge"
+  ],
+  "summary": "Mobilisiert die Schultern und öffnet die vordere Schulter und Brust, auch der breite Rücken wird gefordert.",
+  "steps": [
+   "Halte das Band weit gegriffen mit gestreckten Armen vor den Oberschenkeln.",
+   "Führe die Arme langsam nach vorn oben über den Kopf.",
+   "Bewege das Band so weit hinter den Körper, wie es angenehm ist.",
+   "Kehre auf demselben Weg langsam zurück."
+  ],
+  "cue": "Breit greifen, langsam kreisen.",
+  "breathing": "Beim Anheben einatmen, hinter dem Kopf ausatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen knicken ein.",
+    "fix": "Breiter greifen und die Arme lang lassen."
+   },
+   {
+    "error": "Die Rippen klappen nach vorn auf.",
+    "fix": "Bauch anspannen und die Bewegung verkleinern."
+   }
+  ],
+  "safety": [
+   "Greife lieber zu breit als zu eng und erzwinge den Weg hinter den Körper nicht."
+  ]
+ },
+ "leg_swings": {
+  "aka": [
+   "Leg Swings",
+   "Beinschwingen",
+   "Beinpendeln"
+  ],
+  "summary": "Lockert die Hüfte dynamisch und wärmt Hüftbeuger, Beinrückseite und äußere Hüfte auf.",
+  "steps": [
+   "Stehe seitlich an einer Wand und halte dich mit einer Hand fest.",
+   "Verlagere das Gewicht auf das wandnahe Bein.",
+   "Schwinge das freie Bein locker vor und zurück, erst klein, dann größer.",
+   "Bremse ab, drehe dich um und wechsle die Seite."
+  ],
+  "cue": "Locker schwingen, Rumpf ruhig.",
+  "breathing": "Atme gleichmäßig im Rhythmus weiter.",
+  "mistakes": [
+   {
+    "error": "Der Oberkörper schwingt mit.",
+    "fix": "Bauch anspannen und den Ausschlag verkleinern."
+   },
+   {
+    "error": "Das Bein wird hochgerissen.",
+    "fix": "Nur mit leichtem Schwung im freien Bereich bleiben."
+   }
+  ],
+  "safety": [
+   "Halte dich an etwas Festem und sorge für freien Raum vor und hinter dir."
+  ]
+ },
+ "ankle_mobility": {
+  "aka": [
+   "Knie zur Wand",
+   "Ankle Mobility",
+   "Sprunggelenkmobilisation"
+  ],
+  "summary": "Verbessert die Beweglichkeit im Sprunggelenk und dehnt dabei die Wade. Hilfreich für tiefe Kniebeugen.",
+  "steps": [
+   "Stelle dich in Schrittstellung vor eine Wand, der vordere Fuß nah davor.",
+   "Schiebe das vordere Knie über die Zehen Richtung Wand, die Ferse bleibt unten.",
+   "Bewege das Knie langsam zurück.",
+   "Wiederhole das und wechsle dann die Seite."
+  ],
+  "cue": "Knie vor, Ferse fest.",
+  "breathing": "Beim Vorschieben ausatmen, beim Zurückgehen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ferse hebt ab.",
+    "fix": "Fuß näher an die Wand stellen."
+   },
+   {
+    "error": "Das Knie knickt nach innen.",
+    "fix": "Knie über die zweite Zehe führen."
+   }
+  ],
+  "safety": [
+   "Arbeite ohne Federn und brich bei stechendem Gefühl vorn im Sprunggelenk ab."
+  ]
+ },
+ "deep_squat_hold": {
+  "aka": [
+   "Deep Squat",
+   "Tiefhocke",
+   "Asiatische Hocke"
+  ],
+  "summary": "Fördert die Beweglichkeit in Hüfte, Sprunggelenken und Leisten und dehnt Adduktoren, Gesäß und Waden.",
+  "steps": [
+   "Stelle die Füße etwas breiter als hüftbreit, die Zehen leicht nach außen.",
+   "Senke dich langsam in die tiefste angenehme Hocke.",
+   "Halte die Brust aufrecht und drücke die Knie mit den Ellbogen sanft nach außen.",
+   "Stütze dich bei Bedarf ab und richte dich langsam wieder auf."
+  ],
+  "cue": "Fersen unten, Brust oben.",
+  "breathing": "Atme ruhig und tief weiter.",
+  "mistakes": [
+   {
+    "error": "Die Fersen heben ab.",
+    "fix": "An einem Türrahmen festhalten oder die Fersen leicht unterlegen."
+   },
+   {
+    "error": "Die Knie fallen nach innen.",
+    "fix": "Knie in Richtung der Zehen schieben."
+   }
+  ],
+  "safety": [
+   "Gehe nur so tief, wie die Knie beschwerdefrei bleiben, und halte dich anfangs fest."
+  ]
+ },
+ "inchworm": {
+  "aka": [
+   "Inchworm",
+   "Raupe",
+   "Handlauf zum Stütz"
+  ],
+  "summary": "Mobilisiert die Beinrückseite und erwärmt Schultern und tiefe Rumpfmuskeln. Gut als Teil des Aufwärmens.",
+  "steps": [
+   "Stehe hüftbreit, beuge dich vor und setze die Hände auf den Boden.",
+   "Laufe mit den Händen nach vorn bis in den Liegestütz.",
+   "Halte kurz mit angespanntem Bauch eine gerade Linie.",
+   "Laufe mit den Händen zurück und rolle dich langsam auf."
+  ],
+  "cue": "Kleine Schritte, fester Bauch.",
+  "breathing": "Atme während der ganzen Bewegung ruhig weiter.",
+  "mistakes": [
+   {
+    "error": "Im Stütz hängt die Hüfte durch.",
+    "fix": "Bauch und Gesäß anspannen, weniger weit vorlaufen."
+   },
+   {
+    "error": "Die Knie werden steif durchgedrückt.",
+    "fix": "Knie beim Vorbeugen leicht beugen."
+   }
+  ],
+  "safety": [
+   "Bei Druck im Handgelenk kürzer im Stütz bleiben; richte dich langsam auf, um Schwindel zu vermeiden."
+  ]
+ }
+}

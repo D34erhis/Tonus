@@ -1,0 +1,9600 @@
+[
+ {
+  "code": "F110100",
+  "name": "Apfel",
+  "aka": [
+   "Äpfel",
+   "Apfel mit Schale",
+   "apple"
+  ],
+  "cat": "obst",
+  "rank": 5,
+  "portions": [
+   [
+    "1 mittelgroßer Apfel",
+    150
+   ],
+   [
+    "1 kleiner Apfel",
+    110
+   ],
+   [
+    "1 großer Apfel",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "F503100",
+  "name": "Banane",
+  "aka": [
+   "Bananen",
+   "banana"
+  ],
+  "cat": "obst",
+  "rank": 5,
+  "portions": [
+   [
+    "1 mittelgroße Banane",
+    120
+   ],
+   [
+    "1 kleine Banane",
+    90
+   ],
+   [
+    "1 große Banane",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "F130100",
+  "name": "Birne",
+  "aka": [
+   "Birnen",
+   "pear"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Birne",
+    150
+   ],
+   [
+    "1 kleine Birne",
+    110
+   ]
+  ]
+ },
+ {
+  "code": "F603100",
+  "name": "Orange",
+  "aka": [
+   "Orangen",
+   "Apfelsine"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Orange",
+    150
+   ],
+   [
+    "1 große Orange",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "F606100",
+  "name": "Mandarine",
+  "aka": [
+   "Mandarinen",
+   "tangerine"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Mandarine",
+    60
+   ],
+   [
+    "3 Mandarinen",
+    180
+   ]
+  ]
+ },
+ {
+  "code": "F607100",
+  "name": "Clementine",
+  "aka": [
+   "Clementinen"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Clementine",
+    60
+   ],
+   [
+    "3 Clementinen",
+    180
+   ]
+  ]
+ },
+ {
+  "code": "F601100",
+  "name": "Zitrone",
+  "aka": [
+   "Zitronen",
+   "lemon"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Zitrone",
+    70
+   ],
+   [
+    "1 Scheibe",
+    8
+   ]
+  ]
+ },
+ {
+  "code": "F602100",
+  "name": "Limette",
+  "aka": [
+   "Limetten",
+   "lime"
+  ],
+  "cat": "obst",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Limette",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "F604100",
+  "name": "Grapefruit",
+  "aka": [
+   "Pampelmuse, rosa"
+  ],
+  "cat": "obst",
+  "rank": 2,
+  "portions": [
+   [
+    "1/2 Grapefruit",
+    130
+   ],
+   [
+    "1 Grapefruit",
+    260
+   ]
+  ]
+ },
+ {
+  "code": "F301100",
+  "name": "Erdbeeren",
+  "aka": [
+   "Erdbeere",
+   "strawberry"
+  ],
+  "cat": "obst",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Schale",
+    250
+   ],
+   [
+    "1 Handvoll",
+    125
+   ],
+   [
+    "1 Erdbeere",
+    15
+   ]
+  ]
+ },
+ {
+  "code": "F302100",
+  "name": "Himbeeren",
+  "aka": [
+   "Himbeere",
+   "raspberry"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Handvoll",
+    65
+   ],
+   [
+    "1 Schale",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "F304100",
+  "name": "Heidelbeeren",
+  "aka": [
+   "Blaubeeren",
+   "Heidelbeere",
+   "blueberry"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Handvoll",
+    65
+   ],
+   [
+    "1 Schale",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "F303100",
+  "name": "Brombeeren",
+  "aka": [
+   "Brombeere",
+   "blackberry"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Handvoll",
+    65
+   ],
+   [
+    "1 Schale",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "F321100",
+  "name": "Johannisbeeren, rot",
+  "aka": [
+   "Ribisel",
+   "Johannisbeere"
+  ],
+  "cat": "obst",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Handvoll",
+    60
+   ],
+   [
+    "1 Schale",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "F211100",
+  "name": "Kirschen, süß",
+  "aka": [
+   "Süßkirschen",
+   "Kirsche",
+   "cherry"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Handvoll",
+    100
+   ],
+   [
+    "1 Schale",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "F220100",
+  "name": "Pflaumen",
+  "aka": [
+   "Pflaume",
+   "plum"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Pflaume",
+    35
+   ],
+   [
+    "5 Pflaumen",
+    175
+   ]
+  ]
+ },
+ {
+  "code": "F223100",
+  "name": "Zwetschgen",
+  "aka": [
+   "Zwetschge",
+   "Zwetschke"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Zwetschge",
+    30
+   ],
+   [
+    "5 Zwetschgen",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "F201100",
+  "name": "Aprikose",
+  "aka": [
+   "Aprikosen",
+   "Marille"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Aprikose",
+    45
+   ],
+   [
+    "3 Aprikosen",
+    135
+   ]
+  ]
+ },
+ {
+  "code": "F203100",
+  "name": "Pfirsich",
+  "aka": [
+   "Pfirsiche",
+   "peach"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Pfirsich",
+    130
+   ]
+  ]
+ },
+ {
+  "code": "F202100",
+  "name": "Nektarine",
+  "aka": [
+   "Nektarinen"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Nektarine",
+    130
+   ]
+  ]
+ },
+ {
+  "code": "F310100",
+  "name": "Weintrauben",
+  "aka": [
+   "Trauben",
+   "grapes"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Handvoll",
+    100
+   ],
+   [
+    "1 Schale",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "F312100",
+  "name": "Weintrauben, hell",
+  "aka": [
+   "grüne Trauben",
+   "weiße Trauben"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Handvoll",
+    100
+   ],
+   [
+    "1 Schale",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "F311100",
+  "name": "Weintrauben, dunkel",
+  "aka": [
+   "rote Trauben",
+   "blaue Trauben"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Handvoll",
+    100
+   ],
+   [
+    "1 Schale",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "F535100",
+  "name": "Wassermelone",
+  "aka": [
+   "Melone",
+   "watermelon"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Spalte",
+    250
+   ],
+   [
+    "1 Schale Würfel",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "F533100",
+  "name": "Honigmelone",
+  "aka": [
+   "Melone",
+   "Galiamelone"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Spalte",
+    150
+   ],
+   [
+    "1 Schale Würfel",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "F501100",
+  "name": "Ananas",
+  "aka": [
+   "pineapple"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    100
+   ],
+   [
+    "1 Schale Würfel",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "F516100",
+  "name": "Mango",
+  "aka": [
+   "Mangos"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1/2 Mango",
+    160
+   ],
+   [
+    "1 Mango",
+    320
+   ],
+   [
+    "1 Schale Würfel",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "F514100",
+  "name": "Kiwi",
+  "aka": [
+   "Kiwis",
+   "Kiwifrucht"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Kiwi",
+    75
+   ],
+   [
+    "2 Kiwis",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "F502100",
+  "name": "Avocado",
+  "aka": [
+   "Avocados"
+  ],
+  "cat": "obst",
+  "rank": 4,
+  "portions": [
+   [
+    "1/2 Avocado",
+    80
+   ],
+   [
+    "1 Avocado",
+    160
+   ]
+  ]
+ },
+ {
+  "code": "F506100",
+  "name": "Granatapfel",
+  "aka": [
+   "Granatapfelkerne"
+  ],
+  "cat": "obst",
+  "rank": 2,
+  "portions": [
+   [
+    "1/2 Granatapfel",
+    90
+   ],
+   [
+    "1 Handvoll Kerne",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "F507100",
+  "name": "Kaki",
+  "aka": [
+   "Sharon",
+   "Persimone"
+  ],
+  "cat": "obst",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Kaki",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "F505100",
+  "name": "Feige",
+  "aka": [
+   "Feigen, frisch"
+  ],
+  "cat": "obst",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Feige",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "F081100",
+  "name": "Rhabarber",
+  "aka": [],
+  "cat": "obst",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Stange",
+    60
+   ],
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "F092100",
+  "name": "Beerenmischung",
+  "aka": [
+   "Beeren",
+   "Waldbeeren"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    125
+   ],
+   [
+    "1 Handvoll",
+    65
+   ]
+  ]
+ },
+ {
+  "code": "F504400",
+  "name": "Datteln, getrocknet",
+  "aka": [
+   "Dattel",
+   "dates"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "3 Datteln",
+    25
+   ],
+   [
+    "1 Dattel",
+    8
+   ]
+  ]
+ },
+ {
+  "code": "F201400",
+  "name": "Aprikosen, getrocknet",
+  "aka": [
+   "Softaprikosen",
+   "Trockenaprikosen"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "5 Stück",
+    40
+   ],
+   [
+    "1 Handvoll",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "F516400",
+  "name": "Mango, getrocknet",
+  "aka": [
+   "Trockenmango"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Handvoll",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "F840300",
+  "name": "Rosinen",
+  "aka": [
+   "Sultaninen",
+   "Korinthen",
+   "raisins"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    15
+   ],
+   [
+    "1 Handvoll",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "F414400",
+  "name": "Cranberries, getrocknet",
+  "aka": [
+   "Cranberrys"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Handvoll",
+    30
+   ],
+   [
+    "1 EL",
+    12
+   ]
+  ]
+ },
+ {
+  "code": "Y843143",
+  "name": "Apfelmus",
+  "aka": [
+   "Apfelkompott",
+   "applesauce"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ],
+   [
+    "1 EL",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "Y864112",
+  "name": "Apfelmus, ungezuckert",
+  "aka": [
+   "Apfelmark"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ],
+   [
+    "1 EL",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "F501902",
+  "name": "Ananas, Dose",
+  "aka": [
+   "Ananasringe"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Ring",
+    40
+   ],
+   [
+    "1 Dose Abtropfgewicht",
+    340
+   ]
+  ]
+ },
+ {
+  "code": "F203902",
+  "name": "Pfirsich, Dose",
+  "aka": [
+   "Dosenpfirsich"
+  ],
+  "cat": "obst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Hälfte",
+    60
+   ],
+   [
+    "1 Portion",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "G561100",
+  "name": "Tomate",
+  "aka": [
+   "Tomaten",
+   "Paradeiser",
+   "tomato"
+  ],
+  "cat": "gemuese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Tomate",
+    100
+   ],
+   [
+    "1 Kirschtomate",
+    15
+   ],
+   [
+    "1 Scheibe",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "G560900",
+  "name": "Tomaten, Dose",
+  "aka": [
+   "Dosentomaten",
+   "Pizzatomaten"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Dose",
+    400
+   ],
+   [
+    "1/2 Dose",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "R161200",
+  "name": "Passierte Tomaten",
+  "aka": [
+   "Passata",
+   "Tomatenpüree"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ],
+   [
+    "1 Packung",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "R160000",
+  "name": "Tomatenmark",
+  "aka": [],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    15
+   ],
+   [
+    "1 TL",
+    7
+   ]
+  ]
+ },
+ {
+  "code": "G520100",
+  "name": "Gurke",
+  "aka": [
+   "Gurken",
+   "Salatgurke",
+   "cucumber"
+  ],
+  "cat": "gemuese",
+  "rank": 5,
+  "portions": [
+   [
+    "1/4 Gurke",
+    100
+   ],
+   [
+    "1 Gurke",
+    400
+   ],
+   [
+    "1 Scheibe",
+    8
+   ]
+  ]
+ },
+ {
+  "code": "G520802",
+  "name": "Gewürzgurke",
+  "aka": [
+   "Essiggurke",
+   "saure Gurke",
+   "Cornichon"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Gurke",
+    40
+   ],
+   [
+    "3 Cornichons",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "G543100",
+  "name": "Paprika, rot",
+  "aka": [
+   "Paprikaschote",
+   "Peperoni rot"
+  ],
+  "cat": "gemuese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Paprika",
+    150
+   ],
+   [
+    "1/2 Paprika",
+    75
+   ]
+  ]
+ },
+ {
+  "code": "G542100",
+  "name": "Paprika, gelb",
+  "aka": [
+   "gelbe Paprikaschote"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Paprika",
+    150
+   ],
+   [
+    "1/2 Paprika",
+    75
+   ]
+  ]
+ },
+ {
+  "code": "G541100",
+  "name": "Paprika, grün",
+  "aka": [
+   "grüne Paprikaschote"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Paprika",
+    150
+   ],
+   [
+    "1/2 Paprika",
+    75
+   ]
+  ]
+ },
+ {
+  "code": "G554100",
+  "name": "Peperoni, rot",
+  "aka": [
+   "Chili",
+   "Chilischote",
+   "Pfefferschote"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Schote",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "G620100",
+  "name": "Karotte",
+  "aka": [
+   "Möhre",
+   "Mohrrübe",
+   "Gelbe Rübe",
+   "Rüebli",
+   "carrot"
+  ],
+  "cat": "gemuese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Karotte",
+    80
+   ],
+   [
+    "1 große Karotte",
+    120
+   ]
+  ]
+ },
+ {
+  "code": "G620132",
+  "name": "Karotten, gekocht",
+  "aka": [
+   "Möhren gekocht"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G105100",
+  "name": "Kopfsalat",
+  "aka": [
+   "Blattsalat",
+   "grüner Salat"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    60
+   ],
+   [
+    "1 Kopf",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "G103100",
+  "name": "Eisbergsalat",
+  "aka": [
+   "Eissalat"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    80
+   ],
+   [
+    "1 Kopf",
+    400
+   ]
+  ]
+ },
+ {
+  "code": "G107100",
+  "name": "Römersalat",
+  "aka": [
+   "Romanasalat",
+   "Salatherzen"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    80
+   ]
+  ]
+ },
+ {
+  "code": "G104100",
+  "name": "Feldsalat",
+  "aka": [
+   "Rapunzel",
+   "Vogerlsalat",
+   "Nüsslisalat"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "G130100",
+  "name": "Rucola",
+  "aka": [
+   "Rauke"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Handvoll",
+    25
+   ],
+   [
+    "1 Portion",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "G108100",
+  "name": "Pflücksalat",
+  "aka": [
+   "Schnittsalat",
+   "Lollo Rosso"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "G211100",
+  "name": "Spinat, roh",
+  "aka": [
+   "Babyspinat",
+   "Blattspinat"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Handvoll",
+    30
+   ],
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "G211200",
+  "name": "Spinat, tiefgekühlt",
+  "aka": [
+   "TK-Spinat"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G230100",
+  "name": "Mangold",
+  "aka": [],
+  "cat": "gemuese",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G312100",
+  "name": "Brokkoli, roh",
+  "aka": [
+   "Broccoli"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ],
+   [
+    "1 Kopf",
+    400
+   ]
+  ]
+ },
+ {
+  "code": "G312132",
+  "name": "Brokkoli, gekocht",
+  "aka": [
+   "Broccoli gekocht"
+  ],
+  "cat": "gemuese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ],
+   [
+    "1 Röschen",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "G311100",
+  "name": "Blumenkohl, roh",
+  "aka": [
+   "Karfiol"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G311132",
+  "name": "Blumenkohl, gekocht",
+  "aka": [
+   "Karfiol gekocht"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G350100",
+  "name": "Romanesco",
+  "aka": [],
+  "cat": "gemuese",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G332132",
+  "name": "Rosenkohl, gekocht",
+  "aka": [
+   "Kohlsprossen gekocht"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G341152",
+  "name": "Rotkohl, gegart",
+  "aka": [
+   "Blaukraut",
+   "Rotkraut gekocht"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G342100",
+  "name": "Weißkohl",
+  "aka": [
+   "Weißkraut",
+   "Kraut"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G344100",
+  "name": "Spitzkohl",
+  "aka": [
+   "Spitzkraut"
+  ],
+  "cat": "gemuese",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G321100",
+  "name": "Chinakohl",
+  "aka": [],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "G331100",
+  "name": "Kohlrabi, roh",
+  "aka": [
+   "Kohlrübe jung"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Kohlrabi",
+    250
+   ],
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G331132",
+  "name": "Kohlrabi, gekocht",
+  "aka": [],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G345032",
+  "name": "Sauerkraut, gekocht",
+  "aka": [],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G450100",
+  "name": "Spargel, roh",
+  "aka": [
+   "asparagus"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stange",
+    40
+   ],
+   [
+    "1 Portion",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "G450132",
+  "name": "Spargel, gekocht",
+  "aka": [],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    250
+   ],
+   [
+    "1 Stange",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "G582100",
+  "name": "Zucchini",
+  "aka": [
+   "Zucchetti",
+   "courgette"
+  ],
+  "cat": "gemuese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Zucchini",
+    250
+   ],
+   [
+    "1/2 Zucchini",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "G510100",
+  "name": "Aubergine",
+  "aka": [
+   "Melanzani",
+   "eggplant"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Aubergine",
+    300
+   ],
+   [
+    "1/2 Aubergine",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G581000",
+  "name": "Hokkaido-Kürbis",
+  "aka": [
+   "Kürbis",
+   "pumpkin"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    200
+   ],
+   [
+    "1 kleiner Hokkaido",
+    800
+   ]
+  ]
+ },
+ {
+  "code": "G581032",
+  "name": "Hokkaido-Kürbis, gekocht",
+  "aka": [
+   "Kürbis gekocht"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "G480100",
+  "name": "Zwiebel",
+  "aka": [
+   "Zwiebeln",
+   "onion"
+  ],
+  "cat": "gemuese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Zwiebel",
+    80
+   ],
+   [
+    "1 EL gewürfelt",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "G482100",
+  "name": "Frühlingszwiebel",
+  "aka": [
+   "Lauchzwiebel",
+   "Jungzwiebel"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Stange",
+    20
+   ],
+   [
+    "3 Stangen",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "G490100",
+  "name": "Knoblauch",
+  "aka": [
+   "Knoblauchzehe",
+   "garlic"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Zehe",
+    3
+   ],
+   [
+    "1 Knolle",
+    40
+   ]
+  ]
+ },
+ {
+  "code": "G470100",
+  "name": "Lauch",
+  "aka": [
+   "Porree"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Stange",
+    200
+   ],
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G660100",
+  "name": "Knollensellerie",
+  "aka": [
+   "Sellerie"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    80
+   ],
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G220100",
+  "name": "Staudensellerie",
+  "aka": [
+   "Stangensellerie",
+   "Bleichsellerie"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stange",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "G430100",
+  "name": "Fenchel",
+  "aka": [
+   "Fenchelknolle"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Knolle",
+    250
+   ],
+   [
+    "1/2 Knolle",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "G613132",
+  "name": "Rote Bete, gekocht",
+  "aka": [
+   "Rote Rübe"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Knolle",
+    120
+   ],
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G613802",
+  "name": "Rote Bete, Glas",
+  "aka": [
+   "eingelegte Rote Bete"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    80
+   ]
+  ]
+ },
+ {
+  "code": "G691100",
+  "name": "Radieschen",
+  "aka": [
+   "Radieserl"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Radieschen",
+    10
+   ],
+   [
+    "1 Bund",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G680100",
+  "name": "Rettich",
+  "aka": [
+   "Radi"
+  ],
+  "cat": "gemuese",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "G640100",
+  "name": "Pastinake",
+  "aka": [
+   "Pastinaken"
+  ],
+  "cat": "gemuese",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Pastinake",
+    120
+   ]
+  ]
+ },
+ {
+  "code": "G710132",
+  "name": "Grüne Bohnen, gekocht",
+  "aka": [
+   "Fisolen",
+   "Brechbohnen",
+   "Prinzessbohnen"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G760232",
+  "name": "Erbsen, grün, gekocht",
+  "aka": [
+   "TK-Erbsen",
+   "peas"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ],
+   [
+    "2 EL",
+    40
+   ]
+  ]
+ },
+ {
+  "code": "G761100",
+  "name": "Zuckerschoten",
+  "aka": [
+   "Zuckererbsen",
+   "Kaiserschoten"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "G750100",
+  "name": "Edamame",
+  "aka": [
+   "Sojabohnen grün"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "G570902",
+  "name": "Mais, Dose",
+  "aka": [
+   "Zuckermais",
+   "Gemüsemais",
+   "Kukuruz",
+   "corn"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "2 EL",
+    40
+   ],
+   [
+    "1 kleine Dose",
+    140
+   ],
+   [
+    "1 Dose",
+    285
+   ]
+  ]
+ },
+ {
+  "code": "G570132",
+  "name": "Maiskolben, gekocht",
+  "aka": [
+   "Zuckermais gekocht"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Kolben",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G992100",
+  "name": "Erbsen-Möhren-Gemüse",
+  "aka": [
+   "Erbsen und Karotten"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G090100",
+  "name": "Kaisergemüse",
+  "aka": [
+   "Gemüsemischung"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G994100",
+  "name": "Asiatische Gemüsemischung",
+  "aka": [
+   "Wokgemüse"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "H510802",
+  "name": "Oliven, grün",
+  "aka": [
+   "Olive"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "5 Oliven",
+    20
+   ],
+   [
+    "1 Portion",
+    40
+   ]
+  ]
+ },
+ {
+  "code": "H520800",
+  "name": "Oliven, schwarz",
+  "aka": [
+   "Olive"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "5 Oliven",
+    20
+   ],
+   [
+    "1 Portion",
+    40
+   ]
+  ]
+ },
+ {
+  "code": "G250100",
+  "name": "Petersilie",
+  "aka": [
+   "Peterle"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL gehackt",
+    4
+   ],
+   [
+    "1 Bund",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "G081100",
+  "name": "Schnittlauch",
+  "aka": [],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    5
+   ],
+   [
+    "1 Bund",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "G061000",
+  "name": "Basilikum, frisch",
+  "aka": [],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "5 Blätter",
+    3
+   ],
+   [
+    "1 Topf",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "R211200",
+  "name": "Ingwer",
+  "aka": [
+   "Ingwerwurzel",
+   "ginger"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stück",
+    10
+   ],
+   [
+    "1 TL gerieben",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "K701100",
+  "name": "Champignons, roh",
+  "aka": [
+   "Champignon",
+   "Pilze",
+   "mushrooms"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Champignon",
+    20
+   ],
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "K701902",
+  "name": "Champignons, Dose",
+  "aka": [
+   "Dosenpilze"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 kleine Dose",
+    115
+   ],
+   [
+    "1 Portion",
+    80
+   ]
+  ]
+ },
+ {
+  "code": "K713100",
+  "name": "Pfifferlinge",
+  "aka": [
+   "Eierschwammerl"
+  ],
+  "cat": "gemuese",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "K110132",
+  "name": "Kartoffeln, gekocht",
+  "aka": [
+   "Salzkartoffeln",
+   "Erdäpfel",
+   "potato"
+  ],
+  "cat": "kartoffeln",
+  "rank": 5,
+  "portions": [
+   [
+    "1 mittelgroße Kartoffel",
+    80
+   ],
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "K120134",
+  "name": "Pellkartoffeln",
+  "aka": [
+   "Kartoffeln mit Schale",
+   "Gschwellti"
+  ],
+  "cat": "kartoffeln",
+  "rank": 4,
+  "portions": [
+   [
+    "1 mittelgroße Kartoffel",
+    90
+   ],
+   [
+    "1 Portion",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "K110100",
+  "name": "Kartoffeln, roh",
+  "aka": [
+   "Kartoffel",
+   "Erdäpfel"
+  ],
+  "cat": "kartoffeln",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Kartoffel",
+    90
+   ],
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "K120164",
+  "name": "Backkartoffel",
+  "aka": [
+   "Ofenkartoffel mit Schale",
+   "Folienkartoffel"
+  ],
+  "cat": "kartoffeln",
+  "rank": 3,
+  "portions": [
+   [
+    "1 große Kartoffel",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "X651013",
+  "name": "Bratkartoffeln",
+  "aka": [
+   "Röstkartoffeln",
+   "Erdäpfelgröstl"
+  ],
+  "cat": "kartoffeln",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "X634012",
+  "name": "Kartoffelpüree",
+  "aka": [
+   "Kartoffelbrei",
+   "Stampf"
+  ],
+  "cat": "kartoffeln",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    200
+   ],
+   [
+    "1 EL",
+    40
+   ]
+  ]
+ },
+ {
+  "code": "X655022",
+  "name": "Kartoffelpuffer",
+  "aka": [
+   "Reibekuchen",
+   "Reiberdatschi"
+  ],
+  "cat": "kartoffeln",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stück",
+    70
+   ],
+   [
+    "3 Stück",
+    210
+   ]
+  ]
+ },
+ {
+  "code": "K391262",
+  "name": "Rösti, gebacken",
+  "aka": [
+   "Kartoffelrösti"
+  ],
+  "cat": "kartoffeln",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stück",
+    70
+   ],
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "K130262",
+  "name": "Pommes frites, Backofen",
+  "aka": [
+   "Ofenpommes",
+   "Pommes"
+  ],
+  "cat": "kartoffeln",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ],
+   [
+    "1 große Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "K130492",
+  "name": "Pommes frites, frittiert",
+  "aka": [
+   "Pommes",
+   "Fritten",
+   "fries"
+  ],
+  "cat": "kartoffeln",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ],
+   [
+    "1 kleine Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "X652912",
+  "name": "Kroketten",
+  "aka": [
+   "Kartoffelkroketten"
+  ],
+  "cat": "kartoffeln",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Krokette",
+    30
+   ],
+   [
+    "5 Kroketten",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "X677042",
+  "name": "Kartoffelklöße, halb und halb",
+  "aka": [
+   "Kartoffelknödel",
+   "Klöße"
+  ],
+  "cat": "kartoffeln",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Kloß",
+    90
+   ],
+   [
+    "2 Klöße",
+    180
+   ]
+  ]
+ },
+ {
+  "code": "K270032",
+  "name": "Gnocchi, gekocht",
+  "aka": [
+   "Nocken"
+  ],
+  "cat": "kartoffeln",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "E605032",
+  "name": "Schupfnudeln",
+  "aka": [
+   "Bubenspitzle",
+   "Fingernudeln"
+  ],
+  "cat": "kartoffeln",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "K420132",
+  "name": "Süßkartoffel, gekocht",
+  "aka": [
+   "Batate",
+   "sweet potato"
+  ],
+  "cat": "kartoffeln",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Süßkartoffel",
+    250
+   ],
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "K420162",
+  "name": "Süßkartoffel, gebacken",
+  "aka": [
+   "Ofen-Süßkartoffel"
+  ],
+  "cat": "kartoffeln",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "K420100",
+  "name": "Süßkartoffel, roh",
+  "aka": [
+   "Batate"
+  ],
+  "cat": "kartoffeln",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Süßkartoffel",
+    300
+   ]
+  ]
+ },
+ {
+  "code": "K420192",
+  "name": "Süßkartoffelpommes",
+  "aka": [
+   "Süßkartoffel frittiert"
+  ],
+  "cat": "kartoffeln",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "B251000",
+  "name": "Mischbrot",
+  "aka": [
+   "Brot",
+   "Weizenmischbrot",
+   "Graubrot"
+  ],
+  "cat": "brot",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B271000",
+  "name": "Roggenmischbrot",
+  "aka": [
+   "Bauernbrot",
+   "Graubrot"
+  ],
+  "cat": "brot",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B221000",
+  "name": "Roggenbrot",
+  "aka": [],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B121000",
+  "name": "Roggenvollkornbrot",
+  "aka": [
+   "Vollkornbrot",
+   "Schwarzbrot"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B101000",
+  "name": "Vollkornbrot",
+  "aka": [
+   "Brot Vollkorn"
+  ],
+  "cat": "brot",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B111000",
+  "name": "Weizenvollkornbrot",
+  "aka": [],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B121400",
+  "name": "Sonnenblumenkernbrot",
+  "aka": [
+   "Körnerbrot"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B106700",
+  "name": "Kürbiskernbrot",
+  "aka": [],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B291000",
+  "name": "Mehrkornbrot",
+  "aka": [
+   "Körnerbrot",
+   "Vielkornbrot"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B710500",
+  "name": "Dinkelbrot",
+  "aka": [],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B881100",
+  "name": "Eiweißbrot",
+  "aka": [
+   "Proteinbrot"
+  ],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B780500",
+  "name": "Pumpernickel",
+  "aka": [],
+  "cat": "brot",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Scheibe",
+    45
+   ],
+   [
+    "2 Scheiben",
+    90
+   ],
+   [
+    "1 dünne Scheibe",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B311000",
+  "name": "Weißbrot",
+  "aka": [
+   "Weizenbrot",
+   "white bread"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    35
+   ],
+   [
+    "2 Scheiben",
+    70
+   ]
+  ]
+ },
+ {
+  "code": "B314000",
+  "name": "Toastbrot",
+  "aka": [
+   "Toast",
+   "Buttertoast"
+  ],
+  "cat": "brot",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Scheibe",
+    25
+   ],
+   [
+    "2 Scheiben",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "B314072",
+  "name": "Toast, getoastet",
+  "aka": [
+   "getoastetes Toastbrot"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    23
+   ],
+   [
+    "2 Scheiben",
+    46
+   ]
+  ]
+ },
+ {
+  "code": "B111200",
+  "name": "Vollkorntoast",
+  "aka": [
+   "Vollkorntoastbrot"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    25
+   ],
+   [
+    "2 Scheiben",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "B314200",
+  "name": "Mehrkorntoast",
+  "aka": [
+   "Körnertoast"
+  ],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    28
+   ],
+   [
+    "2 Scheiben",
+    56
+   ]
+  ]
+ },
+ {
+  "code": "B511000",
+  "name": "Brötchen",
+  "aka": [
+   "Semmel",
+   "Schrippe",
+   "Weckle",
+   "Rundstück",
+   "Weizenbrötchen"
+  ],
+  "cat": "brot",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Brötchen",
+    60
+   ],
+   [
+    "1/2 Brötchen",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "B591000",
+  "name": "Mehrkornbrötchen",
+  "aka": [
+   "Körnerbrötchen"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Brötchen",
+    70
+   ],
+   [
+    "1/2 Brötchen",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B401000",
+  "name": "Vollkornbrötchen",
+  "aka": [
+   "Vollkornsemmel"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Brötchen",
+    70
+   ],
+   [
+    "1/2 Brötchen",
+    35
+   ]
+  ]
+ },
+ {
+  "code": "B521000",
+  "name": "Roggenbrötchen",
+  "aka": [
+   "Roggensemmel"
+  ],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Brötchen",
+    65
+   ]
+  ]
+ },
+ {
+  "code": "B561000",
+  "name": "Dinkelbrötchen",
+  "aka": [],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Brötchen",
+    65
+   ]
+  ]
+ },
+ {
+  "code": "B516400",
+  "name": "Mohnbrötchen",
+  "aka": [
+   "Mohnsemmel"
+  ],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Brötchen",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "B516300",
+  "name": "Sesambrötchen",
+  "aka": [
+   "Sesamsemmel"
+  ],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Brötchen",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "B516700",
+  "name": "Kürbiskernbrötchen",
+  "aka": [
+   "Kürbiskernsemmel"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Brötchen",
+    75
+   ]
+  ]
+ },
+ {
+  "code": "B416500",
+  "name": "Sonnenblumenkernbrötchen",
+  "aka": [
+   "Körnerbrötchen Vollkorn"
+  ],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Brötchen",
+    75
+   ]
+  ]
+ },
+ {
+  "code": "B881200",
+  "name": "Eiweißbrötchen",
+  "aka": [
+   "Proteinbrötchen"
+  ],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Brötchen",
+    70
+   ]
+  ]
+ },
+ {
+  "code": "B723100",
+  "name": "Laugenbrezel",
+  "aka": [
+   "Brezel",
+   "Breze",
+   "Laugengebäck",
+   "Laugenbrötchen"
+  ],
+  "cat": "brot",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Brezel",
+    85
+   ],
+   [
+    "1 Laugenstange",
+    80
+   ]
+  ]
+ },
+ {
+  "code": "B723500",
+  "name": "Käselaugenstange",
+  "aka": [
+   "Laugengebäck mit Käse"
+  ],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stück",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "B781200",
+  "name": "Baguette",
+  "aka": [
+   "französisches Weißbrot"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Stück (10 cm)",
+    50
+   ],
+   [
+    "1/4 Baguette",
+    65
+   ]
+  ]
+ },
+ {
+  "code": "B782100",
+  "name": "Fladenbrot",
+  "aka": [
+   "Pide",
+   "Pita"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Viertel",
+    100
+   ],
+   [
+    "1 Stück",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "B783012",
+  "name": "Tortilla-Wrap",
+  "aka": [
+   "Weizentortilla",
+   "Wrap"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Wrap",
+    62
+   ],
+   [
+    "1 kleiner Wrap",
+    40
+   ]
+  ]
+ },
+ {
+  "code": "B6A2000",
+  "name": "Knäckebrot, Roggen",
+  "aka": [
+   "Knäcke"
+  ],
+  "cat": "brot",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    10
+   ],
+   [
+    "3 Scheiben",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "B6A2100",
+  "name": "Knäckebrot, Vollkorn",
+  "aka": [
+   "Vollkornknäcke"
+  ],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    12
+   ],
+   [
+    "3 Scheiben",
+    36
+   ]
+  ]
+ },
+ {
+  "code": "B6A3000",
+  "name": "Knäckebrot mit Saaten",
+  "aka": [
+   "Körnerknäcke"
+  ],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    12
+   ]
+  ]
+ },
+ {
+  "code": "B821000",
+  "name": "Paniermehl",
+  "aka": [
+   "Semmelbrösel",
+   "Semmelmehl",
+   "breadcrumbs"
+  ],
+  "cat": "brot",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 Portion",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "C133000",
+  "name": "Haferflocken, zart",
+  "aka": [
+   "Haferflocken",
+   "Oats",
+   "Porridge-Flocken"
+  ],
+  "cat": "fruehstueck",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ],
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "C133000",
+  "name": "Haferflocken, kernig",
+  "aka": [
+   "Großblattflocken"
+  ],
+  "cat": "fruehstueck",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ],
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "C133032",
+  "name": "Haferflocken, gekocht",
+  "aka": [
+   "Haferbrei mit Wasser",
+   "Porridge"
+  ],
+  "cat": "fruehstueck",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Schüssel",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "C138000",
+  "name": "Haferkleie",
+  "aka": [],
+  "cat": "fruehstueck",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    8
+   ],
+   [
+    "1 Portion",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "C512000",
+  "name": "Müsli ohne Trockenfrüchte",
+  "aka": [
+   "Basismüsli"
+  ],
+  "cat": "fruehstueck",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ],
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "C512300",
+  "name": "Früchtemüsli, ungezuckert",
+  "aka": [
+   "Müsli"
+  ],
+  "cat": "fruehstueck",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ],
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "C512600",
+  "name": "Bircher Müsli",
+  "aka": [
+   "Müslimischung Bircher"
+  ],
+  "cat": "fruehstueck",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "C538000",
+  "name": "Früchtemüsli, gezuckert",
+  "aka": [
+   "Müsli mit Früchten"
+  ],
+  "cat": "fruehstueck",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "C513300",
+  "name": "Schokomüsli",
+  "aka": [
+   "Schokoladenmüsli"
+  ],
+  "cat": "fruehstueck",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "C514200",
+  "name": "Knuspermüsli",
+  "aka": [
+   "Crunchy",
+   "Granola"
+  ],
+  "cat": "fruehstueck",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ],
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "C514400",
+  "name": "Knuspermüsli mit Früchten",
+  "aka": [
+   "Früchte-Crunchy",
+   "Granola"
+  ],
+  "cat": "fruehstueck",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "C514600",
+  "name": "Schoko-Knuspermüsli",
+  "aka": [
+   "Schoko-Crunchy"
+  ],
+  "cat": "fruehstueck",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "C515000",
+  "name": "Cornflakes",
+  "aka": [
+   "Maisflocken",
+   "Frühstücksflocken"
+  ],
+  "cat": "fruehstueck",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    30
+   ],
+   [
+    "1 Schüssel",
+    45
+   ]
+  ]
+ },
+ {
+  "code": "C534100",
+  "name": "Zimt-Cerealien",
+  "aka": [
+   "Zimtflakes",
+   "Cerealien"
+  ],
+  "cat": "fruehstueck",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "C534300",
+  "name": "Schoko-Cerealien",
+  "aka": [
+   "Schokoflakes",
+   "Honig-Cerealien",
+   "Kinder-Cerealien"
+  ],
+  "cat": "fruehstueck",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "C352000",
+  "name": "Reis, weiß, roh",
+  "aka": [
+   "Langkornreis",
+   "Basmati",
+   "Jasminreis",
+   "rice"
+  ],
+  "cat": "getreide",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    70
+   ],
+   [
+    "1 Tasse",
+    180
+   ]
+  ]
+ },
+ {
+  "code": "C352032",
+  "name": "Reis, gekocht",
+  "aka": [
+   "weißer Reis",
+   "Basmatireis",
+   "Jasminreis"
+  ],
+  "cat": "getreide",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion",
+    180
+   ],
+   [
+    "1 EL",
+    25
+   ],
+   [
+    "1 Tasse",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "C359032",
+  "name": "Parboiled-Reis, gekocht",
+  "aka": [],
+  "cat": "getreide",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    180
+   ],
+   [
+    "1 Kochbeutel",
+    300
+   ]
+  ]
+ },
+ {
+  "code": "C351000",
+  "name": "Naturreis, roh",
+  "aka": [
+   "Vollkornreis",
+   "brauner Reis"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    70
+   ]
+  ]
+ },
+ {
+  "code": "C351032",
+  "name": "Naturreis, gekocht",
+  "aka": [
+   "Vollkornreis",
+   "brauner Reis"
+  ],
+  "cat": "getreide",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    180
+   ]
+  ]
+ },
+ {
+  "code": "E401000",
+  "name": "Nudeln, roh",
+  "aka": [
+   "Pasta",
+   "Spaghetti",
+   "Penne",
+   "Teigwaren"
+  ],
+  "cat": "getreide",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ],
+   [
+    "1 kleine Portion",
+    75
+   ]
+  ]
+ },
+ {
+  "code": "E401032",
+  "name": "Nudeln, gekocht",
+  "aka": [
+   "Pasta",
+   "Spaghetti",
+   "Penne",
+   "Teigwaren"
+  ],
+  "cat": "getreide",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion",
+    250
+   ],
+   [
+    "1 kleine Portion",
+    180
+   ],
+   [
+    "1 EL",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "E510000",
+  "name": "Vollkornnudeln, roh",
+  "aka": [
+   "Vollkornpasta"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "E500032",
+  "name": "Vollkornnudeln, gekocht",
+  "aka": [
+   "Vollkornpasta",
+   "Vollkornspaghetti"
+  ],
+  "cat": "getreide",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "E432000",
+  "name": "Eiernudeln, roh",
+  "aka": [
+   "Bandnudeln",
+   "Eierteigwaren"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "E432032",
+  "name": "Eiernudeln, gekocht",
+  "aka": [
+   "Bandnudeln"
+  ],
+  "cat": "getreide",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "E609232",
+  "name": "Tortellini mit Fleisch, gekocht",
+  "aka": [
+   "Tortellini"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "E609132",
+  "name": "Tortelloni Ricotta-Spinat, gekocht",
+  "aka": [
+   "Tortelloni"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "E603032",
+  "name": "Ravioli mit Fleisch, gekocht",
+  "aka": [
+   "Ravioli"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "C559032",
+  "name": "Reisnudeln, gekocht",
+  "aka": [
+   "Asia-Nudeln"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "E606032",
+  "name": "Semmelknödel",
+  "aka": [
+   "Serviettenknödel",
+   "Knödel"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Knödel",
+    100
+   ],
+   [
+    "2 Knödel",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "C119200",
+  "name": "Couscous, roh",
+  "aka": [
+   "Kuskus"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    70
+   ]
+  ]
+ },
+ {
+  "code": "C119232",
+  "name": "Couscous, gekocht",
+  "aka": [
+   "Kuskus"
+  ],
+  "cat": "getreide",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    180
+   ]
+  ]
+ },
+ {
+  "code": "C119132",
+  "name": "Bulgur, gekocht",
+  "aka": [],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    180
+   ]
+  ]
+ },
+ {
+  "code": "C118032",
+  "name": "Quinoa, gekocht",
+  "aka": [],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    180
+   ]
+  ]
+ },
+ {
+  "code": "C526000",
+  "name": "Polenta, gekocht",
+  "aka": [
+   "Maisbrei"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "C218000",
+  "name": "Weichweizengrieß",
+  "aka": [
+   "Grieß"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 Portion",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "C214100",
+  "name": "Weizenmehl Type 405",
+  "aka": [
+   "Mehl",
+   "Weißmehl",
+   "flour"
+  ],
+  "cat": "getreide",
+  "rank": 5,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 Tasse",
+    120
+   ]
+  ]
+ },
+ {
+  "code": "C211000",
+  "name": "Weizenvollkornmehl",
+  "aka": [
+   "Vollkornmehl"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "C234000",
+  "name": "Dinkelmehl Type 630",
+  "aka": [
+   "Dinkelmehl"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "C446000",
+  "name": "Speisestärke",
+  "aka": [
+   "Maisstärke",
+   "Maizena"
+  ],
+  "cat": "getreide",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "M111300",
+  "name": "Vollmilch 3,5 %",
+  "aka": [
+   "Milch",
+   "Frischmilch",
+   "milk"
+  ],
+  "cat": "milch",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M111200",
+  "name": "Fettarme Milch 1,5 %",
+  "aka": [
+   "Milch 1,5",
+   "teilentrahmte Milch"
+  ],
+  "cat": "milch",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M113300",
+  "name": "H-Milch 3,5 %",
+  "aka": [
+   "Haltbarmilch"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M113200",
+  "name": "H-Milch 1,5 %",
+  "aka": [
+   "Haltbarmilch fettarm"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M114300",
+  "name": "Laktosefreie Milch 3,5 %",
+  "aka": [
+   "Milch laktosefrei"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M114200",
+  "name": "Laktosefreie Milch 1,5 %",
+  "aka": [],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M150000",
+  "name": "Buttermilch",
+  "aka": [],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M130300",
+  "name": "Kefir 3,5 %",
+  "aka": [
+   "Kefir"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M2S8300",
+  "name": "Ayran",
+  "aka": [
+   "Joghurtgetränk salzig"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M141300",
+  "name": "Naturjoghurt 3,5 %",
+  "aka": [
+   "Joghurt",
+   "Yoghurt"
+  ],
+  "cat": "milch",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M141200",
+  "name": "Naturjoghurt 1,5 %",
+  "aka": [
+   "fettarmer Joghurt"
+  ],
+  "cat": "milch",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M141100",
+  "name": "Magermilchjoghurt",
+  "aka": [
+   "Joghurt 0,1 %"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M141500",
+  "name": "Sahnejoghurt, natur",
+  "aka": [
+   "Griechischer Joghurt",
+   "Joghurt 10 %"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M241300",
+  "name": "Fruchtjoghurt 3,5 %",
+  "aka": [
+   "Erdbeerjoghurt"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M241200",
+  "name": "Fruchtjoghurt 1,5 %",
+  "aka": [
+   "fettarmer Fruchtjoghurt"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M2R8300",
+  "name": "Vanillejoghurt",
+  "aka": [
+   "Joghurt Vanille"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M710100",
+  "name": "Skyr, natur",
+  "aka": [
+   "Skyr"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M713100",
+  "name": "Magerquark",
+  "aka": [
+   "Quark",
+   "Speisequark",
+   "Topfen"
+  ],
+  "cat": "milch",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M713300",
+  "name": "Speisequark 20 %",
+  "aka": [
+   "Quark halbfett",
+   "Topfen"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M713500",
+  "name": "Speisequark 40 %",
+  "aka": [
+   "Sahnequark",
+   "Topfen"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M831100",
+  "name": "Fruchtquark, mager",
+  "aka": [
+   "Früchtequark"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M8A5000",
+  "name": "Kräuterquark",
+  "aka": [
+   "Quark mit Kräutern"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M711100",
+  "name": "Körniger Frischkäse, mager",
+  "aka": [
+   "Hüttenkäse",
+   "Cottage Cheese"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M711300",
+  "name": "Körniger Frischkäse",
+  "aka": [
+   "Hüttenkäse",
+   "Cottage Cheese"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 kleiner Becher",
+    125
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M173800",
+  "name": "Schlagsahne 30 %",
+  "aka": [
+   "Sahne",
+   "Rahm",
+   "Obers"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    15
+   ],
+   [
+    "1 Becher",
+    200
+   ],
+   [
+    "100 ml",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "M175800",
+  "name": "Sprühsahne",
+  "aka": [
+   "Sprühschlagsahne"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    15
+   ]
+  ]
+ },
+ {
+  "code": "M171500",
+  "name": "Kaffeesahne 10 %",
+  "aka": [
+   "Kaffeeobers"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Döschen)",
+    10
+   ],
+   [
+    "1 EL",
+    15
+   ]
+  ]
+ },
+ {
+  "code": "M182400",
+  "name": "Kondensmilch 7,5 %",
+  "aka": [
+   "Dosenmilch"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    8
+   ],
+   [
+    "1 EL",
+    15
+   ]
+  ]
+ },
+ {
+  "code": "M172500",
+  "name": "Saure Sahne 10 %",
+  "aka": [
+   "Sauerrahm"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ],
+   [
+    "1 Becher",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "M172700",
+  "name": "Schmand",
+  "aka": [
+   "Sauerrahm 20 %"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    25
+   ],
+   [
+    "1 Becher",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "M176800",
+  "name": "Crème fraîche",
+  "aka": [
+   "Creme fraiche"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    25
+   ],
+   [
+    "1 Becher",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "M857000",
+  "name": "Grießpudding",
+  "aka": [
+   "Grießbrei Becher"
+  ],
+  "cat": "milch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "R481132",
+  "name": "Vanillepudding",
+  "aka": [
+   "Pudding"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "R481232",
+  "name": "Schokoladenpudding",
+  "aka": [
+   "Pudding",
+   "Schokopudding"
+  ],
+  "cat": "milch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "M402600",
+  "name": "Gouda",
+  "aka": [
+   "Schnittkäse",
+   "junger Gouda"
+  ],
+  "cat": "kaese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ],
+   [
+    "2 Scheiben",
+    60
+   ],
+   [
+    "1 Portion geraspelt",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "M401600",
+  "name": "Edamer",
+  "aka": [
+   "Geheimratskäse"
+  ],
+  "cat": "kaese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ],
+   [
+    "2 Scheiben",
+    60
+   ],
+   [
+    "1 Portion geraspelt",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "M304600",
+  "name": "Emmentaler",
+  "aka": [
+   "Schweizer Käse"
+  ],
+  "cat": "kaese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ],
+   [
+    "2 Scheiben",
+    60
+   ],
+   [
+    "1 Portion geraspelt",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "M305700",
+  "name": "Greyerzer",
+  "aka": [
+   "Gruyère"
+  ],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ],
+   [
+    "2 Scheiben",
+    60
+   ],
+   [
+    "1 Portion geraspelt",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "M302600",
+  "name": "Bergkäse",
+  "aka": [],
+  "cat": "kaese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ],
+   [
+    "2 Scheiben",
+    60
+   ],
+   [
+    "1 Portion geraspelt",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "M303600",
+  "name": "Cheddar",
+  "aka": [
+   "Chester"
+  ],
+  "cat": "kaese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ],
+   [
+    "2 Scheiben",
+    60
+   ],
+   [
+    "1 Portion geraspelt",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "M403600",
+  "name": "Tilsiter",
+  "aka": [],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ],
+   [
+    "2 Scheiben",
+    60
+   ],
+   [
+    "1 Portion geraspelt",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "M501600",
+  "name": "Butterkäse",
+  "aka": [],
+  "cat": "kaese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ],
+   [
+    "2 Scheiben",
+    60
+   ],
+   [
+    "1 Portion geraspelt",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "M307700",
+  "name": "Raclettekäse",
+  "aka": [
+   "Raclette"
+  ],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ],
+   [
+    "2 Scheiben",
+    60
+   ],
+   [
+    "1 Portion geraspelt",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "M400600",
+  "name": "Scheibenkäse",
+  "aka": [
+   "Käse",
+   "Schnittkäse"
+  ],
+  "cat": "kaese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ],
+   [
+    "2 Scheiben",
+    60
+   ],
+   [
+    "1 Portion geraspelt",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "M306400",
+  "name": "Parmesan",
+  "aka": [
+   "Grana Padano",
+   "Hartkäse gerieben"
+  ],
+  "cat": "kaese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 EL gerieben",
+    10
+   ],
+   [
+    "1 Portion",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M032100",
+  "name": "Mozzarella",
+  "aka": [],
+  "cat": "kaese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Kugel",
+    125
+   ],
+   [
+    "1/2 Kugel",
+    62
+   ],
+   [
+    "1 Scheibe",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M012200",
+  "name": "Feta",
+  "aka": [
+   "Schafskäse",
+   "Hirtenkäse"
+  ],
+  "cat": "kaese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ],
+   [
+    "1/2 Packung",
+    90
+   ]
+  ]
+ },
+ {
+  "code": "M052000",
+  "name": "Hirtenkäse",
+  "aka": [
+   "Salzlakenkäse",
+   "Weißkäse"
+  ],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "M524500",
+  "name": "Halloumi",
+  "aka": [
+   "Grillkäse"
+  ],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    40
+   ],
+   [
+    "1 Packung",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "M524582",
+  "name": "Halloumi, gebraten",
+  "aka": [
+   "Grillkäse gebraten"
+  ],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    35
+   ],
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "M602600",
+  "name": "Camembert",
+  "aka": [
+   "Weichkäse"
+  ],
+  "cat": "kaese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    30
+   ],
+   [
+    "1/2 Camembert",
+    62
+   ]
+  ]
+ },
+ {
+  "code": "M601700",
+  "name": "Brie",
+  "aka": [],
+  "cat": "kaese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Stück",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M5B1600",
+  "name": "Gorgonzola",
+  "aka": [
+   "Blauschimmelkäse"
+  ],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M730100",
+  "name": "Harzer Käse",
+  "aka": [
+   "Handkäse",
+   "Sauermilchkäse",
+   "Mainzer"
+  ],
+  "cat": "kaese",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Rolle",
+    100
+   ],
+   [
+    "1 Taler",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "M741600",
+  "name": "Ricotta",
+  "aka": [],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    30
+   ],
+   [
+    "1 Portion",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "M7A6800",
+  "name": "Mascarpone",
+  "aka": [],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    30
+   ],
+   [
+    "1 Portion",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "M710800",
+  "name": "Frischkäse, natur",
+  "aka": [
+   "Doppelrahmfrischkäse",
+   "cream cheese"
+  ],
+  "cat": "kaese",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    30
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M820500",
+  "name": "Frischkäse, fettreduziert",
+  "aka": [
+   "Frischkäse Balance"
+  ],
+  "cat": "kaese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    30
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M820100",
+  "name": "Frischkäse, mager",
+  "aka": [
+   "Frischkäse light"
+  ],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M827700",
+  "name": "Kräuterfrischkäse",
+  "aka": [
+   "Frischkäse mit Kräutern"
+  ],
+  "cat": "kaese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    30
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M7A1600",
+  "name": "Ziegenfrischkäse",
+  "aka": [],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M6A9600",
+  "name": "Ziegenweichkäse",
+  "aka": [
+   "Ziegenkäse",
+   "Ziegenrolle"
+  ],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "M771600",
+  "name": "Schmelzkäsescheibe",
+  "aka": [
+   "Schmelzkäse",
+   "Toastkäse"
+  ],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "M772800",
+  "name": "Schmelzkäse, streichfähig",
+  "aka": [
+   "Streichkäse",
+   "Schmelzkäseecke"
+  ],
+  "cat": "kaese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Ecke",
+    17
+   ],
+   [
+    "1 Portion",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "E111100",
+  "name": "Ei",
+  "aka": [
+   "Eier",
+   "Hühnerei",
+   "egg"
+  ],
+  "cat": "ei",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Ei (M)",
+    55
+   ],
+   [
+    "2 Eier",
+    110
+   ],
+   [
+    "1 Ei (L)",
+    63
+   ],
+   [
+    "1 Ei (S)",
+    48
+   ]
+  ]
+ },
+ {
+  "code": "E111132",
+  "name": "Ei, gekocht",
+  "aka": [
+   "Frühstücksei",
+   "hartes Ei"
+  ],
+  "cat": "ei",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Ei (M)",
+    55
+   ],
+   [
+    "2 Eier",
+    110
+   ],
+   [
+    "1 Ei (L)",
+    63
+   ]
+  ]
+ },
+ {
+  "code": "E111182",
+  "name": "Spiegelei, ohne Fett",
+  "aka": [
+   "Setzei"
+  ],
+  "cat": "ei",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Ei",
+    50
+   ],
+   [
+    "2 Eier",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "E113100",
+  "name": "Eiklar",
+  "aka": [
+   "Eiweiß",
+   "Eiklar flüssig"
+  ],
+  "cat": "ei",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Eiklar",
+    35
+   ],
+   [
+    "3 Eiklar",
+    105
+   ]
+  ]
+ },
+ {
+  "code": "E112100",
+  "name": "Eigelb",
+  "aka": [
+   "Dotter"
+  ],
+  "cat": "ei",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Eigelb",
+    19
+   ]
+  ]
+ },
+ {
+  "code": "V416100",
+  "name": "Hähnchenbrust, roh",
+  "aka": [
+   "Hähnchenbrustfilet",
+   "Hühnchen",
+   "Poulet",
+   "chicken"
+  ],
+  "cat": "fleisch",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Filet",
+    150
+   ],
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "V416172",
+  "name": "Hähnchenbrust, gegrillt",
+  "aka": [
+   "gebratene Hähnchenbrust",
+   "Poulet"
+  ],
+  "cat": "fleisch",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Filet",
+    120
+   ],
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "V416132",
+  "name": "Hähnchenbrust, gekocht",
+  "aka": [
+   "Hühnerbrust"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Filet",
+    120
+   ]
+  ]
+ },
+ {
+  "code": "Y562032",
+  "name": "Hähnchenbrust, gebraten in Fett",
+  "aka": [
+   "Hähnchenfilet gebraten"
+  ],
+  "cat": "fleisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Filet",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "Y591112",
+  "name": "Hähnchenschnitzel, paniert",
+  "aka": [
+   "Chicken-Schnitzel"
+  ],
+  "cat": "fleisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Stück",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "Y560322",
+  "name": "Brathähnchen",
+  "aka": [
+   "Grillhähnchen",
+   "Broiler",
+   "Backhendl"
+  ],
+  "cat": "fleisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1/2 Hähnchen",
+    300
+   ],
+   [
+    "1 Portion",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "V4A5100",
+  "name": "Hähnchenschenkel, roh",
+  "aka": [
+   "Hähnchenoberschenkel",
+   "Keule"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stück",
+    130
+   ]
+  ]
+ },
+ {
+  "code": "V417172",
+  "name": "Hähnchenflügel, gegrillt",
+  "aka": [
+   "Chicken Wings"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Flügel",
+    35
+   ],
+   [
+    "6 Flügel",
+    210
+   ]
+  ]
+ },
+ {
+  "code": "V486100",
+  "name": "Putenbrust, roh",
+  "aka": [
+   "Putenfilet",
+   "Truthahn",
+   "turkey"
+  ],
+  "cat": "fleisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "V486172",
+  "name": "Putenbrust, gegrillt",
+  "aka": [
+   "Pute gebraten"
+  ],
+  "cat": "fleisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    120
+   ]
+  ]
+ },
+ {
+  "code": "Y583212",
+  "name": "Putenschnitzel, natur",
+  "aka": [
+   "Putenschnitzel gebraten"
+  ],
+  "cat": "fleisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Stück",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "Y583312",
+  "name": "Putenschnitzel, paniert",
+  "aka": [],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stück",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "U010100",
+  "name": "Rinderhackfleisch, roh",
+  "aka": [
+   "Hackfleisch Rind",
+   "Faschiertes"
+  ],
+  "cat": "fleisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    125
+   ],
+   [
+    "1 Packung",
+    400
+   ]
+  ]
+ },
+ {
+  "code": "U010142",
+  "name": "Rinderhackfleisch, gegart",
+  "aka": [
+   "Hack gebraten"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "U050100",
+  "name": "Hackfleisch, gemischt, roh",
+  "aka": [
+   "Hack",
+   "Mett halb und halb",
+   "Faschiertes"
+  ],
+  "cat": "fleisch",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion",
+    125
+   ],
+   [
+    "1 Packung",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "U216100",
+  "name": "Rinderfiletsteak, roh",
+  "aka": [
+   "Filetsteak"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Steak",
+    180
+   ]
+  ]
+ },
+ {
+  "code": "U216172",
+  "name": "Rinderfiletsteak, gegrillt",
+  "aka": [
+   "Filetsteak gebraten"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Steak",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "U131100",
+  "name": "Rindersteak, roh",
+  "aka": [
+   "Rumpsteak",
+   "Steak"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Steak",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "U131172",
+  "name": "Rindersteak, gegrillt",
+  "aka": [
+   "Rumpsteak",
+   "Steak"
+  ],
+  "cat": "fleisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Steak",
+    170
+   ]
+  ]
+ },
+ {
+  "code": "U284100",
+  "name": "Rinderhüfte, roh",
+  "aka": [
+   "Hüftsteak"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Steak",
+    180
+   ]
+  ]
+ },
+ {
+  "code": "U151100",
+  "name": "Rindergulasch, roh",
+  "aka": [
+   "Gulaschfleisch"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "U163100",
+  "name": "Rinderroulade, roh",
+  "aka": [
+   "Rouladenfleisch"
+  ],
+  "cat": "fleisch",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Scheibe",
+    160
+   ]
+  ]
+ },
+ {
+  "code": "U611100",
+  "name": "Schweinefilet, roh",
+  "aka": [
+   "Schweinelende"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "U611172",
+  "name": "Schweinefilet, gegrillt",
+  "aka": [
+   "Schweinemedaillons"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    130
+   ]
+  ]
+ },
+ {
+  "code": "U541100",
+  "name": "Schweineschnitzel, roh",
+  "aka": [
+   "Schnitzelfleisch"
+  ],
+  "cat": "fleisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Stück",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "U543172",
+  "name": "Schweineschnitzel, natur gegart",
+  "aka": [
+   "Schnitzel natur"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stück",
+    120
+   ]
+  ]
+ },
+ {
+  "code": "U624100",
+  "name": "Schweinekotelett, roh",
+  "aka": [
+   "Kotelett"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Kotelett",
+    180
+   ]
+  ]
+ },
+ {
+  "code": "U532072",
+  "name": "Nackensteak, mariniert, gegrillt",
+  "aka": [
+   "Schweinenackensteak",
+   "Grillfleisch"
+  ],
+  "cat": "fleisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Steak",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "U401000",
+  "name": "Kalbfleisch, roh",
+  "aka": [
+   "Kalb"
+  ],
+  "cat": "fleisch",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "U807000",
+  "name": "Lammfleisch, roh",
+  "aka": [
+   "Lamm"
+  ],
+  "cat": "fleisch",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "W140000",
+  "name": "Salami",
+  "aka": [],
+  "cat": "wurst",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Scheibe",
+    10
+   ],
+   [
+    "5 Scheiben",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "W147000",
+  "name": "Geflügelsalami",
+  "aka": [
+   "Putensalami"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    10
+   ],
+   [
+    "5 Scheiben",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "W424000",
+  "name": "Kochschinken",
+  "aka": [
+   "Schinken",
+   "Hinterschinken"
+  ],
+  "cat": "wurst",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Scheibe",
+    30
+   ],
+   [
+    "2 Scheiben",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "W561000",
+  "name": "Putenbrust-Aufschnitt",
+  "aka": [
+   "Putenschinken"
+  ],
+  "cat": "wurst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    20
+   ],
+   [
+    "3 Scheiben",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "W442000",
+  "name": "Schwarzwälder Schinken",
+  "aka": [
+   "Rohschinken",
+   "Räucherschinken"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    15
+   ],
+   [
+    "3 Scheiben",
+    45
+   ]
+  ]
+ },
+ {
+  "code": "W441000",
+  "name": "Parmaschinken",
+  "aka": [
+   "Prosciutto",
+   "Rohschinken"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    15
+   ],
+   [
+    "3 Scheiben",
+    45
+   ]
+  ]
+ },
+ {
+  "code": "W443000",
+  "name": "Lachsschinken",
+  "aka": [],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    10
+   ],
+   [
+    "5 Scheiben",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "W415000",
+  "name": "Frühstücksspeck",
+  "aka": [
+   "Bacon"
+  ],
+  "cat": "wurst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    10
+   ],
+   [
+    "3 Scheiben",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "W410400",
+  "name": "Schinkenspeck",
+  "aka": [
+   "Speckwürfel"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    30
+   ],
+   [
+    "1 Packung Würfel",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "W411300",
+  "name": "Bauchspeck",
+  "aka": [
+   "durchwachsener Speck",
+   "Speck"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "W510000",
+  "name": "Kasseler",
+  "aka": [
+   "Selchfleisch",
+   "Ripperl"
+  ],
+  "cat": "wurst",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Scheibe",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "W233000",
+  "name": "Leberkäse",
+  "aka": [
+   "Fleischkäse",
+   "Leberkas"
+  ],
+  "cat": "wurst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 dicke Scheibe",
+    125
+   ],
+   [
+    "1 dünne Scheibe",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "W234000",
+  "name": "Fleischwurst",
+  "aka": [
+   "Extrawurst"
+  ],
+  "cat": "wurst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Stück",
+    100
+   ],
+   [
+    "1 Scheibe",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "W231100",
+  "name": "Lyoner",
+  "aka": [
+   "Fleischwurst fein"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    20
+   ],
+   [
+    "3 Scheiben",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "W231200",
+  "name": "Mortadella",
+  "aka": [],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    20
+   ],
+   [
+    "3 Scheiben",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "W271000",
+  "name": "Bierschinken",
+  "aka": [],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    20
+   ],
+   [
+    "3 Scheiben",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "W254000",
+  "name": "Jagdwurst",
+  "aka": [
+   "Schinkenwurst grob"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    20
+   ],
+   [
+    "3 Scheiben",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "W310000",
+  "name": "Leberwurst, fein",
+  "aka": [
+   "Streichleberwurst"
+  ],
+  "cat": "wurst",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "W327000",
+  "name": "Leberwurst, grob",
+  "aka": [
+   "Hausmacher Art"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "W121100",
+  "name": "Teewurst",
+  "aka": [
+   "Rügenwalder Art"
+  ],
+  "cat": "wurst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "W112200",
+  "name": "Streichmettwurst",
+  "aka": [
+   "Zwiebelmettwurst"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "W151000",
+  "name": "Mettwurst",
+  "aka": [
+   "Rohwurst"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "W211200",
+  "name": "Wiener Würstchen",
+  "aka": [
+   "Wiener",
+   "Frankfurter",
+   "Saitenwurst"
+  ],
+  "cat": "wurst",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Würstchen",
+    50
+   ],
+   [
+    "1 Paar",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "W212000",
+  "name": "Geflügelwiener",
+  "aka": [
+   "Geflügelwürstchen"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Würstchen",
+    50
+   ],
+   [
+    "1 Paar",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "W211100",
+  "name": "Bockwurst",
+  "aka": [],
+  "cat": "wurst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Bockwurst",
+    115
+   ]
+  ]
+ },
+ {
+  "code": "W221000",
+  "name": "Bratwurst",
+  "aka": [
+   "Rostbratwurst grob"
+  ],
+  "cat": "wurst",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Bratwurst",
+    120
+   ]
+  ]
+ },
+ {
+  "code": "W222600",
+  "name": "Rostbratwürstchen",
+  "aka": [
+   "Nürnberger"
+  ],
+  "cat": "wurst",
+  "rank": 4,
+  "portions": [
+   [
+    "3 Stück",
+    75
+   ],
+   [
+    "1 Stück",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "W223100",
+  "name": "Geflügelbratwurst",
+  "aka": [],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Bratwurst",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "W221300",
+  "name": "Currywurst-Bratwurst",
+  "aka": [
+   "Currybratwurst ohne Soße"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Wurst",
+    130
+   ]
+  ]
+ },
+ {
+  "code": "W224000",
+  "name": "Weißwurst",
+  "aka": [
+   "Münchner Weißwurst"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Weißwurst",
+    70
+   ],
+   [
+    "1 Paar",
+    140
+   ]
+  ]
+ },
+ {
+  "code": "W193000",
+  "name": "Cabanossi",
+  "aka": [
+   "Kabanossi",
+   "Peperoniwurst"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stange",
+    40
+   ]
+  ]
+ },
+ {
+  "code": "W985000",
+  "name": "Fleischsalat",
+  "aka": [
+   "Wurstsalat mit Mayonnaise"
+  ],
+  "cat": "wurst",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    30
+   ],
+   [
+    "1 Portion",
+    75
+   ]
+  ]
+ },
+ {
+  "code": "T410100",
+  "name": "Lachs, roh",
+  "aka": [
+   "Lachsfilet",
+   "salmon"
+  ],
+  "cat": "fisch",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Filet",
+    125
+   ],
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "T417100",
+  "name": "Wildlachs, roh",
+  "aka": [
+   "Wildlachsfilet"
+  ],
+  "cat": "fisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Filet",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "T410600",
+  "name": "Räucherlachs",
+  "aka": [
+   "Lachs geräuchert"
+  ],
+  "cat": "fisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Scheibe",
+    25
+   ],
+   [
+    "1 Portion",
+    75
+   ]
+  ]
+ },
+ {
+  "code": "T207100",
+  "name": "Seelachs, roh",
+  "aka": [
+   "Köhler",
+   "Seelachsfilet"
+  ],
+  "cat": "fisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Filet",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "T213100",
+  "name": "Alaska-Seelachs, roh",
+  "aka": [
+   "Pollack"
+  ],
+  "cat": "fisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Filet",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "T204100",
+  "name": "Kabeljau, roh",
+  "aka": [
+   "Dorsch"
+  ],
+  "cat": "fisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Filet",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "T615100",
+  "name": "Rotbarsch, roh",
+  "aka": [
+   "Goldbarsch"
+  ],
+  "cat": "fisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Filet",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "T422100",
+  "name": "Forelle, roh",
+  "aka": [],
+  "cat": "fisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Forelle (essbar)",
+    200
+   ],
+   [
+    "1 Filet",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "T422600",
+  "name": "Räucherforelle",
+  "aka": [
+   "Forellenfilet geräuchert"
+  ],
+  "cat": "fisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Filet",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "T121100",
+  "name": "Thunfisch, roh",
+  "aka": [
+   "tuna"
+  ],
+  "cat": "fisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Steak",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "T121902",
+  "name": "Thunfisch, Dose im eigenen Saft",
+  "aka": [
+   "Thunfisch natur"
+  ],
+  "cat": "fisch",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Dose Abtropfgewicht",
+    130
+   ],
+   [
+    "1/2 Dose",
+    65
+   ]
+  ]
+ },
+ {
+  "code": "T121702",
+  "name": "Thunfisch, Dose in Öl",
+  "aka": [],
+  "cat": "fisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Dose Abtropfgewicht",
+    130
+   ],
+   [
+    "1/2 Dose",
+    65
+   ]
+  ]
+ },
+ {
+  "code": "T105702",
+  "name": "Ölsardinen",
+  "aka": [
+   "Sardinen in Öl"
+  ],
+  "cat": "fisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Dose Abtropfgewicht",
+    90
+   ],
+   [
+    "1 Sardine",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "T107600",
+  "name": "Räuchermakrele",
+  "aka": [
+   "Makrele geräuchert"
+  ],
+  "cat": "fisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Filet",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "T811100",
+  "name": "Matjesfilet",
+  "aka": [
+   "Matjes"
+  ],
+  "cat": "fisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Filet",
+    80
+   ]
+  ]
+ },
+ {
+  "code": "T822900",
+  "name": "Heringsfilet in Tomatensoße",
+  "aka": [
+   "Heringsfilet Dose"
+  ],
+  "cat": "fisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Dose",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "T753100",
+  "name": "Garnelen",
+  "aka": [
+   "Shrimps",
+   "Krabben",
+   "Scampi",
+   "prawns"
+  ],
+  "cat": "fisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ],
+   [
+    "1 große Garnele",
+    15
+   ]
+  ]
+ },
+ {
+  "code": "T792100",
+  "name": "Miesmuscheln",
+  "aka": [
+   "Muscheln"
+  ],
+  "cat": "fisch",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Portion Muschelfleisch",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "T890100",
+  "name": "Surimi",
+  "aka": [
+   "Krebsfleischimitat"
+  ],
+  "cat": "fisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stick",
+    16
+   ],
+   [
+    "1 Portion",
+    80
+   ]
+  ]
+ },
+ {
+  "code": "T930162",
+  "name": "Fischstäbchen, Backofen",
+  "aka": [
+   "Fischstäbchen"
+  ],
+  "cat": "fisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Stäbchen",
+    28
+   ],
+   [
+    "5 Stäbchen",
+    140
+   ]
+  ]
+ },
+ {
+  "code": "T930182",
+  "name": "Fischstäbchen, gebraten in der Pfanne",
+  "aka": [],
+  "cat": "fisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Stäbchen",
+    28
+   ],
+   [
+    "5 Stäbchen",
+    140
+   ]
+  ]
+ },
+ {
+  "code": "H725100",
+  "name": "Linsen, getrocknet",
+  "aka": [
+   "braune Linsen",
+   "Tellerlinsen"
+  ],
+  "cat": "huelsenfruechte",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    70
+   ]
+  ]
+ },
+ {
+  "code": "H730132",
+  "name": "Linsen, gekocht",
+  "aka": [
+   "Berglinsen",
+   "lentils"
+  ],
+  "cat": "huelsenfruechte",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ],
+   [
+    "1 EL",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "H730000",
+  "name": "Rote Linsen, getrocknet",
+  "aka": [],
+  "cat": "huelsenfruechte",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    70
+   ],
+   [
+    "1 EL",
+    12
+   ]
+  ]
+ },
+ {
+  "code": "H730032",
+  "name": "Rote Linsen, gekocht",
+  "aka": [],
+  "cat": "huelsenfruechte",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ],
+   [
+    "1 EL",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "H730902",
+  "name": "Linsen, Dose",
+  "aka": [],
+  "cat": "huelsenfruechte",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Dose",
+    265
+   ],
+   [
+    "1 Portion",
+    130
+   ]
+  ]
+ },
+ {
+  "code": "G770432",
+  "name": "Kichererbsen, gekocht",
+  "aka": [
+   "chickpeas"
+  ],
+  "cat": "huelsenfruechte",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ],
+   [
+    "1 EL",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "H720902",
+  "name": "Kichererbsen, Dose",
+  "aka": [],
+  "cat": "huelsenfruechte",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Dose",
+    265
+   ],
+   [
+    "1 Portion",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "H742132",
+  "name": "Kidneybohnen, gekocht",
+  "aka": [],
+  "cat": "huelsenfruechte",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "H742902",
+  "name": "Kidneybohnen, Dose",
+  "aka": [
+   "rote Bohnen"
+  ],
+  "cat": "huelsenfruechte",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Dose",
+    255
+   ],
+   [
+    "1 Portion",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "H740902",
+  "name": "Weiße Bohnen, Dose",
+  "aka": [],
+  "cat": "huelsenfruechte",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Dose",
+    250
+   ],
+   [
+    "1 Portion",
+    125
+   ]
+  ]
+ },
+ {
+  "code": "H900900",
+  "name": "Weiße Bohnen in Tomatensoße",
+  "aka": [
+   "Baked Beans"
+  ],
+  "cat": "huelsenfruechte",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    200
+   ],
+   [
+    "1 Dose",
+    400
+   ]
+  ]
+ },
+ {
+  "code": "H120100",
+  "name": "Walnüsse",
+  "aka": [
+   "Walnuss",
+   "Baumnüsse"
+  ],
+  "cat": "nuesse",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Handvoll",
+    25
+   ],
+   [
+    "1 Walnuss",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "H130100",
+  "name": "Haselnüsse",
+  "aka": [
+   "Haselnuss"
+  ],
+  "cat": "nuesse",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Handvoll",
+    25
+   ],
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "H210100",
+  "name": "Mandeln",
+  "aka": [
+   "Mandel",
+   "almonds"
+  ],
+  "cat": "nuesse",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Handvoll",
+    25
+   ],
+   [
+    "10 Mandeln",
+    12
+   ]
+  ]
+ },
+ {
+  "code": "H210600",
+  "name": "Mandeln, geröstet",
+  "aka": [],
+  "cat": "nuesse",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Handvoll",
+    25
+   ],
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "H170100",
+  "name": "Cashewkerne",
+  "aka": [
+   "Cashews"
+  ],
+  "cat": "nuesse",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Handvoll",
+    25
+   ],
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "H170700",
+  "name": "Cashewkerne, geröstet und gesalzen",
+  "aka": [
+   "Salz-Cashews"
+  ],
+  "cat": "nuesse",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Handvoll",
+    25
+   ],
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "H110700",
+  "name": "Erdnüsse, gesalzen",
+  "aka": [
+   "Erdnuss",
+   "peanuts",
+   "Salznüsse"
+  ],
+  "cat": "nuesse",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Handvoll",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "H110600",
+  "name": "Erdnüsse, geröstet",
+  "aka": [
+   "ungesalzene Erdnüsse"
+  ],
+  "cat": "nuesse",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Handvoll",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "H250100",
+  "name": "Pistazien",
+  "aka": [
+   "Pistazie"
+  ],
+  "cat": "nuesse",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Handvoll",
+    25
+   ],
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "H250700",
+  "name": "Pistazien, geröstet und gesalzen",
+  "aka": [
+   "Salzpistazien"
+  ],
+  "cat": "nuesse",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Handvoll",
+    25
+   ],
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "H320100",
+  "name": "Pinienkerne",
+  "aka": [],
+  "cat": "nuesse",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "H430100",
+  "name": "Sonnenblumenkerne",
+  "aka": [],
+  "cat": "nuesse",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 Handvoll",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "H310100",
+  "name": "Kürbiskerne",
+  "aka": [],
+  "cat": "nuesse",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 Handvoll",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "H420100",
+  "name": "Sesam",
+  "aka": [
+   "Sesamsamen"
+  ],
+  "cat": "nuesse",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "H410100",
+  "name": "Leinsamen",
+  "aka": [
+   "Leinsaat"
+  ],
+  "cat": "nuesse",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "H410400",
+  "name": "Leinsamen, geschrotet",
+  "aka": [],
+  "cat": "nuesse",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "H480100",
+  "name": "Chiasamen",
+  "aka": [
+   "Chia"
+  ],
+  "cat": "nuesse",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "H150400",
+  "name": "Kokosraspel",
+  "aka": [
+   "Kokosflocken getrocknet"
+  ],
+  "cat": "nuesse",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    6
+   ]
+  ]
+ },
+ {
+  "code": "H810000",
+  "name": "Studentenfutter",
+  "aka": [
+   "Nuss-Frucht-Mischung"
+  ],
+  "cat": "nuesse",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Handvoll",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "Q120000",
+  "name": "Olivenöl",
+  "aka": [],
+  "cat": "fette",
+  "rank": 5,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "Q180000",
+  "name": "Rapsöl",
+  "aka": [
+   "Öl",
+   "Bratöl"
+  ],
+  "cat": "fette",
+  "rank": 5,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "Q320000",
+  "name": "Sonnenblumenöl",
+  "aka": [
+   "Öl"
+  ],
+  "cat": "fette",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "Q160000",
+  "name": "Leinöl",
+  "aka": [],
+  "cat": "fette",
+  "rank": 2,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "Q310000",
+  "name": "Walnussöl",
+  "aka": [],
+  "cat": "fette",
+  "rank": 2,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "Q550000",
+  "name": "Kokosöl",
+  "aka": [
+   "Kokosfett"
+  ],
+  "cat": "fette",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "Q940000",
+  "name": "Pflanzenöl zum Braten",
+  "aka": [
+   "Bratöl",
+   "Frittieröl"
+  ],
+  "cat": "fette",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "Q630000",
+  "name": "Butter",
+  "aka": [
+   "Süßrahmbutter",
+   "butter"
+  ],
+  "cat": "fette",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    10
+   ],
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "Q611000",
+  "name": "Butter, mild gesäuert",
+  "aka": [
+   "Deutsche Markenbutter"
+  ],
+  "cat": "fette",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    10
+   ],
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "Q620000",
+  "name": "Sauerrahmbutter",
+  "aka": [],
+  "cat": "fette",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    10
+   ],
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "Q6A4000",
+  "name": "Butter, gesalzen",
+  "aka": [
+   "Salzbutter"
+  ],
+  "cat": "fette",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    10
+   ],
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "Q656000",
+  "name": "Kräuterbutter",
+  "aka": [
+   "Knoblauchbutter"
+  ],
+  "cat": "fette",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    10
+   ],
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "Q6A7000",
+  "name": "Streichfett mit Butter und Öl",
+  "aka": [
+   "Streichzart",
+   "Mischfett"
+  ],
+  "cat": "fette",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    10
+   ],
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "Q400000",
+  "name": "Margarine",
+  "aka": [
+   "Pflanzenmargarine"
+  ],
+  "cat": "fette",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    10
+   ],
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "Q440000",
+  "name": "Halbfettmargarine",
+  "aka": [
+   "Margarine leicht"
+  ],
+  "cat": "fette",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    10
+   ],
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "Q683000",
+  "name": "Butterschmalz",
+  "aka": [
+   "Ghee"
+  ],
+  "cat": "fette",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    10
+   ],
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "Q991000",
+  "name": "Mayonnaise",
+  "aka": [
+   "Mayo"
+  ],
+  "cat": "sossen",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ],
+   [
+    "1 TL",
+    7
+   ]
+  ]
+ },
+ {
+  "code": "Q993000",
+  "name": "Salatmayonnaise",
+  "aka": [],
+  "cat": "sossen",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "Q999000",
+  "name": "Remoulade",
+  "aka": [],
+  "cat": "sossen",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "R141100",
+  "name": "Ketchup",
+  "aka": [
+   "Tomatenketchup"
+  ],
+  "cat": "sossen",
+  "rank": 5,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ],
+   [
+    "1 Portion",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "R141200",
+  "name": "Curryketchup",
+  "aka": [
+   "Gewürzketchup"
+  ],
+  "cat": "sossen",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "R132000",
+  "name": "Senf, mittelscharf",
+  "aka": [
+   "Senf",
+   "Mostrich"
+  ],
+  "cat": "sossen",
+  "rank": 4,
+  "portions": [
+   [
+    "1 TL",
+    6
+   ],
+   [
+    "1 EL",
+    18
+   ]
+  ]
+ },
+ {
+  "code": "R143000",
+  "name": "Sojasoße",
+  "aka": [
+   "Sojasauce",
+   "Shoyu"
+  ],
+  "cat": "sossen",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 TL",
+    5
+   ]
+  ]
+ },
+ {
+  "code": "R148200",
+  "name": "Grillsoße, Tomate",
+  "aka": [
+   "BBQ-Soße",
+   "Barbecuesoße"
+  ],
+  "cat": "sossen",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "R148600",
+  "name": "Grillsoße, cremig",
+  "aka": [
+   "Cocktailsoße",
+   "Burgersoße"
+  ],
+  "cat": "sossen",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "R125000",
+  "name": "Balsamico-Essig",
+  "aka": [
+   "Aceto"
+  ],
+  "cat": "sossen",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "R123100",
+  "name": "Apfelessig",
+  "aka": [],
+  "cat": "sossen",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "R122000",
+  "name": "Branntweinessig",
+  "aka": [
+   "Essig"
+  ],
+  "cat": "sossen",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "X3A7010",
+  "name": "Pesto rosso",
+  "aka": [
+   "rotes Pesto"
+  ],
+  "cat": "sossen",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ],
+   [
+    "1 Portion",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "X372012",
+  "name": "Pesto verde",
+  "aka": [
+   "Basilikumpesto",
+   "Pesto"
+  ],
+  "cat": "sossen",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ],
+   [
+    "1 Portion",
+    50
+   ]
+  ]
+ },
+ {
+  "code": "X389000",
+  "name": "Guacamole",
+  "aka": [
+   "Avocadocreme"
+  ],
+  "cat": "sossen",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    25
+   ],
+   [
+    "1 Portion",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "R910032",
+  "name": "Bratensoße",
+  "aka": [
+   "braune Soße"
+  ],
+  "cat": "sossen",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    80
+   ]
+  ]
+ },
+ {
+  "code": "S120000",
+  "name": "Honig",
+  "aka": [
+   "honey"
+  ],
+  "cat": "suess",
+  "rank": 5,
+  "portions": [
+   [
+    "1 TL",
+    8
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "S132000",
+  "name": "Konfitüre",
+  "aka": [
+   "Marmelade",
+   "Erdbeermarmelade",
+   "jam"
+  ],
+  "cat": "suess",
+  "rank": 5,
+  "portions": [
+   [
+    "1 TL",
+    10
+   ],
+   [
+    "1 Portion (Brot)",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "S131100",
+  "name": "Fruchtaufstrich",
+  "aka": [],
+  "cat": "suess",
+  "rank": 3,
+  "portions": [
+   [
+    "1 TL",
+    10
+   ],
+   [
+    "1 Portion (Brot)",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "S151100",
+  "name": "Ahornsirup",
+  "aka": [
+   "maple syrup"
+  ],
+  "cat": "suess",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    15
+   ],
+   [
+    "1 TL",
+    7
+   ]
+  ]
+ },
+ {
+  "code": "S154000",
+  "name": "Fruchtsirup",
+  "aka": [
+   "Sirup"
+  ],
+  "cat": "suess",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "S145000",
+  "name": "Nuss-Nougat-Creme",
+  "aka": [
+   "Schokoaufstrich"
+  ],
+  "cat": "suess",
+  "rank": 5,
+  "portions": [
+   [
+    "1 TL",
+    10
+   ],
+   [
+    "1 Portion (Brot)",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "S141000",
+  "name": "Schoko-Nuss-Creme",
+  "aka": [
+   "Schokocreme"
+  ],
+  "cat": "suess",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "S111000",
+  "name": "Zucker",
+  "aka": [
+   "Haushaltszucker",
+   "Kristallzucker",
+   "sugar"
+  ],
+  "cat": "suess",
+  "rank": 5,
+  "portions": [
+   [
+    "1 TL",
+    4
+   ],
+   [
+    "1 EL",
+    12
+   ],
+   [
+    "1 Würfel",
+    3
+   ]
+  ]
+ },
+ {
+  "code": "S112000",
+  "name": "Brauner Zucker",
+  "aka": [
+   "Rohrzucker",
+   "Kandisfarin"
+  ],
+  "cat": "suess",
+  "rank": 3,
+  "portions": [
+   [
+    "1 TL",
+    4
+   ],
+   [
+    "1 EL",
+    12
+   ]
+  ]
+ },
+ {
+  "code": "S111100",
+  "name": "Puderzucker",
+  "aka": [
+   "Staubzucker"
+  ],
+  "cat": "suess",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    8
+   ],
+   [
+    "1 TL",
+    3
+   ]
+  ]
+ },
+ {
+  "code": "S114000",
+  "name": "Vanillezucker",
+  "aka": [],
+  "cat": "suess",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Päckchen",
+    8
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "S711000",
+  "name": "Kakaopulver",
+  "aka": [
+   "Backkakao"
+  ],
+  "cat": "suess",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    8
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "H212800",
+  "name": "Mandelmus",
+  "aka": [],
+  "cat": "fette",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ],
+   [
+    "1 TL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "H110800",
+  "name": "Erdnussmus",
+  "aka": [
+   "100 % Erdnuss"
+  ],
+  "cat": "fette",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ],
+   [
+    "1 TL",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "H880200",
+  "name": "Erdnussbutter",
+  "aka": [
+   "Erdnusscreme",
+   "peanut butter"
+  ],
+  "cat": "fette",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    20
+   ],
+   [
+    "1 Portion (Brot)",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "Q901000",
+  "name": "Tahin",
+  "aka": [
+   "Sesammus"
+  ],
+  "cat": "fette",
+  "rank": 2,
+  "portions": [
+   [
+    "1 EL",
+    15
+   ]
+  ]
+ },
+ {
+  "code": "H861000",
+  "name": "Tofu",
+  "aka": [
+   "Tofu natur",
+   "Sojakäse"
+  ],
+  "cat": "pflanzlich",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ],
+   [
+    "1 Block",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "H861082",
+  "name": "Tofu, gebraten",
+  "aka": [
+   "Tofu angebraten"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "H841100",
+  "name": "Sojadrink",
+  "aka": [
+   "Sojamilch",
+   "Pflanzendrink"
+  ],
+  "cat": "pflanzlich",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "H841400",
+  "name": "Sojadrink mit Calcium",
+  "aka": [
+   "Sojamilch angereichert"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "C660000",
+  "name": "Haferdrink",
+  "aka": [
+   "Hafermilch",
+   "oat milk"
+  ],
+  "cat": "pflanzlich",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "C660200",
+  "name": "Haferdrink mit Calcium",
+  "aka": [
+   "Hafermilch angereichert"
+  ],
+  "cat": "pflanzlich",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "H800000",
+  "name": "Mandeldrink",
+  "aka": [
+   "Mandelmilch"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Schuss",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "C650000",
+  "name": "Reisdrink",
+  "aka": [
+   "Reismilch"
+  ],
+  "cat": "pflanzlich",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "H844000",
+  "name": "Soja-Joghurtalternative, natur",
+  "aka": [
+   "Sojajoghurt",
+   "veganer Joghurt"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ],
+   [
+    "1 EL",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "H844400",
+  "name": "Soja-Joghurtalternative, Frucht",
+  "aka": [
+   "veganer Fruchtjoghurt"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Becher",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "H845000",
+  "name": "Soja-Kochcreme",
+  "aka": [
+   "vegane Sahne",
+   "Sojasahne"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    15
+   ],
+   [
+    "1 Packung",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "H154000",
+  "name": "Kokosmilch",
+  "aka": [],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Dose",
+    400
+   ],
+   [
+    "100 ml",
+    100
+   ],
+   [
+    "1 EL",
+    15
+   ]
+  ]
+ },
+ {
+  "code": "Q590000",
+  "name": "Vegane Käsealternative, Pflanzenfett",
+  "aka": [
+   "veganer Käse",
+   "Reibekäse vegan"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    20
+   ]
+  ]
+ },
+ {
+  "code": "H882100",
+  "name": "Vegane Frischcreme",
+  "aka": [
+   "veganer Frischkäse"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "H930000",
+  "name": "Veganer Aufschnitt",
+  "aka": [
+   "vegane Wurst"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Scheibe",
+    20
+   ],
+   [
+    "4 Scheiben",
+    80
+   ]
+  ]
+ },
+ {
+  "code": "H910500",
+  "name": "Vegetarische Würstchen",
+  "aka": [
+   "vegane Wiener"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Würstchen",
+    50
+   ],
+   [
+    "1 Paar",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "H910300",
+  "name": "Vegetarische Bratwurst",
+  "aka": [
+   "vegane Bratwurst"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Bratwurst",
+    80
+   ]
+  ]
+ },
+ {
+  "code": "H910400",
+  "name": "Veganes Schnitzel",
+  "aka": [
+   "vegetarisches Schnitzel"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Schnitzel",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "H926100",
+  "name": "Soja-Bratling",
+  "aka": [
+   "vegane Frikadelle",
+   "veganes Burger-Patty"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Stück",
+    80
+   ]
+  ]
+ },
+ {
+  "code": "C558000",
+  "name": "Seitan",
+  "aka": [
+   "Weizenfleisch"
+  ],
+  "cat": "pflanzlich",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Portion",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "H960000",
+  "name": "Hummus",
+  "aka": [
+   "Kichererbsenmus"
+  ],
+  "cat": "pflanzlich",
+  "rank": 4,
+  "portions": [
+   [
+    "1 EL",
+    30
+   ],
+   [
+    "1 Portion",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "G940100",
+  "name": "Gemüseaufstrich",
+  "aka": [
+   "veganer Aufstrich"
+  ],
+  "cat": "pflanzlich",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion (Brot)",
+    25
+   ]
+  ]
+ },
+ {
+  "code": "R114000",
+  "name": "Speisesalz",
+  "aka": [
+   "Salz",
+   "Jodsalz"
+  ],
+  "cat": "gewuerze",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Prise",
+    1
+   ],
+   [
+    "1 TL",
+    6
+   ]
+  ]
+ },
+ {
+  "code": "R258100",
+  "name": "Pfeffer, schwarz",
+  "aka": [
+   "Pfeffer"
+  ],
+  "cat": "gewuerze",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Prise",
+    1
+   ],
+   [
+    "1 TL",
+    2
+   ]
+  ]
+ },
+ {
+  "code": "R821000",
+  "name": "Gemüsebrühe, Pulver",
+  "aka": [
+   "Brühwürfel",
+   "Instantbrühe"
+  ],
+  "cat": "gewuerze",
+  "rank": 3,
+  "portions": [
+   [
+    "1 TL",
+    5
+   ],
+   [
+    "1 Würfel",
+    10
+   ]
+  ]
+ },
+ {
+  "code": "R458000",
+  "name": "Trockenhefe",
+  "aka": [
+   "Backhefe getrocknet"
+  ],
+  "cat": "gewuerze",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Päckchen",
+    7
+   ]
+  ]
+ },
+ {
+  "code": "R421100",
+  "name": "Backpulver",
+  "aka": [],
+  "cat": "gewuerze",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Päckchen",
+    16
+   ],
+   [
+    "1 TL",
+    4
+   ]
+  ]
+ },
+ {
+  "code": "N110000",
+  "name": "Leitungswasser",
+  "aka": [
+   "Wasser",
+   "Trinkwasser",
+   "water"
+  ],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "N120000",
+  "name": "Mineralwasser",
+  "aka": [
+   "Wasser",
+   "Sprudel"
+  ],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "N127000",
+  "name": "Mineralwasser mit Kohlensäure",
+  "aka": [
+   "Sprudel",
+   "Selters"
+  ],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "N128000",
+  "name": "Mineralwasser still",
+  "aka": [
+   "stilles Wasser"
+  ],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "N256000",
+  "name": "Apfelschorle",
+  "aka": [
+   "Apfelsaftschorle"
+  ],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "F110600",
+  "name": "Apfelsaft",
+  "aka": [],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "F603600",
+  "name": "Orangensaft",
+  "aka": [
+   "O-Saft",
+   "orange juice"
+  ],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "F310600",
+  "name": "Traubensaft",
+  "aka": [],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "F010600",
+  "name": "Multivitaminsaft, 100 %",
+  "aka": [
+   "Mehrfruchtsaft"
+  ],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "F022700",
+  "name": "Multivitaminnektar",
+  "aka": [],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "G560600",
+  "name": "Tomatensaft",
+  "aka": [],
+  "cat": "getraenke",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "F033600",
+  "name": "Smoothie, gelb",
+  "aka": [
+   "Fruchtsmoothie"
+  ],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "F032600",
+  "name": "Smoothie, rot",
+  "aka": [
+   "Beerensmoothie"
+  ],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "F601600",
+  "name": "Zitronensaft",
+  "aka": [
+   "Zitrone ausgepresst"
+  ],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 EL",
+    10
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N330000",
+  "name": "Cola",
+  "aka": [
+   "Coke",
+   "Colagetränk"
+  ],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "N331000",
+  "name": "Cola ohne Zucker",
+  "aka": [
+   "Cola light",
+   "Cola Zero",
+   "Diätcola"
+  ],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "N310300",
+  "name": "Orangenlimonade",
+  "aka": [
+   "Orangenlimo"
+  ],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "N310400",
+  "name": "Zitronenlimonade",
+  "aka": [
+   "Zitronenlimo"
+  ],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "N311000",
+  "name": "Limonade ohne Zucker",
+  "aka": [
+   "Limo light",
+   "Zero-Limo"
+  ],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "N390100",
+  "name": "Cola-Mix",
+  "aka": [
+   "Cola-Orange"
+  ],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "N019000",
+  "name": "Eistee",
+  "aka": [
+   "Ice Tea",
+   "Pfirsicheistee"
+  ],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 großes Glas",
+    300
+   ],
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "N410100",
+  "name": "Kaffee, schwarz",
+  "aka": [
+   "Kaffee",
+   "Filterkaffee",
+   "coffee"
+  ],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N415000",
+  "name": "Kaffee, entkoffeiniert",
+  "aka": [
+   "koffeinfreier Kaffee"
+  ],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N410200",
+  "name": "Kaffee mit Milch",
+  "aka": [
+   "Kaffee mit Schuss Milch"
+  ],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N410300",
+  "name": "Kaffee mit Milch und Zucker",
+  "aka": [],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N4A0000",
+  "name": "Kaffee mit Haferdrink",
+  "aka": [],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N491000",
+  "name": "Milchkaffee",
+  "aka": [
+   "Café au Lait",
+   "Kaffee halb und halb"
+  ],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N414000",
+  "name": "Cappuccino",
+  "aka": [],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N418000",
+  "name": "Latte macchiato",
+  "aka": [],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N630000",
+  "name": "Schwarzer Tee",
+  "aka": [
+   "Schwarztee",
+   "Tee"
+  ],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N610100",
+  "name": "Grüner Tee",
+  "aka": [
+   "Grüntee"
+  ],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N720100",
+  "name": "Kräutertee",
+  "aka": [
+   "Tee"
+  ],
+  "cat": "getraenke",
+  "rank": 5,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N710000",
+  "name": "Früchtetee",
+  "aka": [
+   "Tee"
+  ],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N721000",
+  "name": "Pfefferminztee",
+  "aka": [
+   "Tee",
+   "Minztee"
+  ],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Tasse",
+    150
+   ],
+   [
+    "1 Becher",
+    250
+   ],
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "N411100",
+  "name": "Espresso",
+  "aka": [],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Espresso",
+    30
+   ],
+   [
+    "1 doppelter Espresso",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "M206300",
+  "name": "Kakao mit Vollmilch",
+  "aka": [
+   "Schokomilch",
+   "Trinkschokolade"
+  ],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Becher",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "M206200",
+  "name": "Kakao mit fettarmer Milch",
+  "aka": [
+   "Schokomilch 1,5 %"
+  ],
+  "cat": "getraenke",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Trinkpäckchen",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "M208000",
+  "name": "Eiskaffee-Milchgetränk",
+  "aka": [
+   "Kaffeedrink",
+   "Latte to go"
+  ],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Becher",
+    250
+   ]
+  ]
+ },
+ {
+  "code": "M200300",
+  "name": "Aromatisierte Milch",
+  "aka": [
+   "Erdbeermilch",
+   "Vanillemilch",
+   "Bananenmilch"
+  ],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ]
+  ]
+ },
+ {
+  "code": "M2L2200",
+  "name": "Trinkjoghurt mit Frucht",
+  "aka": [
+   "Joghurtdrink"
+  ],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Flasche",
+    250
+   ],
+   [
+    "1 kleine Flasche",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "M252000",
+  "name": "Buttermilchdrink mit Frucht",
+  "aka": [
+   "Fruchtbuttermilch"
+  ],
+  "cat": "getraenke",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Glas",
+    200
+   ],
+   [
+    "1 Becher",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "P163000",
+  "name": "Bier, Pils",
+  "aka": [
+   "Bier",
+   "Pilsner",
+   "beer"
+  ],
+  "cat": "getraenke",
+  "rank": 1,
+  "portions": [
+   [
+    "1 Flasche",
+    500
+   ],
+   [
+    "1 kleine Flasche",
+    330
+   ],
+   [
+    "1 Glas",
+    300
+   ]
+  ]
+ },
+ {
+  "code": "P151100",
+  "name": "Weizenbier",
+  "aka": [
+   "Hefeweizen",
+   "Weißbier"
+  ],
+  "cat": "getraenke",
+  "rank": 1,
+  "portions": [
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "P163100",
+  "name": "Bier, alkoholfrei",
+  "aka": [
+   "alkoholfreies Pils"
+  ],
+  "cat": "getraenke",
+  "rank": 1,
+  "portions": [
+   [
+    "1 Flasche",
+    500
+   ],
+   [
+    "1 kleine Flasche",
+    330
+   ]
+  ]
+ },
+ {
+  "code": "P151110",
+  "name": "Weizenbier, alkoholfrei",
+  "aka": [],
+  "cat": "getraenke",
+  "rank": 1,
+  "portions": [
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "P192000",
+  "name": "Radler",
+  "aka": [
+   "Alsterwasser"
+  ],
+  "cat": "getraenke",
+  "rank": 1,
+  "portions": [
+   [
+    "1 Flasche",
+    500
+   ]
+  ]
+ },
+ {
+  "code": "P210000",
+  "name": "Weißwein, trocken",
+  "aka": [
+   "Wein"
+  ],
+  "cat": "getraenke",
+  "rank": 1,
+  "portions": [
+   [
+    "1 Glas",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "P2A3000",
+  "name": "Rotwein, trocken",
+  "aka": [
+   "Wein"
+  ],
+  "cat": "getraenke",
+  "rank": 1,
+  "portions": [
+   [
+    "1 Glas",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "P2A6000",
+  "name": "Sekt, trocken",
+  "aka": [
+   "Schaumwein"
+  ],
+  "cat": "getraenke",
+  "rank": 1,
+  "portions": [
+   [
+    "1 Glas",
+    100
+   ]
+  ]
+ },
+ {
+  "code": "P285000",
+  "name": "Weinschorle",
+  "aka": [
+   "Gespritzter"
+  ],
+  "cat": "getraenke",
+  "rank": 1,
+  "portions": [
+   [
+    "1 Glas",
+    250
+   ]
+  ]
+ }
+]
