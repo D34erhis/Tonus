@@ -2,6 +2,7 @@ import Foundation
 
 /// Ein Datentyp, der als eigenständiges Dokument gespeichert, gesichert und abgeglichen wird.
 /// Neue Felder in gespeicherten Typen müssen optional sein, damit ältere Daten lesbar bleiben.
+/// Ausnahme: Typen mit Vorgabewerten, siehe `DefaultedDocument`.
 public protocol StoredDocument: Codable, Sendable {
     static var kind: String { get }
     var documentID: String { get }
@@ -12,17 +13,23 @@ public extension StoredDocument {
     var documentDay: DayKey? { nil }
 }
 
-extension UserProfile: StoredDocument {
+/// Einmaliges Dokument, dessen Felder alle einen Vorgabewert haben. `DocumentStore.load` liest auch
+/// ältere und neuere Fassungen: Fehlt ein Feld oder ist es unverständlich, gilt dafür die Vorgabe.
+public protocol DefaultedDocument: StoredDocument {
+    init()
+}
+
+extension UserProfile: DefaultedDocument {
     public static let kind = "profile"
     public var documentID: String { "me" }
 }
 
-extension AppSettings: StoredDocument {
+extension AppSettings: DefaultedDocument {
     public static let kind = "settings"
     public var documentID: String { "app" }
 }
 
-extension LocalState: StoredDocument {
+extension LocalState: DefaultedDocument {
     public static let kind = "local"
     public var documentID: String { "device" }
 }
@@ -149,6 +156,23 @@ public final class DocumentStore: @unchecked Sendable {
             result = try Self.decoder.decode(T.self, from: $0.data(0))
         }
         return result
+    }
+
+    /// Lädt Profil, Einstellungen oder Gerätezustand; ohne gespeicherte Fassung die Vorgaben.
+    public func load<T: DefaultedDocument>(_: T.Type) throws -> T {
+        let defaults = T()
+        var body: Data?
+        try db.query("SELECT body FROM document WHERE kind = ? AND id = ? AND deleted = 0", [.text(T.kind), .text(defaults.documentID)]) { body = $0.data(0) }
+        guard let body else { return defaults }
+        if let value = try? Self.decoder.decode(T.self, from: body) { return value }
+        guard var fields = try JSONSerialization.jsonObject(with: Self.encoder.encode(defaults)) as? [String: Any],
+              let stored = try JSONSerialization.jsonObject(with: body) as? [String: Any] else { return defaults }
+        // Feld für Feld übernehmen, was sich lesen lässt.
+        for (key, value) in stored {
+            let old = fields.updateValue(value, forKey: key)
+            if (try? Self.decoder.decode(T.self, from: JSONSerialization.data(withJSONObject: fields))) == nil { fields[key] = old }
+        }
+        return try Self.decoder.decode(T.self, from: JSONSerialization.data(withJSONObject: fields))
     }
 
     /// Unlesbare Einzeldokumente werden übersprungen und bleiben unverändert gespeichert.

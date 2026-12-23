@@ -45,6 +45,12 @@ Die Halbwertszeiten sind Annahmen dieses Modells, keine Messwerte und nicht aus 
 Die App zeigt darum nur drei Stufen („Bereit“, „Erholt sich noch“, „Zuletzt stark belastet“), Spannen in Tagen und den
 Hinweis, dass es eine Schätzung ist.
 
+## Aktivität
+
+`ActivityLevel` ordnet Schritte und aktive Minuten der letzten Tage grob ein. Die Schrittgrenzen (5.000, 7.500, 12.500)
+folgen Tudor-Locke und gelten nur für Erwachsene, unter 18 zeigt die App daher nur Mittelwerte und die Empfehlung der WHO.
+Die Einordnung verändert weder Trainingspläne noch Nährwerte. Schlaf aus Apple Health füllt die Frage nach der Tagesform vor.
+
 ## Leitplanken
 
 | Gruppe | Krafttage | Wdh. ab | Reserve | größte Steigerung |
@@ -72,6 +78,10 @@ keine Maximalversuche, keine Kalorienziele und keine Abnehmpläne.
   increases in muscle mass.* J Sports Sci 2017;35(11):1073–1082. doi:10.1080/02640414.2016.1210197
 * Zourdos MC et al.: *Novel Resistance Training-Specific RPE Scale Measuring Repetitions in Reserve.*
   J Strength Cond Res 2016;30(1):267–275. doi:10.1519/JSC.0000000000001049
+* Bull FC et al.: *World Health Organization 2020 guidelines on physical activity and sedentary behaviour.*
+  Br J Sports Med 2020;54(24):1451–1462. doi:10.1136/bjsports-2020-102955
+* Tudor-Locke C, Hatano Y, Pangrazi RP, Kang M: *Revisiting “how many steps are enough?”*
+  Med Sci Sports Exerc 2008;40(7 Suppl):S537–S543.
 * Helms ER et al.: *Application of the Repetitions in Reserve-Based RPE Scale for Resistance Training.*
   Strength Cond J 2016;38(4):42–49.
 

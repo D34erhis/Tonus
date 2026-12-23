@@ -16,6 +16,6 @@ let package = Package(
             dependencies: [.target(name: "CSQLite", condition: .when(platforms: [.linux]))],
             resources: [.process("Resources")]
         ),
-        .testTarget(name: "TonusCoreTests", dependencies: ["TonusCore"]),
+        .testTarget(name: "TonusCoreTests", dependencies: ["TonusCore"], exclude: ["Fixtures"]),
     ]
 )

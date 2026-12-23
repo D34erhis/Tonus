@@ -161,6 +161,61 @@ final class PersistenceTests: XCTestCase {
         XCTAssertTrue(try store.records().isEmpty)
     }
 
+    /// Einstellungen und Profil überstehen fehlende Felder (ältere Fassung) und fremde Werte (neuere Fassung).
+    func testDefaultsFillGapsInOtherVersions() throws {
+        let store = try DocumentStore(path: ":memory:")
+        XCTAssertEqual(try store.load(AppSettings.self), AppSettings())
+        let older = #"{"onboardingDone":true,"barbellStep":1.25,"meals":[{"id":"x","name":"Pause","symbol":"sun.max","isHidden":false}]}"#
+        let newer = #"{"name":"Mia","level":"legendary","daysPerWeek":5,"hologram":{"a":1},"equipment":["band"]}"#
+        for (kind, id, body) in [("settings", "app", older), ("profile", "me", newer)] {
+            try store.merge([DocumentRecord(kind: kind, id: id, day: nil, updated: Date().timeIntervalSince1970, isDeleted: false, body: Data(body.utf8))])
+        }
+        let settings = try store.load(AppSettings.self)
+        XCTAssertTrue(settings.onboardingDone)
+        XCTAssertEqual(settings.barbellStep, 1.25)
+        XCTAssertEqual(settings.meals.map(\.name), ["Pause"])
+        XCTAssertEqual(settings.plates, AppSettings().plates)
+        let profile = try store.load(UserProfile.self)
+        XCTAssertEqual(profile.name, "Mia")
+        XCTAssertEqual(profile.daysPerWeek, 5)
+        XCTAssertEqual(profile.equipment, [.band])
+        XCTAssertEqual(profile.level, UserProfile().level)
+    }
+
+    /// Eine Sicherung aus der ersten Fassung muss für immer lesbar bleiben.
+    /// Neu schreiben (nur bewusst): TONUS_WRITE_FIXTURE=1 swift test --filter FormatOne
+    func testFormatOneStaysReadable() throws {
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/sicherung-v1.json")
+        if ProcessInfo.processInfo.environment["TONUS_WRITE_FIXTURE"] == "1" {
+            let store = try DocumentStore(path: ":memory:"), profile = makeProfile()
+            try store.save(profile); try store.save(AppSettings())
+            var plan = PlanGenerator(library: library, settings: AppSettings()).makePlan(PlanRequest(profile: profile, seed: 1))
+            plan.isActive = true
+            try store.save(plan)
+            try store.save(makeWorkout(2, [("bench_press_barbell", [(60, 10, 2), (60, 9, 1)]), ("push_up", [(nil, 15, 3)])]))
+            let oats = catalog.food(code: "F110100")!
+            try store.save(DiaryEntry(day: .today(), mealID: "breakfast", food: oats, amount: 150, portionLabel: "1 Stück", portionCount: 1, amountLow: 100, amountHigh: 200))
+            try store.save(WaterEntry(day: .today(), milliliters: 250))
+            try store.save(CustomFood(name: "Eigenes", per100: NutrientProfile([.kcal: 100, .protein: 5])))
+            try store.save(Recipe(name: "Rezept", servings: 2, ingredients: [RecipeIngredient(food: oats, amount: 300)]))
+            try store.save(MealTemplate(name: "Vorlage", items: [RecipeIngredient(food: oats, amount: 100)]))
+            try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try Backup.encode(store.records()).write(to: file)
+        }
+        let store = try DocumentStore(path: ":memory:")
+        XCTAssertEqual(try store.merge(Backup.decode(Data(contentsOf: file))), 9)
+        XCTAssertEqual(try store.load(UserProfile.self).ageBand, .adult)
+        let plan = try XCTUnwrap(store.all(TrainingPlan.self).first)
+        XCTAssertFalse(plan.sessions.isEmpty)
+        XCTAssertTrue(plan.sessions.flatMap(\.exercises).allSatisfy { library[$0.exerciseID] != nil }, "Übungen dürfen nicht verschwinden")
+        XCTAssertEqual(try store.all(WorkoutLog.self).first?.workSetCount, 3)
+        XCTAssertEqual(try store.all(DiaryEntry.self).first?.amountHigh, 200)
+        XCTAssertEqual(try store.all(WaterEntry.self).count, 1)
+        XCTAssertEqual(try store.all(CustomFood.self).count, 1)
+        XCTAssertEqual(try store.all(Recipe.self).first?.ingredients.count, 1)
+        XCTAssertEqual(try store.all(MealTemplate.self).count, 1)
+    }
+
     func testCSVEscapesAndUsesGermanNumbers() throws {
         var log = makeWorkout(1, [("bench_press_barbell", [(62.5, 8, 2)])])
         log.title = "Push; schwer"

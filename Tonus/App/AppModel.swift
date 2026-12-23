@@ -59,9 +59,9 @@ final class AppModel {
     /// Liest alles neu ein, z. B. nach Wiederherstellung oder Abgleich.
     func reload() {
         attempt {
-            profile = try store.fetch(UserProfile.self, id: "me") ?? UserProfile()
-            settings = try store.fetch(AppSettings.self, id: "app") ?? AppSettings()
-            local = try store.fetch(LocalState.self, id: "device") ?? LocalState()
+            profile = try store.load(UserProfile.self)
+            settings = try store.load(AppSettings.self)
+            local = try store.load(LocalState.self)
             plans = try store.all(TrainingPlan.self)
             let all = try store.all(WorkoutLog.self)
             workouts = all.filter(\.isFinished).sorted { $0.startedAt < $1.startedAt }
