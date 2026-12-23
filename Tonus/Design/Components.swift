@@ -338,7 +338,7 @@ struct NumberField: View {
             .multilineTextAlignment(alignment)
             .focused($focused)
             .onAppear { text = render(value) }
-            .onChange(of: value) { _, new in if !focused { text = render(new) } }
+            .onChange(of: value) { _, new in if !focused || (new != nil && Self.parse(text) != new) { text = render(new) } }
             .onChange(of: text) { _, new in if focused { value = Self.parse(new) } }
             .onChange(of: focused) { _, now in if !now { text = render(value) } }
     }

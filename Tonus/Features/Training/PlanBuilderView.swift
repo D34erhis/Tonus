@@ -12,7 +12,7 @@ struct PlanBuilderView: View {
     @State private var isLoaded = false
     @State private var showsMuscles = false
     @State private var showsEquipment = false
-    @State private var proposal: TrainingPlan?
+    @State private var path = NavigationPath()
 
     init(muscles: Set<Muscle> = []) {
         _muscles = State(initialValue: muscles)
@@ -22,7 +22,7 @@ struct PlanBuilderView: View {
     private var isValid: Bool { split != .custom || !muscles.isEmpty }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.block) {
                     Text("Dein Wochenplan").font(.screenTitle)
@@ -43,7 +43,7 @@ struct PlanBuilderView: View {
                 if !isValid { Text("Wähle zuerst die Muskeln aus.").font(.footnote).foregroundStyle(Palette.inkSecondary) }
                 Button("Plan erstellen") { create() }.buttonStyle(.primary).disabled(!isValid).accessibilityIdentifier("plan.create")
             }
-            .navigationDestination(item: $proposal) { plan in
+            .navigationDestination(for: TrainingPlan.self) { plan in
                 PlanProposalView(plan: plan, request: PlanRequest(profile: profile, split: split, muscles: muscles, seed: plan.seed ?? 1), done: { dismiss() })
             }
             .navigationDestination(for: Route.self) { RouteView(route: $0) }
@@ -109,7 +109,7 @@ struct PlanBuilderView: View {
             $0.minutesPerSession = profile.minutesPerSession
             $0.equipment = profile.equipment
         }
-        proposal = app.generator.makePlan(PlanRequest(profile: profile, split: split, muscles: muscles, seed: UInt64.random(in: 1 ... 100_000)))
+        path.append(app.generator.makePlan(PlanRequest(profile: profile, split: split, muscles: muscles, seed: UInt64.random(in: 1 ... 100_000))))
     }
 }
 
@@ -205,7 +205,7 @@ struct EquipmentPicker: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            HStack(spacing: 8) {
+            FlowLayout(spacing: 8) {
                 Chip(title: String(localized: "Fitnessstudio"), isOn: equipment == Equipment.gym) { equipment = Equipment.gym }
                 Chip(title: String(localized: "Zuhause"), isOn: equipment == Equipment.homeBasics) { equipment = Equipment.homeBasics }
                 Chip(title: String(localized: "Ohne Geräte"), isOn: equipment.isEmpty) { equipment = [] }

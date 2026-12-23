@@ -13,6 +13,8 @@ final class AppLock {
     @ObservationIgnored private var window: UIWindow?
     @ObservationIgnored private var isLocked = true
     @ObservationIgnored private var isAuthenticating = false
+    /// Fragt nach dem Öffnen nur einmal von selbst. Nach einem Abbruch entscheidet der Knopf.
+    @ObservationIgnored private var asksByItself = true
 
     static var isAvailable: Bool { LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: nil) }
 
@@ -31,15 +33,21 @@ final class AppLock {
         switch phase {
         case .background:
             isLocked = true
+            asksByItself = true
             show(scheme)
         case .inactive: if !isAuthenticating { show(scheme) }
-        case .active: if isLocked { show(scheme); unlock() } else { hide() }
+        case .active:
+            guard isLocked else { hide(); return }
+            show(scheme)
+            if asksByItself { asksByItself = false; unlock() }
         @unknown default: break
         }
     }
 
     private func unlock() {
         guard !isAuthenticating else { return }
+        // Ohne Gerätecode gibt es nichts mehr zu prüfen, sonst bliebe die App für immer gesperrt.
+        guard Self.isAvailable else { isLocked = false; hide(); return }
         isAuthenticating = true
         Task {
             let success = await Self.authenticate(String(localized: "Entsperrt deine Trainings- und Ernährungsdaten."))

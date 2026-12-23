@@ -17,6 +17,7 @@ struct ExerciseEditor: View {
     @State private var notes: String
     @State private var choosesSecondary = false
     @State private var side = BodySide.front
+    @State private var showsList = false
 
     init(exercise: Exercise?) {
         original = exercise
@@ -46,6 +47,7 @@ struct ExerciseEditor: View {
                     Picker("Ansicht", selection: $side) { ForEach(BodySide.allCases) { Text($0.title).tag($0) } }.pickerStyle(.segmented)
                     BodyMapPicker(selection: choosesSecondary ? $secondary : $primary, side: side).frame(height: 380).frame(maxWidth: .infinity)
                     Text(selectionText).font(.footnote).foregroundStyle(Palette.inkSecondary)
+                    Button("Als Liste auswählen", systemImage: "checklist") { showsList = true }.foregroundStyle(Palette.ink)
                 } header: { Text("Muskeln") }
                     .listRowBackground(Palette.surface)
                     .listRowSeparator(.hidden)
@@ -68,6 +70,7 @@ struct ExerciseEditor: View {
             }
             .scrollContentBackground(.hidden)
             .page()
+            .sheet(isPresented: $showsList) { MuscleListSheet(selection: choosesSecondary ? $secondary : $primary) }
             .navigationTitle(original == nil ? "Eigene Übung" : "Übung bearbeiten")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

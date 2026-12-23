@@ -47,6 +47,20 @@ public struct TrainingRules: Sendable {
     public var accessorySets: Int { band.isMinor || profile.level == .beginner ? 2 : 3 }
     public var maxSetsPerExercise: Int { band.isMinor ? 3 : (profile.level == .advanced ? 5 : 4) }
 
+    /// Unter 18 gelten die Leitplanken auch für selbst bearbeitete, ältere oder abgeglichene Pläne:
+    /// keine Maximalversuche, keine Sätze bis zum Versagen.
+    public func limited(_ planned: PlannedExercise, for exercise: Exercise) -> PlannedExercise {
+        guard band.isMinor else { return planned }
+        var result = planned
+        result.sets = min(result.sets, maxSetsPerExercise)
+        if exercise.tracking == .weightReps {
+            result.low = max(result.low, minReps)
+            result.high = max(result.high, result.low)
+        }
+        if exercise.tracking.usesReps { result.reserve = max(result.reserve, reserve) }
+        return result
+    }
+
     /// Größte sinnvolle Steigerung des Arbeitsgewichts auf einmal.
     public var maxLoadIncrease: Double { band.isMinor ? 0.05 : 0.08 }
 

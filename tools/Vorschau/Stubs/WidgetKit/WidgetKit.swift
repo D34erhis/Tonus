@@ -7,7 +7,7 @@ extension Never: Widget { public init() { fatalError() } }
 @resultBuilder public enum WidgetBundleBuilder { public static func buildBlock<W: Widget>(_ w: W) -> W { w } }
 @MainActor @preconcurrency public protocol WidgetBundle { associatedtype Body: Widget; @WidgetBundleBuilder var body: Body { get }; init() }
 extension WidgetBundle { public static func main() {} }
-public struct ActivityViewContext<Attributes: ActivityAttributes> { public let state: Attributes.ContentState; public let attributes: Attributes }
+public struct ActivityViewContext<Attributes: ActivityAttributes> { public let state: Attributes.ContentState; public let attributes: Attributes; public var isStale: Bool { false } }
 public struct DynamicIslandExpandedRegionPosition: Sendable { public static let leading = DynamicIslandExpandedRegionPosition(), trailing = DynamicIslandExpandedRegionPosition(), center = DynamicIslandExpandedRegionPosition(), bottom = DynamicIslandExpandedRegionPosition() }
 public struct DynamicIslandExpandedRegion<Content: View> { public init(_ position: DynamicIslandExpandedRegionPosition, priority: Double = 0, @ViewBuilder content: () -> Content) {} }
 public struct DynamicIslandExpandedContent<T> {}

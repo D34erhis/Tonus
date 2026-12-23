@@ -35,10 +35,7 @@ struct TodayView: View {
             .page()
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Route.self) { RouteView(route: $0) }
-            .refreshable {
-                app.refresh()
-                await app.syncNow(silently: true)
-            }
+            .refreshable { await app.refreshAll() }
             .sheet(isPresented: $showsSettings) { SettingsView() }
             .sheet(isPresented: $showsArrange) { DashboardEditor() }
             .sheet(isPresented: $showsBuilder) { PlanBuilderView() }

@@ -11,6 +11,11 @@ enum NotificationService {
         (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
+    /// Noch nie gefragt: Dann erklärt die App erst den Zweck, bevor iOS fragt.
+    static func wasNeverAsked() async -> Bool {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .notDetermined
+    }
+
     static func isDenied() async -> Bool {
         await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied
     }

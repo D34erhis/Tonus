@@ -37,7 +37,7 @@ struct BodyDataForm: View {
         HStack(spacing: 8) {
             Text(title)
             Spacer(minLength: 16)
-            content().foregroundStyle(Palette.ink).font(.system(.body, weight: .semibold))
+            content().foregroundStyle(Palette.ink).font(.system(.body, weight: .semibold)).accessibilityLabel(title)
             if let unit { Text(unit).foregroundStyle(Palette.inkSecondary) }
         }
         .frame(minHeight: 52)
@@ -155,6 +155,6 @@ struct LimitationsForm: View {
                 Button("Übung ausschließen", systemImage: "plus") { showsPicker = true }.buttonStyle(.secondaryCompact).padding(.top, 4)
             }
         }
-        .sheet(isPresented: $showsPicker) { ExercisePicker(title: "Übung ausschließen") { profile.avoidedExercises.insert($0.id) } }
+        .sheet(isPresented: $showsPicker) { ExercisePicker(title: "Übung ausschließen", equipment: profile.equipment) { profile.avoidedExercises.insert($0.id) } }
     }
 }

@@ -122,13 +122,20 @@ struct DataSettingsView: View {
             let hasAccess = url.startAccessingSecurityScopedResource()
             defer { if hasAccess { url.stopAccessingSecurityScopedResource() } }
             let data = try Data(contentsOf: url)
-            if BackupCrypto.isEncrypted(data) { encrypted = data } else { restore(data, password: nil) }
+            guard BackupCrypto.isEncrypted(data) else { return restore(data, password: nil) }
+            // Erst nach der Passwortfrage geht es weiter; vorher muss sich die Dateiauswahl schließen.
+            Task {
+                try? await Task.sleep(for: .milliseconds(600))
+                encrypted = data
+            }
         }
     }
 
     private func restore(_ data: Data, password: String?) {
         app.attempt {
             let changes = try app.restore(data, password: password)
+            // Eine übernommene Erinnerung braucht auf diesem iPhone erst die Erlaubnis.
+            if app.settings.reminderMinute != nil { Task { _ = await NotificationService.requestPermission() } }
             app.show(changes == 0 ? String(localized: "Alles war schon vorhanden") : changes == 1 ? String(localized: "1 Eintrag wiederhergestellt") : String(localized: "\(changes) Einträge wiederhergestellt"))
         }
     }

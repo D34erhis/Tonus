@@ -71,6 +71,53 @@ final class WorkoutFlowTests: XCTestCase {
         XCTAssertTrue(workout.isComplete)
     }
 
+    func testSwapInsidePairKeepsAlternating() async throws {
+        let app = try makeModel()
+        app.prepareForTests()
+        let some = app.library.all.filter { $0.tracking == .bodyweightReps }
+        let exercises = some.prefix(2).map { PlannedExercise(exerciseID: $0.id, sets: 3, low: 8, high: 10, rest: 60, superset: 1) }
+        app.start(PlannedSession(name: "Wechsel", focus: [], exercises: Array(exercises), minutes: 10), planID: nil)
+        let workout = try XCTUnwrap(app.active)
+        workout.complete(try XCTUnwrap(workout.openSet).id)
+        workout.complete(try XCTUnwrap(workout.openSet).id)
+        workout.endRest()
+        XCTAssertEqual(workout.index, 0)
+        workout.swap(to: some[5])
+        XCTAssertEqual(workout.currentExercise?.id, some[5].id)
+        let partner = try XCTUnwrap(workout.partnerIndex)
+        XCTAssertEqual(workout.log.exercises[partner].exerciseID, some[1].id, "Das Paar läuft mit der neuen Übung weiter")
+    }
+
+    func testPlannedWeightStaysWhenAthleteInsists() async throws {
+        let app = try makeModel()
+        app.prepareForTests()
+        let session = try XCTUnwrap(app.nextSession)
+        app.start(session, planID: app.activePlan?.id)
+        app.active?.goToNext()
+        for _ in session.exercises { app.active?.finishCurrentExercise(); app.active?.goToNext() }
+        let log = try XCTUnwrap(app.active).finished(effort: 6, note: nil, end: Date())
+        app.finish(log)
+        let tired = ReadinessCheck(energy: 1, sleep: 1, freshness: 2)
+        func weight(_ adapts: Bool) -> Double {
+            app.start(session, planID: nil, readiness: tired, adaptsLoad: adapts)
+            let result = app.active!.log.exercises.flatMap(\.sets).filter { $0.kind == .work }.compactMap(\.weight).reduce(0, +)
+            app.discard(app.active!.log)
+            return result
+        }
+        let reduced = weight(true), planned = weight(false)
+        XCTAssertGreaterThan(planned, reduced)
+    }
+
+    func testDeletedOwnExerciseDoesNotLeaveAnEmptyPage() async throws {
+        let app = try makeModel()
+        app.prepareForTests()
+        let real = try XCTUnwrap(app.library.all.first { $0.isLoaded })
+        let exercises = [PlannedExercise(exerciseID: "custom_weg", sets: 3, low: 8, high: 12, rest: 60), PlannedExercise(exerciseID: real.id, sets: 3, low: 8, high: 12, rest: 60)]
+        app.start(PlannedSession(name: "Rest", focus: [], exercises: exercises, minutes: 20), planID: nil)
+        XCTAssertEqual(app.active?.log.exercises.map(\.exerciseID), [real.id])
+        XCTAssertNotNil(app.active?.currentExercise)
+    }
+
     func testSwapKeepsFinishedSetsAndTeachesPreference() async throws {
         let app = try makeModel()
         app.prepareForTests()

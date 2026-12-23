@@ -190,6 +190,23 @@ final class CoachModelTests: XCTestCase {
         XCTAssertEqual(PlateCalculator.perSide(total: 61, bar: 20, available: AppSettings().plates).rest, 1, accuracy: 0.001)
     }
 
+    /// Auch selbst bearbeitete Pläne bleiben unter 18 ohne Maximalversuche.
+    func testMinorsLimitsApplyToEditedPlans() {
+        let bench = library["bench_press_barbell"]!, plank = library.all.first { $0.tracking == .duration }!
+        let extreme = PlannedExercise(exerciseID: bench.id, sets: 10, low: 1, high: 2, rest: 60, reserve: 0)
+        for age in [12, 15, 17] {
+            let rules = TrainingRules(makeProfile(age: age, level: .advanced))
+            let limited = rules.limited(extreme, for: bench)
+            XCTAssertLessThanOrEqual(limited.sets, 3)
+            XCTAssertGreaterThanOrEqual(limited.low, 8)
+            XCTAssertGreaterThanOrEqual(limited.high, limited.low)
+            XCTAssertGreaterThanOrEqual(limited.reserve, 3)
+            XCTAssertEqual(rules.limited(limited, for: bench), limited)
+        }
+        XCTAssertEqual(TrainingRules(makeProfile(age: 17)).limited(PlannedExercise(exerciseID: plank.id, sets: 2, low: 5, high: 10, rest: 30), for: plank).low, 5, "Haltezeiten sind keine Wiederholungen")
+        XCTAssertEqual(TrainingRules(makeProfile(age: 30)).limited(extreme, for: bench), extreme)
+    }
+
     func testReadiness() {
         let model = CoachModel(workouts: [], library: library, profile: makeProfile())
         XCTAssertEqual(model.readiness(check: nil, sleepHours: nil, focus: []).level, .normal)

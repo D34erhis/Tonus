@@ -24,8 +24,9 @@ struct OnboardingView: View {
             .scrollDismissesKeyboard(.interactively)
             .transition(reduceMotion ? .opacity : .asymmetric(insertion: .move(edge: isForward ? .trailing : .leading), removal: .move(edge: isForward ? .leading : .trailing)))
         }
-        .page()
+        // Erst beschneiden, dann den Hintergrund legen, sonst fehlt er hinter der Statusleiste.
         .clipped()
+        .page()
         .bottomBar { buttons }
         .onAppear { profile = app.profile }
     }

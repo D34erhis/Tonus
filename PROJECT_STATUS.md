@@ -14,10 +14,11 @@ hochgeladen werden darf (öffentlich, weil Mac-Läufer dort kostenlos sind).
 
 | Was | Wie geprüft | Ergebnis |
 |---|---|---|
-| Kern: Coach, Pläne, Ernährung, Suche, Statistik, Speicher, Sicherung, Abgleich | `swift test` in `Packages/TonusCore`, Linux, Swift 6.2.4 | 56 Tests, 0 Fehler |
-| App-Schicht: Training mitschreiben, Tagebuch, Vorschläge, Löschen, Wiederherstellen | `swift test` in `tools/Vorschau`, Apple-Bibliotheken nachgebildet | 18 Tests, 0 Fehler |
+| Kern: Coach, Pläne, Ernährung, Suche, Statistik, Speicher, Sicherung, Abgleich | `swift test` in `Packages/TonusCore`, Linux, Swift 6.2.4 | 57 Tests, 0 Fehler |
+| App-Schicht: Training mitschreiben, Tagebuch, Vorschläge, Löschen, Wiederherstellen | `swift test` in `tools/Vorschau`, Apple-Bibliotheken nachgebildet | 21 Tests, 0 Fehler |
 | Syntax und Typen aller App- und Widget-Dateien | Übersetzt gegen selbst geschriebene Signaturen | keine Fehler, **ersetzt Xcode nicht** |
-| Aussehen aller 36 Bildschirme, hell und dunkel | mit eigener Nachbildung gezeichnet und durchgesehen | in Ordnung, **keine echten Screenshots** |
+| Zwei unabhängige Durchsichten des gesamten App-Codes gegen Apples Dokumentation | gelesen, nicht gebaut | kein Baufehler gefunden, rund 20 Fehler im Ablauf gefunden und behoben |
+| Aussehen aller 37 Bildschirme, hell und dunkel | mit eigener Nachbildung gezeichnet und durchgesehen | in Ordnung, **keine echten Screenshots** |
 | Rechenzeit | Messung unter Linux (Release): Übungsfigur 0,1 ms je Bild, Lebensmittelsuche 12 bis 46 ms, Datenbank öffnen 70 ms | reicht rechnerisch für 60 Bilder pro Sekunde, **auf dem iPhone nicht gemessen** |
 | Projektdatei | mit einem Parser gelesen, alle Verweise vorhanden | in Ordnung, nie in Xcode geöffnet |
 | Bau mit Xcode, Simulator, Oberflächentests (7), Tests für Verschlüsselung und Bildbegriffe | – | **noch nicht gelaufen** |

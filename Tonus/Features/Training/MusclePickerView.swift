@@ -70,7 +70,7 @@ struct MuscleSelector: View {
         .frame(height: height)
         .frame(maxWidth: .infinity)
         .contentShape(.rect)
-        .gesture(DragGesture(minimumDistance: 24).onEnded { value in
+        .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { value in
             guard abs(value.translation.width) > 50, abs(value.translation.width) > abs(value.translation.height) else { return }
             flip()
         })
@@ -212,7 +212,6 @@ struct MuscleListSheet: View {
 /// Bildschirm: Muskeln wählen und daraus eine Einheit oder einen Wochenplan machen.
 struct MusclePickerView: View {
     @State private var selection: Set<Muscle>
-    @State private var request: SessionRequest?
     @State private var showsPlan = false
 
     init(selection: Set<Muscle> = []) { _selection = State(initialValue: selection) }
@@ -235,12 +234,11 @@ struct MusclePickerView: View {
             if !selection.isEmpty { ToolbarItem(placement: .topBarTrailing) { Button("Leeren") { withAnimation(.snappy) { selection = [] } } } }
         }
         .bottomBar {
-            Button(selection.isEmpty ? "Ganzkörper für heute" : "Einheit für heute") { request = SessionRequest(muscles: selection) }
+            NavigationLink(selection.isEmpty ? "Ganzkörper für heute" : "Einheit für heute", value: Route.proposal(SessionRequest(muscles: selection)))
                 .buttonStyle(.primary)
                 .accessibilityIdentifier("muscles.session")
             Button(selection.isEmpty ? "Wochenplan erstellen" : "Wochenplan daraus erstellen") { showsPlan = true }.buttonStyle(.secondary)
         }
-        .navigationDestination(item: $request) { SessionProposalView(request: $0) }
         .sheet(isPresented: $showsPlan) { PlanBuilderView(muscles: selection) }
     }
 }

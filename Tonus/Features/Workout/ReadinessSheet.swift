@@ -9,6 +9,8 @@ struct ReadinessSheet: View {
     let planID: UUID?
 
     @State private var check = ReadinessCheck()
+    /// Fertige Einheit. Sie startet erst, wenn dieses Blatt geschlossen ist, sonst verschluckt iOS das Trainingsfenster.
+    @State private var ready: (session: PlannedSession, adaptsLoad: Bool)?
 
     private var readiness: Readiness { app.readiness(check, focus: session.focus) }
     private var suggestsLighter: Bool { readiness.level <= .reduced }
@@ -46,6 +48,7 @@ struct ReadinessSheet: View {
             }
         }
         .presentationDetents([.large])
+        .onDisappear { if let ready { app.start(ready.session, planID: planID, readiness: check, adaptsLoad: ready.adaptsLoad) } }
     }
 
     /// Die gemessene Dauer fließt zusätzlich in die Einschätzung ein, dein Eindruck zählt genauso.
@@ -65,8 +68,8 @@ struct ReadinessSheet: View {
             PlanAdvisor.shorten(&adjusted, by: 0.3)
             for i in adjusted.exercises.indices { adjusted.exercises[i].reserve += 1 }
         }
+        ready = (adjusted, lighter)
         dismiss()
-        app.start(adjusted, planID: planID, readiness: check)
     }
 }
 

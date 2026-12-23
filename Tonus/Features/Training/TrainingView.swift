@@ -23,9 +23,8 @@ struct TrainingView: View {
             .page()
             .navigationTitle("Training")
             .navigationDestination(for: Route.self) { RouteView(route: $0) }
-            .navigationDestination(for: SessionRequest.self) { SessionProposalView(request: $0) }
             .sheet(isPresented: $showsBuilder) { PlanBuilderView() }
-            .sheet(isPresented: $showsWish) { WishSheet { path.append($0) } }
+            .sheet(isPresented: $showsWish) { WishSheet { path.append(Route.proposal($0)) } }
         }
     }
 

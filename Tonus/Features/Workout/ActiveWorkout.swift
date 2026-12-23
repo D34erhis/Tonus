@@ -28,13 +28,15 @@ final class ActiveWorkout {
     @ObservationIgnored private let activity = WorkoutActivityController()
     @ObservationIgnored private var restTask: Task<Void, Never>?
 
-    init(session: PlannedSession, planID: UUID?, readiness: ReadinessCheck?, app: AppModel) {
+    /// `adaptsLoad` ist aus, wenn trotz schwacher Tagesform wie geplant trainiert werden soll.
+    init(session: PlannedSession, planID: UUID?, readiness: ReadinessCheck?, adaptsLoad: Bool = true, app: AppModel) {
         self.app = app
         warmup = session.warmup
         index = session.warmup.isEmpty ? 0 : -1
         log = WorkoutLog(title: session.name, planID: planID, plannedSessionID: planID == nil ? nil : session.id, readiness: readiness)
-        let level = readiness.map { app.readiness($0, focus: session.focus).level } ?? .normal
-        log.exercises = session.exercises.map { prepare($0, readiness: level) }
+        let level = adaptsLoad ? readiness.map { app.readiness($0, focus: session.focus).level } ?? .normal : .normal
+        // Inzwischen gelöschte eigene Übungen fallen weg.
+        log.exercises = session.exercises.filter { app.library[$0.exerciseID] != nil }.map { prepare($0, readiness: level) }
         activity.start(title: log.title, startedAt: log.startedAt, state: activityState)
     }
 
@@ -49,6 +51,7 @@ final class ActiveWorkout {
 
     private func prepare(_ planned: PlannedExercise, readiness: ReadinessLevel = .normal, swappedFrom: String? = nil) -> LoggedExercise {
         guard let exercise = app.library[planned.exerciseID] else { return LoggedExercise(exerciseID: planned.exerciseID, target: planned) }
+        let planned = TrainingRules(app.profile).limited(planned, for: exercise)
         let advice = app.advisor.advice(for: exercise, target: planned, state: app.coach.exercises[exercise.id], readiness: readiness)
         var target = planned
         target.low = advice.low
@@ -130,11 +133,13 @@ final class ActiveWorkout {
             updateActivity()
             return
         }
+        // Nach der zweiten Übung des Paars geht es bei der ersten weiter. Erst wechseln, dann pausieren,
+        // damit die Mitteilung den richtigen Satz nennt. Aufwärmsätze lösen keinen Wechsel aus.
+        if set?.kind == .work, let partner = partnerIndex, log.exercises[partner].sets.contains(where: { !$0.isDone }), log.exercises[partner].workSets.count <= current.workSets.count { index = partner }
         if app.settings.autoRest, !isLast {
             let seconds = set?.kind == .warmup ? 45 : (current.target?.rest ?? exercise.rest)
             if seconds > 0 { startRest(seconds: seconds) }
         }
-        if let partner = partnerIndex, log.exercises[partner].sets.contains(where: { !$0.isDone }), log.exercises[partner].workSets.count <= current.workSets.count { index = partner }
         updateActivity()
     }
 
@@ -193,6 +198,8 @@ final class ActiveWorkout {
                 log.exercises[index] = replacement
             } else {
                 log.exercises[index].sets = done
+                // Das Paar läuft mit der neuen Übung weiter.
+                log.exercises[index].target?.superset = nil
                 log.exercises.insert(replacement, at: index + 1)
             }
         }

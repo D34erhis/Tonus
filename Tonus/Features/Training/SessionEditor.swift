@@ -61,6 +61,8 @@ struct SessionEditor: View {
         var plan = plan
         var session = session
         session.name = session.name.trimmingCharacters(in: .whitespaces).isEmpty ? String(localized: "Einheit") : session.name
+        let rules = TrainingRules(app.profile)
+        session.exercises = session.exercises.map { planned in app.library[planned.exerciseID].map { rules.limited(planned, for: $0) } ?? planned }
         session.minutes = app.generator.minutes(of: session, profile: app.profile)
         session.focus = Muscle.allCases.filter(Set(session.exercises.compactMap { app.library[$0.exerciseID] }.flatMap(\.primary)).contains)
         if let i = plan.sessions.firstIndex(where: { $0.id == session.id }) { plan.sessions[i] = session }
@@ -70,6 +72,7 @@ struct SessionEditor: View {
 }
 
 private struct PlannedExerciseEditor: View {
+    @Environment(AppModel.self) private var app
     @Binding var planned: PlannedExercise
     let exercise: Exercise?
 
@@ -84,10 +87,13 @@ private struct PlannedExerciseEditor: View {
     private var step: Int { exercise?.tracking.usesTime == true && exercise?.tracking != .minutes ? 5 : 1 }
 
     var body: some View {
-        Stepper(Count.sets(planned.sets), value: $planned.sets, in: 1 ... 10)
-        Stepper("Ab \(planned.low) \(unit)", value: Binding(get: { planned.low }, set: { planned.low = $0; planned.high = max(planned.high, $0) }), in: 1 ... 300, step: step)
-        Stepper("Bis \(planned.high) \(unit)", value: Binding(get: { planned.high }, set: { planned.high = $0; planned.low = min(planned.low, $0) }), in: 1 ... 300, step: step)
+        // Kleinste und größte erlaubte Werte; unter 18 enger als sonst.
+        let widest = PlannedExercise(exerciseID: planned.exerciseID, sets: 10, low: 1, high: 1, rest: 0, reserve: 0)
+        let limit = exercise.map { TrainingRules(app.profile).limited(widest, for: $0) } ?? widest
+        Stepper(Count.sets(planned.sets), value: $planned.sets, in: 1 ... limit.sets)
+        Stepper("Ab \(planned.low) \(unit)", value: Binding(get: { planned.low }, set: { planned.low = $0; planned.high = max(planned.high, $0) }), in: limit.low ... 300, step: step)
+        Stepper("Bis \(planned.high) \(unit)", value: Binding(get: { planned.high }, set: { planned.high = $0; planned.low = min(planned.low, $0) }), in: limit.low ... 300, step: step)
         Stepper("Pause \(Fmt.seconds(planned.rest))", value: $planned.rest, in: 0 ... 300, step: 15)
-        if exercise?.tracking.usesReps == true { Stepper("\(planned.reserve) in Reserve", value: $planned.reserve, in: 0 ... 5) }
+        if exercise?.tracking.usesReps == true { Stepper("\(planned.reserve) in Reserve", value: $planned.reserve, in: limit.reserve ... 5) }
     }
 }

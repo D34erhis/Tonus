@@ -84,9 +84,13 @@ struct FoodBrowser: View {
             }
         }
         .task(id: text) { await search() }
-        .fullScreenCover(item: $cover) { cover in
+        // Das Formular folgt erst, wenn der Scanner ganz geschlossen ist. Zwei Fenster zugleich verschluckt iOS.
+        .fullScreenCover(item: $cover, onDismiss: {
+            if let code = scannedForOwn { ownBarcode = ScannedCode(value: code) }
+            scannedForOwn = nil
+        }) { cover in
             switch cover {
-            case .barcode: BarcodeScanView { open($0) } createOwn: { barcode in createOwn(barcode) }
+            case .barcode: BarcodeScanView { open($0) } createOwn: { scannedForOwn = $0 }
             case .photo: PhotoMealView { photo?($0) }
             case .label: LabelScanView { open($0.item) }
             case .custom: CustomFoodEditor(food: CustomFood(name: text)) { open($0.item) }
@@ -98,8 +102,7 @@ struct FoodBrowser: View {
 
     private struct ScannedCode: Identifiable { let value: String; var id: String { value } }
     @State private var ownBarcode: ScannedCode?
-
-    private func createOwn(_ barcode: String) { ownBarcode = ScannedCode(value: barcode) }
+    @State private var scannedForOwn: String?
 
     private func open(_ food: FoodItem) { path.append(food) }
 

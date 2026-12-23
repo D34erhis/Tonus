@@ -114,6 +114,7 @@ struct ValueStepper: View {
                     .minimumScaleFactor(0.5)
                     .frame(maxWidth: .infinity)
                     .contentTransition(.numericText())
+                    .accessibilityLabel(title)
                 button("plus", 1)
             }
             Text(title).font(.footnote).foregroundStyle(Palette.inkSecondary).lineLimit(1).minimumScaleFactor(0.8)
@@ -123,6 +124,7 @@ struct ValueStepper: View {
         .frame(maxWidth: .infinity)
         .background(Palette.control.opacity(0.6), in: .rect(cornerRadius: 18, style: .continuous))
         .accessibilityElement(children: .contain)
+        .accessibilityLabel(title)
     }
 
     private func button(_ symbol: String, _ direction: Double) -> some View {

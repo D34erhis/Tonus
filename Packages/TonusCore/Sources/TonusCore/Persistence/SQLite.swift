@@ -5,10 +5,11 @@ import SQLite3
 import CSQLite
 #endif
 
-public struct SQLiteError: Error, CustomStringConvertible, Sendable {
+public struct SQLiteError: LocalizedError, CustomStringConvertible, Sendable {
     public let code: Int32
     public let message: String
     public var description: String { "SQLite \(code): \(message)" }
+    public var errorDescription: String? { message }
 }
 
 private let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)

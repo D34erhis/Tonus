@@ -9,6 +9,9 @@ struct WorkoutView: View {
     @State private var showsList = false
     @State private var showsSummary = false
     @State private var confirmsFinish = false
+    @State private var asksNotifications = false
+    /// „Training beenden“ in der Liste: Der Dialog kann erst erscheinen, wenn das Blatt ganz geschlossen ist.
+    @State private var finishesAfterList = false
 
     var body: some View {
         NavigationStack {
@@ -33,7 +36,13 @@ struct WorkoutView: View {
             .toolbarBackground(Palette.background, for: .navigationBar)
             .navigationDestination(isPresented: $showsSummary) { WorkoutSummaryView(workout: workout) }
         }
-        .sheet(isPresented: $showsList) { WorkoutListSheet(workout: workout, finish: requestFinish) }
+        .sheet(isPresented: $showsList, onDismiss: {
+            guard finishesAfterList else { return }
+            finishesAfterList = false
+            requestFinish()
+        }) {
+            WorkoutListSheet(workout: workout) { finishesAfterList = true; showsList = false }
+        }
         .confirmationDialog("Training beenden?", isPresented: $confirmsFinish, titleVisibility: .visible) {
             if workout.doneSets > 0 { Button("Beenden und auswerten") { showsSummary = true } }
             Button("Training verwerfen", role: .destructive) { discard() }
@@ -41,6 +50,13 @@ struct WorkoutView: View {
         } message: {
             Text(workout.doneSets > 0 ? "Noch offen: \(Count.sets(workout.totalSets - workout.doneSets)). Erledigte Sätze zählen, offene nicht." : "Du hast noch keinen Satz abgeschlossen.")
         }
+        .alert("Ende der Pause melden?", isPresented: $asksNotifications) {
+            Button("Ja") { Task { _ = await NotificationService.requestPermission() } }
+            Button("Nein", role: .cancel) { app.updateSettings { $0.restSound = false } }
+        } message: {
+            Text("Dann meldet sich Tonus auch bei gesperrtem iPhone, wenn es weitergeht. iOS fragt dich danach nach der Erlaubnis für Mitteilungen.")
+        }
+        .task { await offerRestNotification() }
         .onAppear { updateIdleTimer(true) }
         .onDisappear { updateIdleTimer(false) }
     }
@@ -55,7 +71,9 @@ struct WorkoutView: View {
             Text(workout.log.startedAt, style: .timer)
                 .font(.figureSmall.monospacedDigit())
                 .frame(minWidth: 90)
+                .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Trainingsdauer")
+                .accessibilityValue(Text(workout.log.startedAt, style: .timer))
         }
         ToolbarItem(placement: .topBarTrailing) {
             Button { showsList = true } label: { Image(systemName: "list.bullet") }
@@ -64,8 +82,15 @@ struct WorkoutView: View {
         }
     }
 
+    private func offerRestNotification() async {
+        #if DEBUG
+        if DebugSeed.isUITest { return }
+        #endif
+        guard app.settings.autoRest, app.settings.restSound, await NotificationService.wasNeverAsked() else { return }
+        asksNotifications = true
+    }
+
     private func requestFinish() {
-        showsList = false
         if workout.isComplete { showsSummary = true } else { confirmsFinish = true }
     }
 

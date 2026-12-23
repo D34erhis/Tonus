@@ -35,6 +35,7 @@ private struct LaunchFailureView: View {
     let message: String
     let database: URL?
     let retry: () -> Void
+    @Environment(\.scenePhase) private var phase
     @State private var confirmsReset = false
 
     var body: some View {
@@ -52,6 +53,8 @@ private struct LaunchFailureView: View {
         }
         .padding(Space.page)
         .page()
+        // Startet iOS die App im Hintergrund bei gesperrtem iPhone, ist die Datenbank noch verschlüsselt.
+        .onChange(of: phase, initial: true) { _, new in if new == .active { retry() } }
         .confirmationDialog("Alle Daten auf diesem iPhone löschen?", isPresented: $confirmsReset, titleVisibility: .visible) {
             Button("Löschen und neu beginnen", role: .destructive) {
                 if let database { for suffix in ["", "-wal", "-shm"] { try? FileManager.default.removeItem(atPath: database.path + suffix) } }

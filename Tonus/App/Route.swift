@@ -8,6 +8,8 @@ enum Route: Hashable {
     case exerciseProgress(String)
     /// Muskelauswahl, auf Wunsch schon vorbelegt.
     case muscles([Muscle] = [])
+    /// Vorschlag für eine einzelne Einheit.
+    case proposal(SessionRequest)
     case plan(UUID)
     case session(plan: UUID, session: UUID)
     case history
@@ -30,6 +32,7 @@ struct RouteView: View {
         case let .exercise(id): if let exercise = app.library[id] { ExerciseDetailView(exercise: exercise) } else { missing }
         case let .exerciseProgress(id): if let exercise = app.library[id] { ExerciseProgressView(exercise: exercise) } else { missing }
         case let .muscles(muscles): MusclePickerView(selection: Set(muscles))
+        case let .proposal(request): SessionProposalView(request: request)
         case let .plan(id): PlanView(planID: id)
         case let .session(plan, session): SessionView(planID: plan, sessionID: session)
         case .history: WorkoutHistoryView()

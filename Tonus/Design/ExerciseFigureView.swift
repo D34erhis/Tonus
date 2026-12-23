@@ -9,7 +9,7 @@ struct ExerciseFigureView: View {
 
     private let motion: ExerciseMotion
     @State private var turn = 0.0
-    @State private var dragStart: Double?
+    @State private var drag: Drag?
     @State private var start = Date()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -35,20 +35,27 @@ struct ExerciseFigureView: View {
             }
         }
         .contentShape(.rect)
-        .gesture(rotation, including: allowsRotation ? .all : .subviews)
+        // Gleichzeitig, damit die Seite auch dann rollt, wenn der Finger auf der Figur beginnt.
+        .simultaneousGesture(rotation, including: allowsRotation ? .all : .subviews)
         .accessibilityElement()
         .accessibilityLabel("Bewegung: \(exercise.name)")
         .accessibilityHint(exercise.cue)
     }
 
     private var rotation: some Gesture {
-        DragGesture(minimumDistance: 12)
-            .onChanged { value in
-                guard abs(value.translation.width) > abs(value.translation.height) || dragStart != nil else { return }
-                if dragStart == nil { dragStart = turn }
-                turn = (dragStart ?? 0) + value.translation.width * 0.6
+        DragGesture(minimumDistance: 12).onChanged { value in
+            // Neue Berührung: Die erste Richtung entscheidet zwischen Drehen und Blättern.
+            if drag?.start != value.startLocation {
+                drag = Drag(start: value.startLocation, turn: abs(value.translation.width) > abs(value.translation.height) ? turn : nil)
             }
-            .onEnded { _ in dragStart = nil }
+            if let base = drag?.turn { turn = base + value.translation.width * 0.6 }
+        }
+    }
+
+    private struct Drag {
+        let start: CGPoint
+        /// Drehung zu Beginn; nil, wenn der Finger nach oben oder unten wandert.
+        let turn: Double?
     }
 }
 

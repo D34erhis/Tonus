@@ -146,6 +146,7 @@ extension View {
     public func contentShape<S: Shape>(_ shape: S, eoFill: Bool = false) -> some View { _same }
     public func allowsHitTesting(_ enabled: Bool) -> some View { _same }
     public func gesture<T: Gesture>(_ gesture: T, including mask: GestureMask = .all) -> some View { _same }
+    public func simultaneousGesture<T: Gesture>(_ gesture: T, including mask: GestureMask = .all) -> some View { _same }
     public func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View { _same }
     public func onTapGesture(count: Int = 1, coordinateSpace: some CoordinateSpaceProtocol = .local, perform action: @escaping (CGPoint) -> Void) -> some View { _same }
     public func contextMenu<M: View>(@ViewBuilder menuItems: () -> M) -> some View { _same }

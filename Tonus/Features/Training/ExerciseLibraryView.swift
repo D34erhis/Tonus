@@ -153,13 +153,16 @@ struct ExercisePicker: View {
     @Environment(\.dismiss) private var dismiss
     let title: LocalizedStringKey
     var alternativesFor: Exercise?
+    /// Abweichende Ausrüstung, solange das Profil noch nicht gesichert ist.
+    var equipment: Set<Equipment>?
     let pick: (Exercise) -> Void
 
     @State private var filter = ExerciseFilter()
 
-    init(title: LocalizedStringKey, alternativesFor: Exercise? = nil, pick: @escaping (Exercise) -> Void) {
+    init(title: LocalizedStringKey, alternativesFor: Exercise? = nil, equipment: Set<Equipment>? = nil, pick: @escaping (Exercise) -> Void) {
         self.title = title
         self.alternativesFor = alternativesFor
+        self.equipment = equipment
         self.pick = pick
     }
 
@@ -184,11 +187,11 @@ struct ExercisePicker: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Toggle("Nur meine Ausrüstung", systemImage: "dumbbell", isOn: Binding(get: { filter.availableWith != nil }, set: { filter.availableWith = $0 ? app.profile.equipment : nil })).toggleStyle(.button)
+                    Toggle("Nur meine Ausrüstung", systemImage: "dumbbell", isOn: Binding(get: { filter.availableWith != nil }, set: { filter.availableWith = $0 ? equipment ?? app.profile.equipment : nil })).toggleStyle(.button)
                 }
             }
         }
-        .onAppear { filter.availableWith = app.profile.equipment }
+        .onAppear { filter.availableWith = equipment ?? app.profile.equipment }
     }
 
     private func list(_ exercises: [Exercise]) -> some View {

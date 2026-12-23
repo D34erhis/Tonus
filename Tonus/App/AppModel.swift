@@ -73,6 +73,12 @@ final class AppModel {
         rebuild()
     }
 
+    /// Beim Herunterziehen der Startseite.
+    func refreshAll() async {
+        refresh()
+        await syncNow(silently: true)
+    }
+
     /// Nach Tageswechsel oder Rückkehr in die App.
     func refresh() {
         let now = DayKey.today()
@@ -277,9 +283,9 @@ final class AppModel {
 
     // MARK: Training starten
 
-    func start(_ session: PlannedSession, planID: UUID?, readiness: ReadinessCheck? = nil) {
+    func start(_ session: PlannedSession, planID: UUID?, readiness: ReadinessCheck? = nil, adaptsLoad: Bool = true) {
         guard active == nil else { showsWorkout = true; return }
-        let workout = ActiveWorkout(session: session, planID: planID, readiness: readiness, app: self)
+        let workout = ActiveWorkout(session: session, planID: planID, readiness: readiness, adaptsLoad: adaptsLoad, app: self)
         active = workout
         showsWorkout = true
         saveProgress(workout.log)

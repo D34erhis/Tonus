@@ -19,21 +19,30 @@ struct WorkoutLiveActivity: Widget {
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(context.state.exercise).font(.headline).lineLimit(1)
-                        Text(context.state.detail).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                        Text(context.shown.exercise).font(.headline).lineLimit(1)
+                        Text(context.shown.detail).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                     }
                     .padding(.leading, 4)
                 }
-                DynamicIslandExpandedRegion(.trailing) { Countdown(state: context.state, startedAt: context.attributes.startedAt).font(.title2.weight(.heavy).width(.expanded)).frame(maxWidth: 96, alignment: .trailing) }
-                DynamicIslandExpandedRegion(.bottom) { SetProgress(state: context.state) }
+                DynamicIslandExpandedRegion(.trailing) { Countdown(state: context.shown, startedAt: context.attributes.startedAt).font(.title2.weight(.heavy).width(.expanded)).frame(maxWidth: 96, alignment: .trailing) }
+                DynamicIslandExpandedRegion(.bottom) { SetProgress(state: context.shown) }
             } compactLeading: {
-                Image(systemName: context.state.restEnd == nil ? "dumbbell.fill" : "timer").foregroundStyle(context.state.restEnd == nil ? Plates.red : Plates.blue)
+                Image(systemName: context.shown.restEnd == nil ? "dumbbell.fill" : "timer").foregroundStyle(context.shown.restEnd == nil ? Plates.red : Plates.blue)
             } compactTrailing: {
-                Countdown(state: context.state, startedAt: context.attributes.startedAt).font(.caption.weight(.bold)).frame(maxWidth: 46)
+                Countdown(state: context.shown, startedAt: context.attributes.startedAt).font(.caption.weight(.bold)).frame(maxWidth: 46)
             } minimal: {
-                Image(systemName: context.state.restEnd == nil ? "dumbbell.fill" : "timer").foregroundStyle(context.state.restEnd == nil ? Plates.red : Plates.blue)
+                Image(systemName: context.shown.restEnd == nil ? "dumbbell.fill" : "timer").foregroundStyle(context.shown.restEnd == nil ? Plates.red : Plates.blue)
             }
         }
+    }
+}
+
+private extension ActivityViewContext where Attributes == WorkoutActivityAttributes {
+    /// Nach dem Ende der Pause gilt der Stand als veraltet, dann zählt nur noch die Trainingsdauer.
+    var shown: WorkoutActivityAttributes.ContentState {
+        var copy = state
+        if isStale { copy.restStart = nil; copy.restEnd = nil }
+        return copy
     }
 }
 
@@ -50,16 +59,16 @@ private struct LockScreenView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(context.state.exercise).font(.headline).lineLimit(1)
-                    Text(context.state.detail).font(.subheadline).opacity(0.7).lineLimit(1)
+                    Text(context.shown.exercise).font(.headline).lineLimit(1)
+                    Text(context.shown.detail).font(.subheadline).opacity(0.7).lineLimit(1)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 3) {
-                    Countdown(state: context.state, startedAt: context.attributes.startedAt).font(.title.weight(.heavy).width(.expanded))
-                    Text(context.state.restEnd == nil ? "Dauer" : "Pause").font(.caption).opacity(0.7)
+                    Countdown(state: context.shown, startedAt: context.attributes.startedAt).font(.title.weight(.heavy).width(.expanded))
+                    Text(context.shown.restEnd == nil ? "Dauer" : "Pause").font(.caption).opacity(0.7)
                 }
             }
-            SetProgress(state: context.state)
+            SetProgress(state: context.shown)
         }
         .foregroundStyle(.white)
     }

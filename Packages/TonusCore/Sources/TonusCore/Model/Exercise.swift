@@ -193,7 +193,6 @@ public struct Exercise: Codable, Identifiable, Hashable, Sendable {
     /// Vom Nutzer angelegt (nicht Teil der mitgelieferten Datenbank).
     public var isCustom: Bool?
 
-    public static func == (a: Exercise, b: Exercise) -> Bool { a.id == b.id && a.name == b.name }
     public func hash(into hasher: inout Hasher) { hasher.combine(id) }
 
     public var range: ClosedRange<Int> { rangeLow ... max(rangeLow, rangeHigh) }
