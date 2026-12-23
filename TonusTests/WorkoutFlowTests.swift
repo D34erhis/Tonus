@@ -174,3 +174,27 @@ final class WorkoutFlowTests: XCTestCase {
         XCTAssertEqual(workout.current?.sets.last?.isDone, false)
     }
 }
+
+#if os(iOS)
+import ActivityKit
+
+/// Startet eine echte Live-Aktivität. Das geht nur in der App auf dem Simulator oder iPhone.
+@MainActor
+final class LiveActivityTests: XCTestCase {
+    func testActivityFollowsTheWorkout() async throws {
+        try XCTSkipUnless(ActivityAuthorizationInfo().areActivitiesEnabled, "Live-Aktivitäten sind hier abgeschaltet")
+        let controller = WorkoutActivityController()
+        var state = WorkoutActivityAttributes.ContentState(exercise: "Kniebeuge", detail: "60 kg × 8", doneSets: 1, totalSets: 12)
+        controller.start(title: "Ganzkörper A", startedAt: Date(), state: state)
+        let activity = try XCTUnwrap(controller.activity, "iOS nimmt die Live-Aktivität nicht an")
+        state.doneSets = 2
+        controller.update(state)
+        for _ in 0 ..< 50 where activity.content.state.doneSets != 2 { try await Task.sleep(for: .milliseconds(200)) }
+        XCTAssertEqual(activity.content.state.doneSets, 2)
+        controller.end()
+        XCTAssertFalse(controller.isRunning)
+        for _ in 0 ..< 50 where activity.activityState == .active { try await Task.sleep(for: .milliseconds(200)) }
+        XCTAssertNotEqual(activity.activityState, .active)
+    }
+}
+#endif

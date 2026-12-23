@@ -1,16 +1,20 @@
 import ActivityKit
 import Foundation
+import OSLog
 
 /// Steuert die Live-Aktivität. Ohne Freigabe oder Erweiterung passiert einfach nichts.
 @MainActor
 final class WorkoutActivityController {
-    private var activity: Activity<WorkoutActivityAttributes>?
+    private static let log = Logger(subsystem: "de.tonus.app", category: "activity")
+    private(set) var activity: Activity<WorkoutActivityAttributes>?
     var isRunning: Bool { activity != nil }
 
     func start(title: String, startedAt: Date, state: WorkoutActivityAttributes.ContentState) {
         end()
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
-        activity = try? Activity.request(attributes: WorkoutActivityAttributes(title: title, startedAt: startedAt), content: ActivityContent(state: state, staleDate: state.restEnd))
+        do {
+            activity = try Activity.request(attributes: WorkoutActivityAttributes(title: title, startedAt: startedAt), content: ActivityContent(state: state, staleDate: state.restEnd))
+        } catch { Self.log.error("Live-Aktivität startet nicht: \(error.localizedDescription)") }
     }
 
     func update(_ state: WorkoutActivityAttributes.ContentState) {

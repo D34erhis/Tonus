@@ -92,19 +92,29 @@ extension Block where Accessory == EmptyView {
     }
 }
 
-/// Erklärung unter einem Listenabschnitt. Einen einzelnen Text zeichnet iOS dort in einem eigenen Feld und kürzt ihn
-/// manchmal mit „…“. In einem Stapel gilt die übliche Anordnung mit voller Höhe.
+/// Erklärung unter einem Listenabschnitt, immer mit voller Höhe.
 struct SectionNote: View {
     private let text: Text
 
     init(_ key: LocalizedStringKey) { text = Text(key) }
     init(verbatim string: String) { text = Text(string) }
 
-    var body: some View {
-        HStack(spacing: 0) {
-            text.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-        }
+    var body: some View { NoteLayout { text.multilineTextAlignment(.leading) } }
+}
+
+/// iOS misst Fußnoten mit der Breite der ganzen Karte, zeigt sie aber mit Innenabstand. Braucht der Text dadurch eine
+/// Zeile mehr, kürzt iOS ihn mit „…“. Die Höhe gilt darum hier für die schmalere Breite.
+private struct NoteLayout: Layout {
+    private let inset: CGFloat = 32
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let text = subviews.first else { return .zero }
+        guard let width = proposal.width, width.isFinite, width > inset * 2 else { return text.sizeThatFits(proposal) }
+        return CGSize(width: width, height: text.sizeThatFits(ProposedViewSize(width: width - inset, height: nil)).height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: nil))
     }
 }
 
@@ -410,7 +420,7 @@ struct NumberField: View {
                 if focused, hasDoneKey {
                     ToolbarItemGroup(placement: .keyboard) {
                         Spacer()
-                        Button("Fertig") { focused = false }.fontWeight(.semibold)
+                        Button("Fertig") { focused = false }.font(.system(.body, weight: .semibold))
                     }
                 }
             }

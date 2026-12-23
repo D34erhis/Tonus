@@ -14,7 +14,7 @@ Das Repository ist öffentlich, weil Mac-Läufer dort kostenlos sind.
 
 | Was | Wie geprüft | Ergebnis |
 |---|---|---|
-| Kern: Coach, Pläne, Ernährung, Suche, Statistik, Speicher, Sicherung, Abgleich, Fotozuordnung | `swift test` in `Packages/TonusCore`, Linux | 63 Tests, 0 Fehler |
+| Kern: Coach, Pläne, Ernährung, Suche, Statistik, Speicher, Sicherung, Abgleich, Fotozuordnung | `swift test` in `Packages/TonusCore`, Linux | 67 Tests, 0 Fehler |
 | App-Schicht: Training mitschreiben, Tagebuch, Vorschläge, Löschen, Wiederherstellen | `TonusTests`, Linux mit Nachbildungen und Simulator | @UNIT@ |
 | Verschlüsselte Sicherung, Bildbegriffe | `TonusTests`, nur Simulator | @IOS@ |
 | Wege durch die App: Einführung, Plan, Muskelauswahl, Training, Tagebuch, Löschen, alle Reiter | `TonusUITests`, Simulator | @UI@ |
