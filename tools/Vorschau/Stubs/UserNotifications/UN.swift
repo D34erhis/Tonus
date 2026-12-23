@@ -18,7 +18,7 @@ public class UNUserNotificationCenter: NSObject, @unchecked Sendable {
     public class func current() -> UNUserNotificationCenter { shared }
     public weak var delegate: (any UNUserNotificationCenterDelegate)?
     public func requestAuthorization(options: UNAuthorizationOptions = []) async throws -> Bool { false }
-    public func notificationSettings() async -> UNNotificationSettings { fatalError() }
+    public func notificationSettings() async -> UNNotificationSettings { UNNotificationSettings() }
     public func add(_ request: UNNotificationRequest, withCompletionHandler completionHandler: (@Sendable ((any Error)?) -> Void)? = nil) {}
     public func removePendingNotificationRequests(withIdentifiers: [String]) {}
     public func removeDeliveredNotifications(withIdentifiers: [String]) {}
