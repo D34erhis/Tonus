@@ -77,7 +77,15 @@ var probes: [Probe] = []
 for query in queries {
     var address = URLComponents(string: "https://commons.wikimedia.org/w/api.php")!
     address.queryItems = ["action": "query", "format": "json", "generator": "search", "gsrnamespace": "6", "gsrlimit": "10", "gsrsearch": query + " filetype:bitmap", "prop": "imageinfo", "iiprop": "url|mime|extmetadata", "iiurlwidth": "1024"].map { URLQueryItem(name: $0.key, value: $0.value) }
-    guard let data = try? await get(address.url!), let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let pages = (json["query"] as? [String: Any])?["pages"] as? [String: [String: Any]] else { print("keine Treffer:", query); try? await Task.sleep(for: .seconds(5)); continue }
+    var found: [String: [String: Any]]?
+    for attempt in 0 ..< 6 {
+        guard let data = try? await get(address.url!), let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { break }
+        found = (json["query"] as? [String: Any])?["pages"] as? [String: [String: Any]]
+        if found != nil { break }
+        if attempt < 2 { print("  Antwort:", String(String(decoding: data, as: UTF8.self).prefix(220))) }
+        try? await Task.sleep(for: .seconds(4 * (attempt + 1)))
+    }
+    guard let pages = found else { print("keine Treffer:", query); continue }
     let sorted = pages.values.sorted { ($0["index"] as? Int ?? 99) < ($1["index"] as? Int ?? 99) }
     try? await Task.sleep(for: .seconds(1))
     var taken = 0
