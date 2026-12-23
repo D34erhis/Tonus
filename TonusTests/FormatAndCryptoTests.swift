@@ -23,6 +23,48 @@ final class SetTextTests: XCTestCase {
     }
 }
 
+/// Abgleich über eine Datei, hier in einem gewöhnlichen Ordner.
+@MainActor
+final class SyncTests: XCTestCase {
+    private var folder: URL!
+    private var file: URL { folder.appendingPathComponent(SyncService.fileName) }
+
+    override func setUp() async throws {
+        folder = FileManager.default.temporaryDirectory.appendingPathComponent("abgleich-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    }
+
+    override func tearDown() async throws { try? FileManager.default.removeItem(at: folder) }
+
+    func testTwoDevicesShareTheirPlans() async throws {
+        let first = try makeModel(), second = try makeModel()
+        first.prepareForTests()
+        XCTAssertEqual(try SyncService.exchange(store: first.store, file: file), 0)
+        XCTAssertGreaterThan(try SyncService.exchange(store: second.store, file: file), 0)
+        second.reload()
+        XCTAssertEqual(second.plans.map(\.id), first.plans.map(\.id))
+        XCTAssertEqual(try SyncService.exchange(store: first.store, file: file), 0, "Ohne Änderungen gibt es nichts zu übernehmen")
+    }
+
+    /// Was sich nicht lesen lässt, darf der Abgleich nie überschreiben.
+    func testUnreadableFileStaysUntouched() async throws {
+        let app = try makeModel()
+        app.prepareForTests()
+        let damaged = Data("kein Tonus-Abgleich".utf8)
+        try damaged.write(to: file)
+        XCTAssertThrowsError(try SyncService.exchange(store: app.store, file: file))
+        XCTAssertEqual(try Data(contentsOf: file), damaged)
+    }
+
+    func testFileWaitingInICloudIsNotReplaced() async throws {
+        let app = try makeModel()
+        app.prepareForTests()
+        try Data().write(to: folder.appendingPathComponent(".\(SyncService.fileName).icloud"))
+        XCTAssertThrowsError(try SyncService.exchange(store: app.store, file: file)) { XCTAssertEqual($0 as? SyncError, .notLoaded) }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+    }
+}
+
 #if os(iOS)
 import Vision
 

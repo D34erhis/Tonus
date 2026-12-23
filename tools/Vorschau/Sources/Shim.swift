@@ -33,6 +33,8 @@ extension URL {
 final class NSFileCoordinator {
     struct ReadingOptions: OptionSet { let rawValue: UInt; static let withoutChanges = ReadingOptions(rawValue: 1) }
     struct WritingOptions: OptionSet { let rawValue: UInt; static let forReplacing = WritingOptions(rawValue: 1), forDeleting = WritingOptions(rawValue: 2) }
-    func coordinate(readingItemAt url: URL, options: ReadingOptions, error: UnsafeMutablePointer<NSError?>?, byAccessor: (URL) -> Void) {}
-    func coordinate(writingItemAt url: URL, options: WritingOptions, error: UnsafeMutablePointer<NSError?>?, byAccessor: (URL) -> Void) {}
+    func coordinate(readingItemAt url: URL, options: ReadingOptions, error: UnsafeMutablePointer<NSError?>?, byAccessor: (URL) -> Void) { byAccessor(url) }
+    func coordinate(writingItemAt url: URL, options: WritingOptions, error: UnsafeMutablePointer<NSError?>?, byAccessor: (URL) -> Void) { byAccessor(url) }
 }
+
+extension FileManager { func startDownloadingUbiquitousItem(at url: URL) throws {} }
