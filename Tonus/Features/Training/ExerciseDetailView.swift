@@ -58,8 +58,9 @@ struct ExerciseDetailView: View {
             }
         }
         .sheet(isPresented: $showsEditor) { ExerciseEditor(exercise: exercise) }
-        .confirmationDialog("Eigene Übung löschen?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+        .alert("Eigene Übung löschen?", isPresented: $confirmsDelete) {
             Button("Löschen", role: .destructive) { app.deleteCustom(exercise); dismiss() }
+            Button("Abbrechen", role: .cancel) {}
         } message: { Text("Protokollierte Sätze bleiben gespeichert, die Übung verschwindet aber aus Auswertungen.") }
     }
 

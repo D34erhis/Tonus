@@ -212,7 +212,7 @@ private struct ExerciseTrendRow: View {
             }
             Spacer(minLength: 8)
             Sparkline(values: points).frame(width: 56, height: 28)
-            if let last = points.last { Text(ExerciseProgressView.format(last, metric)).font(.figureSmall).foregroundStyle(Palette.ink).frame(minWidth: 68, alignment: .trailing) }
+            if let last = points.last { Text(ExerciseProgressView.format(last, metric)).font(.figureSmall).foregroundStyle(Palette.ink).lineLimit(1).frame(minWidth: 68, alignment: .trailing) }
         }
         .padding(.vertical, 12)
         .contentShape(.rect)

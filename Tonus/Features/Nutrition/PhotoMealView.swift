@@ -123,14 +123,17 @@ struct PhotoMealView: View {
             } else {
                 wasRemembered = false
                 candidates = result.matches.enumerated().compactMap { i, match in
-                    app.nutrition.food(code: match.code).map { candidate($0, grams: match.grams, low: match.low, high: match.high, isOn: i == 0 || match.confidence >= 0.5, confidence: match.confidence) }
+                    app.nutrition.food(code: match.code).map { candidate($0, grams: match.grams, low: match.low, high: match.high, isOn: match.confidence >= (i == 0 ? 0.3 : 0.5), confidence: match.confidence, others: match.others) }
                 }
             }
             isAnalyzing = false
         }
     }
 
-    private func candidate(_ food: FoodItem, grams: Double, low: Double, high: Double, isOn: Bool = true, confidence: Double? = nil) -> PhotoCandidate {
-        PhotoCandidate(food: food, amount: grams, low: low, high: high, isOn: isOn, confidence: confidence, variants: app.nutrition.variants(of: food))
+    /// Zur Auswahl stehen zuerst Gerichte, die auf dem Foto genauso aussehen können, dann andere Zubereitungen.
+    private func candidate(_ food: FoodItem, grams: Double, low: Double, high: Double, isOn: Bool = true, confidence: Double? = nil, others: [String] = []) -> PhotoCandidate {
+        var seen: Set<String> = [food.id]
+        let variants = (others.compactMap(app.nutrition.food(code:)) + app.nutrition.variants(of: food)).filter { seen.insert($0.id).inserted }
+        return PhotoCandidate(food: food, amount: grams, low: low, high: high, isOn: isOn, confidence: confidence, variants: Array(variants.prefix(14)))
     }
 }

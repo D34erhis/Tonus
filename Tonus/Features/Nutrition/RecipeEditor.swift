@@ -47,7 +47,7 @@ struct RecipeEditor: View {
                             NumberField(placeholder: Fmt.number(recipe.rawWeight, digits: 0), value: $recipe.cookedWeight, digits: 0).frame(width: 80)
                             Text("g").foregroundStyle(Palette.inkSecondary)
                         }
-                    } footer: { Text("Freiwillig: Gewicht im Topf nach dem Kochen. So stimmen die Werte auch, wenn Wasser verdampft oder dazukommt.") }
+                    } footer: { SectionNote("Freiwillig: Gewicht im Topf nach dem Kochen. So stimmen die Werte auch, wenn Wasser verdampft oder dazukommt.") }
                         .listRowBackground(Palette.surface)
                 }
                 Section("Zubereitung") { TextField("Freiwillig", text: Binding(get: { recipe.steps ?? "" }, set: { recipe.steps = $0.isEmpty ? nil : $0 }), axis: .vertical).lineLimit(3 ... 12) }

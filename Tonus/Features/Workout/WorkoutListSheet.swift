@@ -1,13 +1,16 @@
 import SwiftUI
 import TonusCore
 
-/// Alle Übungen des laufenden Trainings: springen, umsortieren, ergänzen, entfernen.
+enum WorkoutEnding { case summary, discard }
+
+/// Alle Übungen des laufenden Trainings: springen, umsortieren, ergänzen, entfernen, beenden.
 struct WorkoutListSheet: View {
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
     let workout: ActiveWorkout
-    let finish: () -> Void
+    let end: (WorkoutEnding) -> Void
     @State private var showsPicker = false
+    @State private var confirmsEnd = false
 
     var body: some View {
         NavigationStack {
@@ -26,8 +29,15 @@ struct WorkoutListSheet: View {
                 }
                 Section {
                     Button("Übung hinzufügen", systemImage: "plus") { showsPicker = true }
-                    Button("Training beenden", systemImage: "flag.checkered", action: finish)
+                    Button("Training beenden", systemImage: "flag.checkered") { if workout.isComplete { end(.summary) } else { confirmsEnd = true } }
                         .accessibilityIdentifier("workout.end")
+                        .confirmationDialog("Training beenden?", isPresented: $confirmsEnd, titleVisibility: .visible) {
+                            if workout.doneSets > 0 { Button("Beenden und auswerten") { end(.summary) } }
+                            Button("Training verwerfen", role: .destructive) { end(.discard) }
+                            Button("Weiter trainieren", role: .cancel) {}
+                        } message: {
+                            Text(workout.doneSets > 0 ? "Noch offen: \(Count.sets(workout.totalSets - workout.doneSets)). Erledigte Sätze zählen, offene nicht." : "Du hast noch keinen Satz abgeschlossen.")
+                        }
                 }
                 .foregroundStyle(Palette.ink)
                 .listRowBackground(Palette.surface)

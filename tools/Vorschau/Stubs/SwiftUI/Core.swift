@@ -253,7 +253,7 @@ public struct EdgeInsets: Equatable, Sendable { public var top: CGFloat = 0, lea
 public enum Axis: Int8, Sendable { case horizontal, vertical
     public struct Set: OptionSet, Sendable { public let rawValue: Int8; public init(rawValue: Int8) { self.rawValue = rawValue }; public static let horizontal = Set(rawValue: 1), vertical = Set(rawValue: 2) } }
 public struct Angle: Hashable, Sendable { let deg: Double; public static func degrees(_ degrees: Double) -> Angle { Angle(deg: degrees) }; public static func radians(_ radians: Double) -> Angle { Angle(deg: radians * 180 / .pi) } }
-public struct UnitPoint: Hashable, Sendable { let x: CGFloat, y: CGFloat; public static let center = UnitPoint(x: 0.5, y: 0.5), top = UnitPoint(x: 0.5, y: 0), bottom = UnitPoint(x: 0.5, y: 1), leading = UnitPoint(x: 0, y: 0.5), trailing = UnitPoint(x: 1, y: 0.5) }
+public struct UnitPoint: Hashable, Sendable { let x: CGFloat, y: CGFloat; public static let center = UnitPoint(x: 0.5, y: 0.5), top = UnitPoint(x: 0.5, y: 0), bottom = UnitPoint(x: 0.5, y: 1), leading = UnitPoint(x: 0, y: 0.5), trailing = UnitPoint(x: 1, y: 0.5), topLeading = UnitPoint(x: 0, y: 0), topTrailing = UnitPoint(x: 1, y: 0), bottomLeading = UnitPoint(x: 0, y: 1), bottomTrailing = UnitPoint(x: 1, y: 1) }
 public enum ContentMode: Hashable, CaseIterable, Sendable { case fit, fill }
 public struct GeometryProxy { public let size: CGSize }
 @MainActor final class _Lazy: _Node {
@@ -277,6 +277,18 @@ public struct LinearGradient: _Primitive {
         o.defs.append("<linearGradient id=\"\(id)\" x1=\"\(_f(g.start.x))\" y1=\"\(_f(g.start.y))\" x2=\"\(_f(g.end.x))\" y2=\"\(_f(g.end.y))\">\(stops)</linearGradient>")
         o.add("<path d=\"\(Path(r).svg)\" fill=\"url(#\(id))\"/>")
     }
+}
+public struct ViewThatFits<Content: View>: _Primitive {
+    let content: Content
+    public init(in axes: Axis.Set = [.horizontal, .vertical], @ViewBuilder content: () -> Content) { self.content = content() }
+    public func _nodes(_ e: _Env) -> [_Node] { [_FittingNode(content._nodes(e))] }
+}
+@MainActor private final class _FittingNode: _Node {
+    let kids: [_Node]
+    init(_ kids: [_Node]) { self.kids = kids }
+    private func choice(_ width: CGFloat?) -> _Node { kids.first { $0.size(_Proposal(w: nil, h: nil)).width <= (width ?? .infinity) + 0.5 } ?? kids[kids.count - 1] }
+    override func size(_ p: _Proposal) -> CGSize { choice(p.w).size(p) }
+    override func draw(_ r: CGRect, _ o: _SVG) { choice(r.width).draw(r, o) }
 }
 @MainActor public struct ScrollViewProxy { public func scrollTo<ID: Hashable>(_ id: ID, anchor: UnitPoint? = nil) {} }
 public struct ScrollViewReader<Content: View>: _Primitive { let content: (ScrollViewProxy) -> Content; public init(@ViewBuilder content: @escaping (ScrollViewProxy) -> Content) { self.content = content }; public func _nodes(_ e: _Env) -> [_Node] { content(ScrollViewProxy())._nodes(e) } }
@@ -404,7 +416,7 @@ extension AppStorage where Value == Bool { public init(wrappedValue: Value, _ ke
 }
 @MainActor public struct DismissAction { public func callAsFunction() {} }
 public enum ScenePhase: Comparable, Sendable { case background, inactive, active }
-public enum DynamicTypeSize: Hashable, Comparable, CaseIterable, Sendable { case xSmall, small, medium, large, xLarge, xxLarge, xxxLarge }
+public enum DynamicTypeSize: Hashable, Comparable, CaseIterable, Sendable { case xSmall, small, medium, large, xLarge, xxLarge, xxxLarge, accessibility1, accessibility2, accessibility3, accessibility4, accessibility5; public var isAccessibilitySize: Bool { self >= .accessibility1 } }
 extension UIContentSizeCategory { public init(_ size: DynamicTypeSize?) { self.init() } }
 public enum ColorScheme: CaseIterable, Sendable { case light, dark }
 public enum EditMode: Sendable { case inactive, transient, active }

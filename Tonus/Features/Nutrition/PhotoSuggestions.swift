@@ -9,7 +9,7 @@ struct PhotoCandidate: Identifiable {
     var isOn = true
     /// Sicherheit der Erkennung (0 bis 1); nil bei selbst ergänzten oder wiedererkannten Lebensmitteln.
     var confidence: Double?
-    /// Andere Zubereitungen desselben Lebensmittels.
+    /// Andere Sorten und Zubereitungen, die auf dem Foto ähnlich aussehen.
     var variants: [FoodItem] = []
     /// Untere und obere Grenze als Anteil der Menge.
     private let spread: ClosedRange<Double>
@@ -173,7 +173,7 @@ private struct CandidateRow: View {
         .padding(.vertical, 12)
     }
 
-    /// Gekocht, gebraten oder doch Püree: Das Foto zeigt es nicht immer, die Nährwerte unterscheiden sich deutlich.
+    /// Bolognese oder Tomatensoße, gekocht oder gebraten: Das Foto zeigt es nicht immer, die Nährwerte unterscheiden sich deutlich.
     private var variants: some View {
         Menu {
             ForEach(candidate.variants) { food in
@@ -184,8 +184,8 @@ private struct CandidateRow: View {
                 }
             }
         } label: {
-            Label("Zubereitung ändern", systemImage: "arrow.triangle.2.circlepath").font(.system(.footnote, weight: .medium)).foregroundStyle(Palette.ink).frame(minHeight: 32)
+            Label("Genauer wählen", systemImage: "arrow.triangle.2.circlepath").font(.system(.footnote, weight: .medium)).foregroundStyle(Palette.ink).frame(minHeight: 32)
         }
-        .accessibilityLabel("Zubereitung von \(candidate.food.name) ändern")
+        .accessibilityLabel("\(candidate.food.name) genauer wählen")
     }
 }

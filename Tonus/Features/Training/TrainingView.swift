@@ -4,6 +4,7 @@ import TonusCore
 /// Reiter „Training“: Plan, freie Einheit, Übungen und Protokoll.
 struct TrainingView: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var path = NavigationPath()
     @State private var showsBuilder = false
     @State private var showsWish = false
@@ -26,6 +27,8 @@ struct TrainingView: View {
             .sheet(isPresented: $showsBuilder) { PlanBuilderView() }
             .sheet(isPresented: $showsWish) { WishSheet { path.append(Route.proposal($0)) } }
         }
+        // Die eben trainierte Einheit soll danach nicht noch einmal zum Starten offen stehen.
+        .onChange(of: app.workouts.count) { old, new in if new > old { path = NavigationPath() } }
     }
 
     // MARK: Plan
@@ -59,13 +62,12 @@ struct TrainingView: View {
         Block("Ohne Plan trainieren") {
             VStack(spacing: 12) {
                 NavigationLink(value: Route.muscles()) {
-                    HStack(spacing: 18) {
-                        BodyMapThumbnail(muscles: [.chestMid, .chestUpper, .chestLower, .lats, .quads, .glutes], showsFibers: true).frame(height: 150)
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("Muskeln auswählen").font(.blockTitle).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
-                            Text("Tippe auf den Körper, der Coach macht eine Einheit daraus.").font(.subheadline).foregroundStyle(Palette.inkSecondary).multilineTextAlignment(.leading)
+                    Group {
+                        if typeSize.isAccessibilitySize {
+                            VStack(alignment: .leading, spacing: 18) { musclesPicture; musclesText }
+                        } else {
+                            HStack(spacing: 18) { musclesPicture; musclesText; Spacer(minLength: 0) }
                         }
-                        Spacer(minLength: 0)
                     }
                     .panel()
                 }
@@ -85,6 +87,15 @@ struct TrainingView: View {
                 .buttonStyle(.row)
                 .accessibilityIdentifier("training.wish")
             }
+        }
+    }
+
+    private var musclesPicture: some View { BodyMapThumbnail(muscles: [.chestMid, .chestUpper, .chestLower, .lats, .quads, .glutes], showsFibers: true).frame(height: 150) }
+
+    private var musclesText: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Muskeln auswählen").font(.blockTitle).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
+            Text("Tippe auf den Körper, der Coach macht eine Einheit daraus.").font(.subheadline).foregroundStyle(Palette.inkSecondary).multilineTextAlignment(.leading)
         }
     }
 

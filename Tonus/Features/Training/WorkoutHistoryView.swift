@@ -115,11 +115,12 @@ struct WorkoutDetailView: View {
                 .accessibilityLabel("Mehr")
             }
         }
-        .confirmationDialog("Training löschen?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+        .alert("Training löschen?", isPresented: $confirmsDelete) {
             Button("Löschen", role: .destructive) {
                 if let workout { app.delete(workout) }
                 dismiss()
             }
+            Button("Abbrechen", role: .cancel) {}
         } message: { Text("Der Coach rechnet danach ohne dieses Training weiter.") }
         .sheet(isPresented: $showsNote) {
             NoteSheet(text: workout?.note ?? "") { text in

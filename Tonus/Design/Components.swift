@@ -92,6 +92,16 @@ extension Block where Accessory == EmptyView {
     }
 }
 
+/// Erklärung unter einem Listenabschnitt. Nimmt sich immer die volle Höhe, sonst kürzt iOS manche Texte mit „…“.
+struct SectionNote: View {
+    private let text: Text
+
+    init(_ key: LocalizedStringKey) { text = Text(key) }
+    init(verbatim string: String) { text = Text(string) }
+
+    var body: some View { text.fixedSize(horizontal: false, vertical: true) }
+}
+
 struct Hairline: View {
     @Environment(\.displayScale) private var displayScale
 
@@ -289,7 +299,7 @@ struct Figure: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(value).font(.figureMedium).foregroundStyle(tint).lineLimit(1).minimumScaleFactor(0.6)
                 .contentTransition(.numericText())
-            Text(label).font(.footnote).foregroundStyle(Palette.inkSecondary).lineLimit(2)
+            Text(label).font(.footnote).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)

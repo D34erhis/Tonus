@@ -89,7 +89,7 @@ struct MacroBar: View {
                         RoundedRectangle(cornerRadius: 1.5).fill(macro.color).frame(width: 18, height: 4)
                         Text(grams(macro.nutrient)).font(.figureSmall).lineLimit(1).minimumScaleFactor(0.6)
                             .contentTransition(.numericText())
-                        Text(macro.nutrient.title).font(.caption).foregroundStyle(Palette.inkSecondary).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(macro.nutrient.title).font(.caption).foregroundStyle(Palette.inkSecondary).lineLimit(1).minimumScaleFactor(0.5)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .combine)

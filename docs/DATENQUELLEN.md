@@ -29,9 +29,17 @@ Orientierung, nie als Ziel.
 
 ## Fotoerkennung: `photo_labels.json`
 
-357 Bildbegriffe von Apples `VNClassifyImageRequest`, von Hand Lebensmitteln und typischen Mengen zugeordnet
-(`tools/build_photo_labels.py`). Ob alle Begriffe in der aktuellen iOS-Fassung vorkommen, prüft `PhotoLabelTests` erst im
-Simulator. Unbekannte Begriffe schaden nicht, sie treffen nur nie.
+233 der 1303 Bildbegriffe von Apples `VNClassifyImageRequest` (vollständige Liste: `tools/data/vision_begriffe.txt`), von
+Hand Lebensmitteln, üblichen Mengen und ähnlich aussehenden Gerichten zugeordnet (`tools/build_photo_labels.py`). Dass
+alle Begriffe in der aktuellen iOS-Fassung vorkommen, prüft `PhotoLabelTests` im Simulator.
+
+`PhotoFoodMapper` wertet die Begriffe aus: Unterbegriff vor Oberbegriff (Croissant statt Brot), Gericht vor Zutat
+(Cheeseburger statt Käse, Salat und Brot), nur eins von zwei zum Verwechseln ähnlichen Dingen (Kaffee oder Tee).
+
+Abgestimmt ist das an echten Fotos: `tools/fotoprobe.swift` lädt auf einem Mac frei lizenzierte Bilder von Wikimedia
+Commons und wertet sie genauso aus wie die App. Stand 23. Dezember 2026, von Hand durchgesehen: Bei 69 von 108 Fotos stand
+das Hauptgericht in den Vorschlägen, bei 18 fehlte ein Teil oder es war erst unter „Genauer wählen“ zu finden, bei 21 lag
+die Erkennung daneben. Schwach ist sie bei gekochten Eiern, Lasagne, Fisch und Hähnchen. Mengen erkennt sie nicht.
 
 ## Übungen, Körperkarte, Bewegungen
 

@@ -96,7 +96,7 @@ private struct DashboardEditor: View {
                         .tint(Palette.green)
                     }
                     .onMove { source, target in app.updateSettings { $0.cards.move(fromOffsets: source, toOffset: target) } }
-                } footer: { Text("Zum Umsortieren an den Griffen ziehen.") }
+                } footer: { SectionNote("Zum Umsortieren an den Griffen ziehen.") }
                     .listRowBackground(Palette.surface)
             }
             .environment(\.editMode, .constant(.active))

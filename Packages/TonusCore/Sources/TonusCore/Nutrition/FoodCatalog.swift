@@ -65,9 +65,16 @@ public final class FoodCatalog: @unchecked Sendable {
             return Portion(label, grams)
         }
         let name = row.text(2), official = row.text(3)
-        return FoodItem(ref: .generic(code: row.text(1), id: row.int(0)), name: name, detail: official == name ? nil : official,
+        return FoodItem(ref: .generic(code: row.text(1), id: row.int(0)), name: name, detail: Self.detail(official, for: name),
                         category: categories.indices.contains(row.int(4)) ? categories[row.int(4)] : .sonstiges, isLiquid: row.int(5) == 1,
                         per100: NutrientProfile(values), portions: portions, quality: .reference)
+    }
+
+    /// Amtlicher Name, sofern er mehr sagt als der kurze: „Banane roh“ sagt zu „Banane“ nichts Neues.
+    static func detail(_ official: String, for name: String) -> String? {
+        let known = name.searchFolded.filter { $0 != " " }
+        let isRedundant = official.searchFolded.split(separator: " ").allSatisfy { known.contains($0) || $0 == "roh" || $0 == "frisch" }
+        return isRedundant ? nil : official
     }
 
     public func food(id: Int) -> FoodItem? {

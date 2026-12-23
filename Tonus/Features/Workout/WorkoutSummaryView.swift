@@ -43,6 +43,7 @@ struct WorkoutSummaryView: View {
         workout.stopTimers()
         Haptics.success()
         app.finish(log)
+        app.tab = .today
         app.showsWorkout = false
         app.show(String(localized: "Training gesichert"))
     }

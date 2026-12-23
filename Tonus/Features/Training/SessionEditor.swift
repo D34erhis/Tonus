@@ -30,7 +30,7 @@ struct SessionEditor: View {
                     .onMove { session.exercises.move(fromOffsets: $0, toOffset: $1) }
                     .onDelete { session.exercises.remove(atOffsets: $0) }
                     Button("Übung hinzufügen", systemImage: "plus") { showsPicker = true }.foregroundStyle(Palette.ink)
-                } header: { Text("Übungen") } footer: { Text("Etwa \(app.generator.minutes(of: session, profile: app.profile)) Minuten") }
+                } header: { Text("Übungen") } footer: { SectionNote("Etwa \(app.generator.minutes(of: session, profile: app.profile)) Minuten") }
                     .listRowBackground(Palette.surface)
             }
             .scrollContentBackground(.hidden)

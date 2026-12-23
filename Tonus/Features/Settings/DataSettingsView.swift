@@ -36,10 +36,10 @@ struct DataSettingsView: View {
             Section {
                 Button("Trainings als Tabelle (CSV)") { save(app.workoutsCSV(), .commaSeparatedText, "Tonus-Trainings-\(DayKey.today()).csv") }
                 Button("Ernährung als Tabelle (CSV)") { app.attempt { save(try app.diaryCSV(), .commaSeparatedText, "Tonus-Ernaehrung-\(DayKey.today()).csv") } }
-            } header: { Text("Export") } footer: { Text("Öffnet sich in Numbers, Excel und anderen Tabellenprogrammen.") }
+            } header: { Text("Export") } footer: { SectionNote("Öffnet sich in Numbers, Excel und anderen Tabellenprogrammen.") }
             Section {
                 Button("Alle Daten löschen", role: .destructive) { confirmsErase = true }.accessibilityIdentifier("data.erase")
-            } footer: { Text("Entfernt Profil, Pläne, Trainings und Ernährung unwiderruflich. In Apple Health gesicherte Trainings löschst du dort.") }
+            } footer: { SectionNote("Entfernt Profil, Pläne, Trainings und Ernährung unwiderruflich. In Apple Health gesicherte Trainings löschst du dort.") }
         }
         .fileExporter(isPresented: $showsExport, document: export?.file, contentType: export?.type ?? .data, defaultFilename: export?.name) { result in
             switch result {
@@ -53,9 +53,10 @@ struct DataSettingsView: View {
             Button("Abbrechen", role: .cancel) { password = "" }
             Button("Wiederherstellen") { if let encrypted { restore(encrypted, password: password) }; password = "" }
         }
-        .confirmationDialog("Wirklich alles löschen?", isPresented: $confirmsErase, titleVisibility: .visible) {
+        .alert("Wirklich alles löschen?", isPresented: $confirmsErase) {
             Button("Auf diesem iPhone löschen", role: .destructive) { app.eraseEverything(includingSyncFile: false) }
             if app.local.syncBookmark != nil { Button("Auch die Abgleichsdatei löschen", role: .destructive) { app.eraseEverything(includingSyncFile: true) } }
+            Button("Abbrechen", role: .cancel) {}
         } message: { Text("Das lässt sich nicht rückgängig machen.") }
     }
 
@@ -70,7 +71,7 @@ struct DataSettingsView: View {
                     if await AppLock.authenticate(String(localized: "Bestätigt die Änderung der App-Sperre.")) { app.updateLocal { $0.appLock = isOn } }
                 }
             })).tint(Palette.green)
-        } footer: { Text("Verdeckt außerdem die Vorschau in der App-Übersicht.") }
+        } footer: { SectionNote("Verdeckt außerdem die Vorschau in der App-Übersicht.") }
     }
 
     private var backupSection: some View {
@@ -84,7 +85,7 @@ struct DataSettingsView: View {
                     }
                 }
         } header: { Text("Sicherung") } footer: {
-            Text(app.local.lastBackup.map { "Letzte Sicherung: \(DateText.dateTime($0)). Beim Wiederherstellen gilt pro Eintrag die neuere Fassung." } ?? "Eine Datei mit allen Daten, auf Wunsch mit Passwort verschlüsselt. Beim Wiederherstellen gilt pro Eintrag die neuere Fassung.")
+            SectionNote(verbatim: app.local.lastBackup.map { "Letzte Sicherung: \(DateText.dateTime($0)). Beim Wiederherstellen gilt pro Eintrag die neuere Fassung." } ?? "Eine Datei mit allen Daten, auf Wunsch mit Passwort verschlüsselt. Beim Wiederherstellen gilt pro Eintrag die neuere Fassung.")
         }
     }
 
@@ -102,7 +103,7 @@ struct DataSettingsView: View {
                 Button("Ordner für Abgleich wählen") { showsFolder = true }
             }
         } header: { Text("Abgleich zwischen Geräten") } footer: {
-            Text(app.local.lastSync.map { "Zuletzt abgeglichen: \(DateText.dateTime($0))" } ?? "Freiwillig. Wähle einen Ordner in iCloud Drive, dann hält Tonus dort eine gemeinsame Datei für alle deine Geräte aktuell. Diese Datei ist nicht zusätzlich verschlüsselt.")
+            SectionNote(verbatim: app.local.lastSync.map { "Zuletzt abgeglichen: \(DateText.dateTime($0))" } ?? "Freiwillig. Wähle einen Ordner in iCloud Drive, dann hält Tonus dort eine gemeinsame Datei für alle deine Geräte aktuell. Diese Datei ist nicht zusätzlich verschlüsselt.")
         }
         .fileImporter(isPresented: $showsFolder, allowedContentTypes: [.folder]) { result in
             switch result {
@@ -163,7 +164,7 @@ private struct BackupSheet: View {
                         SecureField("Passwort wiederholen", text: $repeated).textContentType(.newPassword)
                         if !repeated.isEmpty, password != repeated { Text("Die Passwörter stimmen nicht überein.").font(.footnote).foregroundStyle(Palette.red) }
                     }
-                } footer: { Text(isEncrypted ? "Ohne dieses Passwort lässt sich die Sicherung nicht öffnen. Niemand kann es zurücksetzen." : "Unverschlüsselt kann jeder die Datei lesen, der sie bekommt.") }
+                } footer: { SectionNote(isEncrypted ? "Ohne dieses Passwort lässt sich die Sicherung nicht öffnen. Niemand kann es zurücksetzen." : "Unverschlüsselt kann jeder die Datei lesen, der sie bekommt.") }
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }

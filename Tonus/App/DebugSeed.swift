@@ -17,6 +17,7 @@ enum DebugSeed {
     static func fillIfRequested(_ app: AppModel) {
         guard isUITest else { return }
         if wantsData { fill(app, catalog: bundledCatalog()) }
+        if ProcessInfo.processInfo.arguments.contains("-uitest-dark") { app.updateSettings { $0.appearance = .dark } }
         if let startTab { app.tab = startTab }
     }
 

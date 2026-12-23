@@ -8,10 +8,9 @@ struct WorkoutView: View {
 
     @State private var showsList = false
     @State private var showsSummary = false
-    @State private var confirmsFinish = false
     @State private var asksNotifications = false
-    /// „Training beenden“ in der Liste: Der Dialog kann erst erscheinen, wenn das Blatt ganz geschlossen ist.
-    @State private var finishesAfterList = false
+    /// In der Liste gewähltes Ende. Es gilt erst, wenn das Blatt ganz geschlossen ist.
+    @State private var ending: WorkoutEnding?
 
     var body: some View {
         NavigationStack {
@@ -19,7 +18,7 @@ struct WorkoutView: View {
                 if workout.isWarmup {
                     WarmupPage(workout: workout)
                 } else if let logged = workout.current, let exercise = workout.currentExercise {
-                    ExercisePage(workout: workout, logged: logged, exercise: exercise, finish: requestFinish)
+                    ExercisePage(workout: workout, logged: logged, exercise: exercise, finish: { showsSummary = true })
                         .id(logged.id)
                         .transition(.opacity)
                 } else {
@@ -30,25 +29,21 @@ struct WorkoutView: View {
             }
             .page()
             .animation(.snappy(duration: 0.25), value: workout.index)
-            .safeAreaInset(edge: .top, spacing: 0) { WorkoutSegments(workout: workout).padding(.horizontal, Space.page).padding(.vertical, 8).background(Palette.background) }
+            .safeAreaInset(edge: .top, spacing: 0) { WorkoutSegments(workout: workout).padding(.horizontal, Space.page).padding(.vertical, 8).background { EdgeFade(edge: .top) } }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarItems }
             .toolbarBackground(Palette.background, for: .navigationBar)
             .navigationDestination(isPresented: $showsSummary) { WorkoutSummaryView(workout: workout) }
         }
         .sheet(isPresented: $showsList, onDismiss: {
-            guard finishesAfterList else { return }
-            finishesAfterList = false
-            requestFinish()
+            switch ending {
+            case .summary: showsSummary = true
+            case .discard: discard()
+            case nil: break
+            }
+            ending = nil
         }) {
-            WorkoutListSheet(workout: workout) { finishesAfterList = true; showsList = false }
-        }
-        .confirmationDialog("Training beenden?", isPresented: $confirmsFinish, titleVisibility: .visible) {
-            if workout.doneSets > 0 { Button("Beenden und auswerten") { showsSummary = true } }
-            Button("Training verwerfen", role: .destructive) { discard() }
-            Button("Weiter trainieren", role: .cancel) {}
-        } message: {
-            Text(workout.doneSets > 0 ? "Noch offen: \(Count.sets(workout.totalSets - workout.doneSets)). Erledigte Sätze zählen, offene nicht." : "Du hast noch keinen Satz abgeschlossen.")
+            WorkoutListSheet(workout: workout) { ending = $0; showsList = false }
         }
         .alert("Ende der Pause melden?", isPresented: $asksNotifications) {
             Button("Ja") { Task { _ = await NotificationService.requestPermission() } }
@@ -88,10 +83,6 @@ struct WorkoutView: View {
         #endif
         guard app.settings.autoRest, app.settings.restSound, await NotificationService.wasNeverAsked() else { return }
         asksNotifications = true
-    }
-
-    private func requestFinish() {
-        if workout.isComplete { showsSummary = true } else { confirmsFinish = true }
     }
 
     private func discard() {
@@ -219,7 +210,10 @@ private struct ExercisePage: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            page.onChange(of: workout.openSet?.id) { _, id in reveal(id, proxy) }
+            page
+                .onChange(of: workout.openSet?.id) { _, id in reveal(id, proxy) }
+                // Nach einem Neustart oder Wechsel mitten in der Übung.
+                .onAppear { if logged.sets.contains(where: \.isDone) { reveal(workout.openSet?.id, proxy) } }
         }
         .bottomBar { panel }
         .sheet(isPresented: $showsDetail) { ExerciseDetailSheet(exercise: exercise) }

@@ -61,7 +61,7 @@ struct MyFoodsView: View {
                     Button { food = item } label: { FoodRow(food: item.item, showsEnergy: app.settings.showsEnergy) }.buttonStyle(.row).listRowBackground(Palette.surface)
                 }
                 .onDelete { offsets in offsets.map { nutrition.customFoods[$0] }.forEach { nutrition.delete($0) } }
-            } footer: { Text("Frühere Einträge im Tagebuch bleiben beim Löschen erhalten.") }
+            } footer: { SectionNote("Frühere Einträge im Tagebuch bleiben beim Löschen erhalten.") }
         }
     }
 

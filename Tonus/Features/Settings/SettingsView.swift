@@ -32,7 +32,7 @@ struct SettingsView: View {
                     NavigationLink { DataSettingsView() } label: { Label("Datenschutz und Daten", systemImage: "lock") }.accessibilityIdentifier("settings.data")
                     NavigationLink { CoachInfoView() } label: { Label("So rechnet der Coach", systemImage: "function") }
                     NavigationLink { SourcesView() } label: { Label("Quellen und Lizenzen", systemImage: "text.book.closed") }
-                } footer: { Text("Tonus \(Self.version)") }
+                } footer: { SectionNote("Tonus \(Self.version)") }
                     .listRowBackground(Palette.surface)
             }
             .labelStyle(SettingsLabelStyle())

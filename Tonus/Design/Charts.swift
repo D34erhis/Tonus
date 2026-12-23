@@ -27,6 +27,15 @@ struct ColumnChart: View {
 
     private var shown: Column? { touched.flatMap { key in columns.first { String($0.id) == key } } ?? columns.last }
 
+    /// Säule zu einem Achsenwert, falls sie eine Beschriftung bekommt.
+    private func labelled(_ key: String?) -> Column? {
+        guard let index = columns.firstIndex(where: { String($0.id) == key }), (columns.count - 1 - index) % labelStride == 0 else { return nil }
+        return columns[index]
+    }
+
+    /// Am rechten Rand ist mittig kein Platz, iOS würde die letzte Beschriftung kürzen.
+    private func anchor(of column: Column) -> UnitPoint { labelStride > 1 && column.id == columns.last?.id ? .topTrailing : .top }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let shown {
@@ -54,21 +63,30 @@ struct ColumnChart: View {
             .chartXSelection(value: $touched)
             .chartXAxis {
                 AxisMarks { value in
-                    if let key = value.as(String.self), let index = columns.firstIndex(where: { String($0.id) == key }), (columns.count - 1 - index) % labelStride == 0 {
-                        AxisValueLabel { Text(columns[index].label).font(.caption2).foregroundStyle(Palette.inkSecondary) }
+                    if let column = labelled(value.as(String.self)) {
+                        AxisValueLabel(anchor: anchor(of: column)) { AxisText(column.label) }
                     }
                 }
             }
             .chartYAxis {
-                AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { _ in
+                AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { value in
                     AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5)).foregroundStyle(Palette.line)
-                    AxisValueLabel().font(.caption2).foregroundStyle(Palette.inkSecondary)
+                    AxisValueLabel { if let number = value.as(Double.self) { AxisText(Fmt.number(number)) } }
                 }
             }
             .frame(height: height)
             Text(unit).font(.caption).foregroundStyle(Palette.inkTertiary)
         }
     }
+}
+
+/// Beschriftung an einer Achse, Zahlen immer deutsch und nie gekürzt.
+private struct AxisText: View {
+    let text: String
+
+    init(_ text: String) { self.text = text }
+
+    var body: some View { Text(text).font(.caption2).foregroundStyle(Palette.inkSecondary).fixedSize() }
 }
 
 /// Verlauf eines Werts über die Zeit.
@@ -83,6 +101,18 @@ struct SeriesChart: View {
     private var shown: SeriesPoint? {
         guard let touched else { return points.last }
         return points.min { abs($0.day.date().timeIntervalSince(touched)) < abs($1.day.date().timeIntervalSince(touched)) }
+    }
+
+    /// Bis zu vier gleichmäßig verteilte Tage. Die äußeren Beschriftungen stehen bündig nach innen.
+    private var ticks: [Date] {
+        guard let first = points.first?.day, let last = points.last?.day, first < last else { return points.prefix(1).map { $0.day.date() } }
+        let days = first.days(until: last), count = min(4, days + 1)
+        return (0 ..< count).map { first.adding(days: days * $0 / (count - 1)).date() }
+    }
+
+    private func anchor(of index: Int) -> UnitPoint {
+        if index == 0 { return .topLeading }
+        return index == ticks.count - 1 ? .topTrailing : .top
     }
 
     /// Achse mit etwas Luft, bewusst nicht ab null: Es geht um die Veränderung.
@@ -119,15 +149,19 @@ struct SeriesChart: View {
             }
             .chartXSelection(value: $touched)
             .chartYScale(domain: domain)
+            // Luft an den Seiten, damit der letzte Punkt nicht an die Zahlen der Achse stößt.
+            .chartXScale(range: .plotDimension(padding: 8))
             .chartXAxis {
-                AxisMarks(values: .automatic(desiredCount: 4)) { value in
-                    if let date = value.as(Date.self) { AxisValueLabel { Text(DateText.short(DayKey(date))).font(.caption2).foregroundStyle(Palette.inkSecondary) } }
+                AxisMarks(values: ticks) { value in
+                    if let date = value.as(Date.self) {
+                        AxisValueLabel(anchor: anchor(of: value.index)) { AxisText(DateText.short(DayKey(date))) }
+                    }
                 }
             }
             .chartYAxis {
-                AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { _ in
+                AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { value in
                     AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5)).foregroundStyle(Palette.line)
-                    AxisValueLabel().font(.caption2).foregroundStyle(Palette.inkSecondary)
+                    AxisValueLabel { if let number = value.as(Double.self) { AxisText(Fmt.number(number)) } }
                 }
             }
             .frame(height: height)

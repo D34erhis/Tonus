@@ -9,7 +9,7 @@ struct NutritionSettingsView: View {
         SettingsPage(title: "Ernährung") {
             Section {
                 Toggle("Kalorien anzeigen", isOn: Binding(get: { app.settings.showsEnergy }, set: { new in app.updateSettings { $0.showsEnergy = new } })).tint(Palette.green)
-            } footer: { Text("Tonus gibt keine Kalorienziele vor. Wer die Zahl lieber nicht sehen möchte, schaltet sie hier überall aus.") }
+            } footer: { SectionNote("Tonus gibt keine Kalorienziele vor. Wer die Zahl lieber nicht sehen möchte, schaltet sie hier überall aus.") }
             Section {
                 ForEach(app.settings.meals) { meal in
                     HStack(spacing: 12) {
@@ -28,7 +28,7 @@ struct NutritionSettingsView: View {
                         .disabled(newMeal.trimmingCharacters(in: .whitespaces).isEmpty)
                         .accessibilityLabel("Mahlzeit hinzufügen")
                 }
-            } header: { Text("Mahlzeiten") } footer: { Text("Zum Umsortieren gedrückt halten und ziehen.") }
+            } header: { Text("Mahlzeiten") } footer: { SectionNote("Zum Umsortieren gedrückt halten und ziehen.") }
             Section {
                 Picker("Ein Glas", selection: Binding(get: { app.settings.glassMilliliters }, set: { new in app.updateSettings { $0.glassMilliliters = new } })) {
                     ForEach([150.0, 200, 250, 300, 330, 400, 500], id: \.self) { Text("\(Fmt.number($0, digits: 0)) ml").tag($0) }
@@ -36,7 +36,7 @@ struct NutritionSettingsView: View {
             } header: { Text("Trinken") }
             Section {
                 Toggle("Online bei Open Food Facts suchen", isOn: Binding(get: { app.settings.onlineProducts == true }, set: { new in app.updateSettings { $0.onlineProducts = new } })).tint(Palette.green)
-            } header: { Text("Produkte") } footer: { Text("Nur wenn ein Produkt auf dem iPhone fehlt. Übertragen werden Barcode oder Suchbegriff und wie bei jedem Aufruf deine IP-Adresse, keine Angaben zu dir.") }
+            } header: { Text("Produkte") } footer: { SectionNote("Nur wenn ein Produkt auf dem iPhone fehlt. Übertragen werden Barcode oder Suchbegriff und wie bei jedem Aufruf deine IP-Adresse, keine Angaben zu dir.") }
         }
     }
 
@@ -70,7 +70,7 @@ struct HealthSettingsView: View {
                         if isOn { connect(writing: true) } else { app.updateLocal { $0.writesWorkouts = false } }
                     })).tint(Palette.green)
                 } footer: {
-                    Text("Gelesen werden Schritte, Strecke, aktive Minuten, aktive Energie, Puls, Schlaf und Trainings. Tonus speichert diese Werte nicht und gibt sie nicht weiter. Die Freigabe änderst du jederzeit in der Health-App unter Teilen, Apps.")
+                    SectionNote("Gelesen werden Schritte, Strecke, aktive Minuten, aktive Energie, Puls, Schlaf und Trainings. Tonus speichert diese Werte nicht und gibt sie nicht weiter. Die Freigabe änderst du jederzeit in der Health-App unter Teilen, Apps.")
                 }
                 .disabled(isBusy)
             } else {
@@ -84,7 +84,7 @@ struct HealthSettingsView: View {
                             app.health.reset()
                         }
                     })).tint(Palette.green)
-                } header: { Text("Ohne Apple Health") } footer: { Text("Schritte und Strecke der letzten 7 Tage, direkt vom iPhone. Schlaf und Puls gibt es nur über Apple Health.") }
+                } header: { Text("Ohne Apple Health") } footer: { SectionNote("Schritte und Strecke der letzten 7 Tage, direkt vom iPhone. Schlaf und Puls gibt es nur über Apple Health.") }
             }
         }
     }

@@ -82,7 +82,7 @@ struct SessionProposalView: View {
             guard session == nil else { return }
             minutes = request.minutes ?? app.profile.minutesPerSession
             isLighter = request.isLighter
-            generate()
+            generate(animated: false)
         }
     }
 
@@ -93,14 +93,14 @@ struct SessionProposalView: View {
         }
     }
 
-    private func generate() {
+    private func generate(animated: Bool = true) {
         let result = app.generator.makeSession(muscles: request.muscles, profile: profile, minutes: minutes, lighter: isLighter, seed: seed)
         var session = result.session
         if request.isHarder, !isLighter {
             for i in session.exercises.indices where session.exercises[i].sets < TrainingRules(profile).maxSetsPerExercise { session.exercises[i].sets += 1 }
             session.minutes = app.generator.minutes(of: session, profile: profile)
         }
-        withAnimation(.snappy) {
+        withAnimation(animated ? .snappy : nil) {
             self.session = session
             reasons = result.reasons
         }

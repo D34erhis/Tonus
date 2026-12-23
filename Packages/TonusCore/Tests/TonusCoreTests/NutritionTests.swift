@@ -31,6 +31,12 @@ final class FoodCatalogTests: XCTestCase {
         XCTAssertTrue((0.05 ... 0.8).contains(banana.per100.amount(.vitB6)), "\(banana.per100.amount(.vitB6))")
     }
 
+    func testOfficialNameOnlyWhenItAddsSomething() {
+        XCTAssertNil(FoodCatalog.detail("Hafer Flocken", for: "Haferflocken, zart"))
+        XCTAssertNil(FoodCatalog.detail("Banane roh", for: "Banane"))
+        XCTAssertEqual(FoodCatalog.detail("Weizenmischbrot", for: "Mischbrot"), "Weizenmischbrot")
+    }
+
     func testOfflineProducts() {
         XCTAssertGreaterThan(catalog.productCount, 200_000)
         let nutella = catalog.product(barcode: "4008400402222")!
@@ -151,13 +157,51 @@ final class NutritionLogicTests: XCTestCase {
         XCTAssertFalse(review.notes.contains { $0.contains("kcal") }, "keine Kalorienvorgaben")
     }
 
-    func testPhotoMapperDropsGenericTerms() {
-        let mapper = PhotoFoodMapper(rules: ["pizza": .init(code: "P", grams: 350, detail: 2), "food": .init(code: "X", grams: 300, detail: 1), "salad": .init(code: "S", grams: 150, detail: 2)])
-        let regions = [PhotoFoodMapper.Region(area: 1, labels: [("food", 0.9), ("pizza", 0.6), ("table", 0.8)]), PhotoFoodMapper.Region(area: 0.3, labels: [("salad", 0.4), ("pizza", 0.7)])]
-        let matches = mapper.matches(in: regions)
-        XCTAssertEqual(matches.map(\.code), ["P", "S"])
-        XCTAssertLessThan(matches[0].low, matches[0].grams); XCTAssertGreaterThan(matches[0].high, matches[0].grams)
-        XCTAssertEqual(mapper.matches(in: [.init(area: 1, labels: [("food", 0.9)])]).map(\.code), ["X"])
+    // MARK: Fotoerkennung
+
+    /// Begriffe, wie sie die Bilderkennung von Apple für echte Fotos geliefert hat.
+    private func names(_ labels: [String: Double], file: StaticString = #filePath, line: UInt = #line) throws -> [String] {
+        let mapper = try PhotoFoodMapper.bundled()
+        let matches = mapper.matches(in: [.init(area: 1, labels: labels.map { ($0.key, $0.value) })])
+        return try matches.map { try XCTUnwrap(catalog.food(code: $0.code), "Kein Lebensmittel für \($0.label)", file: file, line: line).name }
+    }
+
+    func testPhotoDishHidesItsParts() throws {
+        XCTAssertEqual(try names(["food": 0.97, "meat": 0.95, "hamburger": 0.95, "cheese": 0.94, "sesame": 0.91, "vegetable": 0.55, "lettuce": 0.55, "bread": 0.22]), ["Cheeseburger"])
+        XCTAssertEqual(try names(["sushi": 0.93, "seafood": 0.88, "salmon": 0.88, "rice": 0.19]), ["Sushi mit Lachs"])
+        XCTAssertEqual(try names(["tomato": 0.94, "caprese": 0.92, "cheese": 0.5, "vegetable": 0.94]), ["Tomate-Mozzarella"])
+        XCTAssertEqual(Set(try names(["soup": 0.85, "tomato": 0.81, "vegetable": 0.85, "salad": 0.51, "cucumber": 0.17, "bread": 0.3, "carrot": 0.3])), ["Gemüsesuppe", "Gemischter Salat mit Essig-Öl-Dressing", "Mischbrot"])
+    }
+
+    func testPhotoPrefersTheNarrowerTerm() throws {
+        XCTAssertEqual(try names(["bread": 0.95, "croissant": 0.95]), ["Croissant"])
+        XCTAssertEqual(try names(["fruit": 0.52, "citrus_fruit": 0.52, "lemon": 0.52]), ["Zitrone"])
+        XCTAssertEqual(try names(["dessert": 0.86, "candy": 0.94, "chocolate": 0.94]), ["Vollmilchschokolade"])
+        XCTAssertEqual(try names(["rice": 0.92, "biryani": 0.25]), ["Reis, gekocht"], "Der Unterbegriff ist deutlich unsicherer")
+        XCTAssertEqual(try names(["nut": 0.98, "cashew": 0.9, "almond": 0.7, "peanut": 0.6]), ["Studentenfutter"])
+        XCTAssertEqual(try names(["fruit": 0.4]), ["Obstsalat"], "Allein bleibt der Sammelbegriff als Vorschlag")
+    }
+
+    func testPhotoKeepsOnlyOneOfSimilarThings() throws {
+        XCTAssertEqual(try names(["coffee": 0.96, "tea_drink": 0.7]), ["Kaffee, schwarz"])
+        XCTAssertEqual(try names(["apple": 0.97, "mango": 0.55, "fruit": 0.97]), ["Apfel"])
+    }
+
+    func testPhotoAmountsAreRanges() throws {
+        let mapper = try PhotoFoodMapper.bundled()
+        let match = try XCTUnwrap(mapper.matches(in: [.init(area: 1, labels: [("pizza", 0.6)]), .init(area: 0.3, labels: [("pizza", 0.7), ("table", 0.9)])]).first)
+        XCTAssertLessThan(match.low, match.grams)
+        XCTAssertGreaterThan(match.high, match.grams)
+        XCTAssertEqual(match.confidence, 0.73, accuracy: 0.001)
+        XCTAssertGreaterThan(match.others.count, 3)
+        XCTAssertTrue(mapper.matches(in: [.init(area: 1, labels: [("table", 0.9), ("food", 0.8)])]).isEmpty)
+    }
+
+    func testEveryPhotoTermHasFoods() throws {
+        let table = try PhotoFoodMapper.bundled().table
+        for (label, rule) in table.labels { for code in [rule.code] + (rule.others ?? []) { XCTAssertNotNil(catalog.food(code: code), "\(label): \(code)") } }
+        for pair in table.pairs { XCTAssertNotNil(catalog.food(code: pair.rule.code)); XCTAssertNotNil(table.labels[pair.dish]) }
+        for (child, parent) in table.broader { XCTAssertNotNil(table.labels[child]); XCTAssertNotNil(table.labels[parent]) }
     }
 }
 

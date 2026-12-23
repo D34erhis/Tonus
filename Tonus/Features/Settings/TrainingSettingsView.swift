@@ -24,15 +24,15 @@ struct TrainingSettingsView: View {
             } header: { Text("Während des Trainings") }
             Section {
                 Toggle("Gegenspieler ergänzen", isOn: bind(\.balancesPlan)).tint(Palette.green)
-            } header: { Text("Planung") } footer: { Text("Wählst du nur Brust, kommt zum Beispiel eine Ruderübung dazu, damit die Belastung ausgewogen bleibt.") }
+            } header: { Text("Planung") } footer: { SectionNote("Wählst du nur Brust, kommt zum Beispiel eine Ruderübung dazu, damit die Belastung ausgewogen bleibt.") }
             Section {
                 ReminderRow(showsDenied: $showsDenied)
-            } header: { Text("Erinnerung") } footer: { Text("An den Trainingstagen deines Plans.") }
+            } header: { Text("Erinnerung") } footer: { SectionNote("An den Trainingstagen deines Plans.") }
             Section {
                 step("Langhantel", \.barbellStep, [1, 2, 2.5, 5])
                 step("Kurzhantel", \.dumbbellStep, [0.5, 1, 2, 2.5])
                 step("Maschine und Kabel", \.machineStep, [1.25, 2.5, 5, 10])
-            } header: { Text("Kleinste Steigerung") } footer: { Text("Danach richtet sich der Coach, wenn er mehr Gewicht vorschlägt.") }
+            } header: { Text("Kleinste Steigerung") } footer: { SectionNote("Danach richtet sich der Coach, wenn er mehr Gewicht vorschlägt.") }
             Section {
                 Picker("Gewicht der Stange", selection: bind(\.barWeight)) { ForEach([7.5, 10, 15, 20, 25], id: \.self) { Text(Fmt.kg($0)).tag($0) } }
                 VStack(alignment: .leading, spacing: 10) {

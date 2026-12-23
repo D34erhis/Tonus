@@ -92,7 +92,7 @@ struct NutritionView: View {
             HStack(spacing: 12) {
                 Image(systemName: meal.symbol).font(.body).frame(width: 24).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(meal.name).font(.blockTitle).accessibilityAddTraits(.isHeader)
+                    Text(meal.name).font(.blockTitle).lineLimit(1).minimumScaleFactor(0.6).accessibilityAddTraits(.isHeader)
                     if let total = nutrition.summary.byMeal[meal.id] { Text(mealSummary(total)).font(.footnote).foregroundStyle(Palette.inkSecondary) }
                 }
                 Spacer()

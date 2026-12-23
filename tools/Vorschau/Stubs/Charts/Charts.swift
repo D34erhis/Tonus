@@ -130,10 +130,14 @@ public struct _AM: AxisMark { let make: @MainActor (_Env) -> _Node?; public func
 }
 @MainActor @resultBuilder public enum AxisContentBuilder { public static func buildBlock<C: AxisContent>(_ content: C) -> C { content } }
 public struct AxisMarkPosition: Sendable { public static let automatic = AxisMarkPosition(), leading = AxisMarkPosition(), trailing = AxisMarkPosition(), bottom = AxisMarkPosition() }
+public protocol PositionScaleRange {}
+public struct PlotDimensionScaleRange: PositionScaleRange {}
+extension PositionScaleRange where Self == PlotDimensionScaleRange { public static func plotDimension(padding: CGFloat) -> PlotDimensionScaleRange { PlotDimensionScaleRange() }; public static func plotDimension(startPadding: CGFloat = 0, endPadding: CGFloat = 0) -> PlotDimensionScaleRange { PlotDimensionScaleRange() } }
 public struct AxisMarkPreset: Sendable { public static let automatic = AxisMarkPreset() }
 public struct AxisMarkValues: Sendable { let n: Int?; public static let automatic = AxisMarkValues(n: nil); public static func automatic(desiredCount: Int? = nil, roundLowerBound: Bool? = nil, roundUpperBound: Bool? = nil) -> AxisMarkValues { AxisMarkValues(n: desiredCount) } }
 public struct AxisValue { let v: _V; public let index: Int; public func `as`<P: Plottable>(_ type: P.Type) -> P? { switch v { case let .s(s): s as? P; case let .n(n): n as? P; case let .d(d): d as? P } } }
 public struct AxisMarks<Content: AxisMark>: AxisContent { public let _axis: _Axis; public init(preset: AxisMarkPreset = .automatic, position: AxisMarkPosition = .automatic, values: AxisMarkValues = .automatic, @AxisMarkBuilder content: @escaping (AxisValue) -> Content) { _axis = _Axis(count: values.n) { v, e in content(v)._label(e) } } }
+extension AxisMarks { public init<V: Plottable>(preset: AxisMarkPreset = .automatic, position: AxisMarkPosition = .automatic, values: [V], @AxisMarkBuilder content: @escaping (AxisValue) -> Content) { _axis = _Axis(count: values.count) { v, e in content(v)._label(e) } } }
 public struct AxisGridLine: AxisMark { public init(centered: Bool? = nil, stroke: StrokeStyle? = nil) {}; public func _label(_ e: _Env) -> _Node? { nil } }
 public struct AxisValueLabel<Content: View>: AxisMark { let make: (@MainActor (_Env) -> _Node)?; public init(centered: Bool? = nil, anchor: UnitPoint? = nil, @ViewBuilder content: () -> Content) { let c = content(); make = { c._single($0) } }; public func _label(_ e: _Env) -> _Node? { make?(e) } }
 extension AxisValueLabel where Content == Never { public init(centered: Bool? = nil, anchor: UnitPoint? = nil) { make = nil } }
@@ -143,4 +147,5 @@ extension View {
     public func chartYAxis<C: AxisContent>(@AxisContentBuilder content: () -> C) -> some View { _setting("yAxis", content()._axis) }
     public func chartXSelection<P: Plottable>(value: Binding<P?>) -> some View { self }
     public func chartYScale<P: Plottable & Comparable>(domain: ClosedRange<P>) -> some View { _setting("yDomain", domain) }
+    public func chartXScale<R: PositionScaleRange>(range: R) -> some View { self }
 }

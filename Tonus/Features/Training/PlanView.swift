@@ -62,11 +62,12 @@ struct PlanView: View {
                 app.save(copy)
             }
         }
-        .confirmationDialog("Plan löschen?", isPresented: $confirmsDelete, titleVisibility: .visible) {
+        .alert("Plan löschen?", isPresented: $confirmsDelete) {
             Button("Löschen", role: .destructive) {
                 if let plan { app.delete(plan) }
                 dismiss()
             }
+            Button("Abbrechen", role: .cancel) {}
         } message: { Text("Deine protokollierten Trainings bleiben erhalten.") }
         .sheet(isPresented: $showsBuilder) { PlanBuilderView(muscles: Set(plan?.split == .custom ? plan?.focus ?? [] : [])) }
     }

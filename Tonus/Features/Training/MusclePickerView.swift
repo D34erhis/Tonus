@@ -217,7 +217,7 @@ struct MusclePickerView: View {
     init(selection: Set<Muscle> = []) { _selection = State(initialValue: selection) }
 
     /// Platz für Schnellauswahl, Umschalter und Erklärung unter der Karte.
-    private static let controls: CGFloat = 200
+    private static let controls: CGFloat = 218
 
     var body: some View {
         GeometryReader { proxy in
@@ -239,15 +239,26 @@ struct MusclePickerView: View {
             if !selection.isEmpty { ToolbarItem(placement: .topBarTrailing) { Button("Leeren") { withAnimation(.snappy) { selection = [] } } } }
         }
         .bottomBar {
-            HStack(spacing: 10) {
-                Button("Wochenplan") { showsPlan = true }
-                    .buttonStyle(.besidePrimary())
-                    .accessibilityHint(selection.isEmpty ? "Erstellt einen Plan für die ganze Woche" : "Erstellt aus der Auswahl einen Plan für die ganze Woche")
-                NavigationLink(selection.isEmpty ? "Ganzkörper für heute" : "Einheit für heute", value: Route.proposal(SessionRequest(muscles: selection)))
-                    .buttonStyle(.primary)
-                    .accessibilityIdentifier("muscles.session")
+            // Bei großer Schrift untereinander.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { planButton(fullWidth: false); sessionButton }
+                VStack(spacing: 10) { sessionButton; planButton(fullWidth: true) }
             }
         }
         .sheet(isPresented: $showsPlan) { PlanBuilderView(muscles: selection) }
+    }
+
+    private func planButton(fullWidth: Bool) -> some View {
+        Button("Wochenplan") { showsPlan = true }
+            .buttonStyle(.besidePrimary(fullWidth: fullWidth))
+            .lineLimit(1)
+            .accessibilityHint(selection.isEmpty ? "Erstellt einen Plan für die ganze Woche" : "Erstellt aus der Auswahl einen Plan für die ganze Woche")
+    }
+
+    private var sessionButton: some View {
+        NavigationLink(selection.isEmpty ? "Ganzkörper für heute" : "Einheit für heute", value: Route.proposal(SessionRequest(muscles: selection)))
+            .buttonStyle(.primary)
+            .lineLimit(1)
+            .accessibilityIdentifier("muscles.session")
     }
 }

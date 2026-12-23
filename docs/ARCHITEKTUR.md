@@ -50,11 +50,15 @@ Löschungen müssen als Marke erhalten bleiben. Unlesbare Dokumente werden über
 | Fachlogik | `Packages/TonusCore/Tests` | Linux, macOS |
 | App-Schicht | `TonusTests` | Linux mit Nachbildungen, iOS-Simulator |
 | Verschlüsselung, Bildbegriffe | `TonusTests` (nur iOS) | iOS-Simulator |
+| Bildertour: jeder Bildschirm hell, dunkel und mit großer Schrift | `ScreenTourTests` | iOS-Simulator |
 | Wege durch die App | `TonusUITests` | iOS-Simulator |
 
 `tools/Vorschau` bildet die benutzten Teile von SwiftUI und anderen Apple-Bibliotheken nach. Damit lassen sich ohne Mac
 Typen prüfen, Tests ausführen und Bildschirme zeichnen. Signaturen und Darstellung dort sind selbst geschrieben. Ein
 fehlerfreier Lauf ist ein starkes Indiz, aber kein Beweis, dass Xcode die App baut.
+
+Die Liste der Bildschirme (`TonusTests/Screens.swift`) nutzen beide: die gezeichnete Vorschau und die Bildertour. Die
+Bilder der Tour liegen nach jedem Lauf im Artefakt *simulator-ergebnisse*, `manifest.json` darin nennt ihre Namen.
 
 ## Erweitern
 

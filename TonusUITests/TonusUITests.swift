@@ -104,8 +104,11 @@ final class TonusUITests: XCTestCase {
         XCTAssertTrue(any("Geschafft").waitForExistence(timeout: 10))
         keep("Auswertung")
         tap("summary.save")
-        app.tabBars.buttons["Heute"].tap()
+        // Danach steht die Startseite da, und der Reiter „Training“ zeigt wieder den Plan statt der erledigten Einheit.
         XCTAssertTrue(any("Heute geschafft").waitForExistence(timeout: 10))
+        keep("Heute nach dem Training")
+        app.tabBars.buttons["Training"].tap()
+        XCTAssertTrue(app.buttons["training.muscles"].waitForExistence(timeout: 10))
     }
 
     // MARK: Ernährung
@@ -152,17 +155,15 @@ final class TonusUITests: XCTestCase {
     // MARK: Alle Bereiche
 
     func testEveryTabOpensWithData() {
-        for style in [XCUIDevice.Appearance.light, .dark] {
-            XCUIDevice.shared.appearance = style
-            launch("-uitest-data")
+        for isDark in [false, true] {
+            if isDark { launch("-uitest-data", "-uitest-dark") } else { launch("-uitest-data") }
             for tab in ["Heute", "Training", "Ernährung", "Fortschritt"] {
                 let button = app.tabBars.buttons[tab]
                 XCTAssertTrue(button.waitForExistence(timeout: 20))
                 button.tap()
-                keep(tab + (style == .dark ? " dunkel" : " hell"))
+                keep(tab + (isDark ? " dunkel" : " hell"))
             }
             XCTAssertEqual(app.state, .runningForeground)
         }
-        XCUIDevice.shared.appearance = .light
     }
 }

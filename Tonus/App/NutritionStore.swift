@@ -61,7 +61,8 @@ final class NutritionStore {
     func show(_ day: DayKey) {
         self.day = day
         _ = attempt {
-            entries = try store.fetch(DiaryEntry.self, days: day ... day)
+            // Nach dem Eintragen geordnet, damit ein geänderter Eintrag an seinem Platz bleibt.
+            entries = try store.fetch(DiaryEntry.self, days: day ... day).sorted { ($0.createdAt, $0.id.uuidString) < ($1.createdAt, $1.id.uuidString) }
             water = try store.fetch(WaterEntry.self, days: day ... day)
             recent = try store.recent(DiaryEntry.self, limit: 240)
         }

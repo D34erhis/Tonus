@@ -55,11 +55,12 @@ private struct LaunchFailureView: View {
         .page()
         // Startet iOS die App im Hintergrund bei gesperrtem iPhone, ist die Datenbank noch verschlüsselt.
         .onChange(of: phase, initial: true) { _, new in if new == .active { retry() } }
-        .confirmationDialog("Alle Daten auf diesem iPhone löschen?", isPresented: $confirmsReset, titleVisibility: .visible) {
+        .alert("Alle Daten auf diesem iPhone löschen?", isPresented: $confirmsReset) {
             Button("Löschen und neu beginnen", role: .destructive) {
                 if let database { for suffix in ["", "-wal", "-shm"] { try? FileManager.default.removeItem(atPath: database.path + suffix) } }
                 retry()
             }
+            Button("Abbrechen", role: .cancel) {}
         }
     }
 }
