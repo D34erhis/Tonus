@@ -81,7 +81,8 @@ struct BarcodeCamera: UIViewRepresentable {
             guard session.canAddOutput(output) else { return }
             session.addOutput(output)
             output.setMetadataObjectsDelegate(self, queue: .main)
-            output.metadataObjectTypes = [.ean13, .ean8].filter(output.availableMetadataObjectTypes.contains)
+            let wanted: [AVMetadataObject.ObjectType] = [.ean13, .ean8]
+            output.metadataObjectTypes = wanted.filter { output.availableMetadataObjectTypes.contains($0) }
             device = camera
             guard (try? camera.lockForConfiguration()) != nil else { return }
             if camera.isFocusModeSupported(.continuousAutoFocus) { camera.focusMode = .continuousAutoFocus }

@@ -42,10 +42,11 @@ enum BackupCrypto {
     }
 
     private static func key(_ password: String, salt: Data, rounds: UInt32) throws -> SymmetricKey {
-        var derived = [UInt8](repeating: 0, count: 32)
+        let length = 32
+        var derived = [UInt8](repeating: 0, count: length)
         let secret = Array(password.utf8).map { CChar(bitPattern: $0) }
         let status = salt.withUnsafeBytes { salt in
-            CCKeyDerivationPBKDF(CCPBKDFAlgorithm(kCCPBKDF2), secret, secret.count, salt.bindMemory(to: UInt8.self).baseAddress, salt.count, CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256), rounds, &derived, derived.count)
+            CCKeyDerivationPBKDF(CCPBKDFAlgorithm(kCCPBKDF2), secret, secret.count, salt.bindMemory(to: UInt8.self).baseAddress, salt.count, CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256), rounds, &derived, length)
         }
         guard status == kCCSuccess else { throw BackupCryptoError.damaged }
         return SymmetricKey(data: derived)

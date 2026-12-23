@@ -60,8 +60,11 @@ final class AppLock {
     }
 
     private func hide() {
-        window?.isHidden = true
-        window = nil
+        guard let window else { return }
+        window.isHidden = true
+        self.window = nil
+        // Ohne Schlüsselfenster käme danach keine Tastatur mehr.
+        window.windowScene?.windows.first { $0.windowLevel == .normal && !$0.isHidden }?.makeKey()
     }
 }
 

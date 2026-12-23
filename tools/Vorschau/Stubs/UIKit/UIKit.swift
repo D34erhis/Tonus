@@ -21,6 +21,8 @@ public struct Selector: Hashable, Sendable { public init(_ name: String) {} }
 open class CALayer: NSObject {}
 @MainActor public class UIEvent: NSObject {}
 @MainActor open class UIWindow: UIView {
+    public weak var windowScene: UIWindowScene?
+    public func makeKey() {}
     public init(windowScene: UIWindowScene) { super.init(frame: .zero) }
     public struct Level: RawRepresentable, Sendable {
         public var rawValue: CGFloat
