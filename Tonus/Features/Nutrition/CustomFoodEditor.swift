@@ -24,7 +24,7 @@ struct CustomFoodEditor: View {
 struct CustomFoodForm: View {
     @Environment(AppModel.self) private var app
     @State var food: CustomFood
-    let notice: LocalizedStringKey?
+    let notice: String.LocalizationValue?
     let done: (CustomFood) -> Void
 
     @State private var showsMore = false
@@ -58,7 +58,7 @@ struct CustomFoodForm: View {
     private func form(_ proxy: ScrollViewProxy) -> some View {
         Form {
             Section {
-                if let notice { Text(notice).font(.subheadline) }
+                if let notice { Text(unhyphenated: notice).font(.subheadline) }
                 TextField("Name", text: $food.name).focused($focus, equals: .name).id(Field.name).accessibilityIdentifier("custom.name")
                 TextField("Marke (freiwillig)", text: Binding(get: { food.brand ?? "" }, set: { food.brand = $0.isEmpty ? nil : $0 })).focused($focus, equals: .brand).id(Field.brand)
                 Picker("Kategorie", selection: $food.category) { ForEach(FoodCategory.allCases) { Text($0.title).tag($0) } }

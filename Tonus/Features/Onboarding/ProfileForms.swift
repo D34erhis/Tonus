@@ -18,10 +18,10 @@ struct BodyDataForm: View {
             row("Referenzwerte") {
                 Picker("Referenzwerte", selection: $profile.nutrientReference) { ForEach(NutrientReference.allCases) { Text($0.title).tag($0) } }.tint(Palette.ink)
             }
-            Text("Alles ist freiwillig. Das Alter sorgt für passende Belastung, die Größe für passende Geräte und Höhen. Größe und Gewicht zusammen ergeben den Eiweiß-Referenzwert, aber nie ein Kalorienziel. Vitamine und Mineralstoffe haben bei Frauen und Männern teils andere Referenzwerte.")
+            Text(unhyphenated: "Alles ist freiwillig. Das Alter sorgt für passende Belastung, die Größe für passende Geräte und Höhen. Größe und Gewicht zusammen ergeben den Eiweiß-Referenzwert, aber nie ein Kalorienziel. Vitamine und Mineralstoffe haben bei Frauen und Männern teils andere Referenzwerte.")
                 .font(.footnote).foregroundStyle(Palette.inkSecondary).padding(.top, 14)
             if profile.isMinor {
-                Text("Unter 18 plant der Coach mit moderaten Gewichten, mehr Technik und genug Pausen. Abnehmziele gibt es in dieser App nicht.")
+                Text(unhyphenated: "Unter 18 plant der Coach mit moderaten Gewichten, mehr Technik und genug Pausen. Abnehmziele gibt es in dieser App nicht.")
                     .font(.footnote).foregroundStyle(Palette.ink).padding(.top, 10)
             }
         }
@@ -83,7 +83,7 @@ struct LevelForm: View {
                     }
                 }
                 if profile.planningLevel < profile.level {
-                    Text("Der Coach richtet sich auch nach deiner Trainingszeit und plant zuerst wie beim Level „\(profile.planningLevel.title)“.")
+                    Text(unhyphenated: "Der Coach richtet sich auch nach deiner Trainingszeit und plant zuerst wie beim Level „\(profile.planningLevel.title)“.")
                         .font(.footnote).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -110,7 +110,7 @@ struct StyleForm: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             SelectionChips(items: TrainingStyle.allCases, title: \.title, selection: $profile.styles)
-            Text("Mehrere sind möglich. Sie bestimmen Wiederholungen, Pausen und Übungsauswahl.").font(.footnote).foregroundStyle(Palette.inkSecondary)
+            Text(unhyphenated: "Mehrere sind möglich. Sie bestimmen Wiederholungen, Pausen und Übungsauswahl.").font(.footnote).foregroundStyle(Palette.inkSecondary)
         }
     }
 }
@@ -142,7 +142,7 @@ struct LimitationsForm: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Was soll geschont werden?").font(.system(.body, weight: .semibold))
                 SelectionChips(items: Joint.allCases, title: \.title, selection: $profile.limitations)
-                Text("Übungen mit hoher Belastung für diese Gelenke plant der Coach nicht ein. Bei Schmerzen oder Verletzungen ersetzt das keine ärztliche Einschätzung.").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                Text(unhyphenated: "Übungen mit hoher Belastung für diese Gelenke plant der Coach nicht ein. Bei Schmerzen oder Verletzungen ersetzt das keine ärztliche Einschätzung.").font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
             VStack(alignment: .leading, spacing: 6) {
                 Text("Übungen, die du nicht machen willst").font(.system(.body, weight: .semibold))

@@ -56,11 +56,11 @@ struct ExerciseProgressView: View {
             VStack(alignment: .leading, spacing: 10) {
                 if let trend = state.weeklyTrend {
                     let percent = trend * 100
-                    Text(percent > 0.3 ? "Du wirst hier stärker, zuletzt um etwa \(Fmt.number(percent)) % pro Woche." : (percent < -0.3 ? "Zuletzt ging es etwas zurück. Das passiert bei Stress, wenig Schlaf oder nach Pausen." : "Du hältst dein Niveau. Neue Reize oder etwas mehr Schlaf bringen oft wieder Bewegung hinein."))
+                    Text(unhyphenated: percent > 0.3 ? "Du wirst hier stärker, zuletzt um etwa \(Fmt.number(percent)) % pro Woche." : (percent < -0.3 ? "Zuletzt ging es etwas zurück. Das passiert bei Stress, wenig Schlaf oder nach Pausen." : "Du hältst dein Niveau. Neue Reize oder etwas mehr Schlaf bringen oft wieder Bewegung hinein."))
                 } else {
-                    Text("Für einen Trend braucht der Coach mindestens vier Einheiten über zwei Wochen.")
+                    Text(unhyphenated: "Für einen Trend braucht der Coach mindestens vier Einheiten über zwei Wochen.")
                 }
-                Text("Berechnet aus deinen besten Sätzen und der angegebenen Reserve.").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                Text(unhyphenated: "Berechnet aus deinen besten Sätzen und der angegebenen Reserve.").font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
         }
     }

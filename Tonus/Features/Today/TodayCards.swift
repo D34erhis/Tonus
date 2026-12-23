@@ -73,7 +73,7 @@ struct SessionCard: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Heute ist Pause").font(.heroTitle)
-                Text("In der Pause passen sich Muskeln an. \(nextText(session))").foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
+                Text(unhyphenated: "In der Pause passen sich Muskeln an. \(nextText(session))").foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
             }
             NavigationLink("Einheit ansehen", value: Route.session(plan: plan.id, session: session.id)).buttonStyle(.secondary)
         }
@@ -83,7 +83,7 @@ struct SessionCard: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Womit willst du anfangen?").font(.heroTitle)
-                Text("Ein Wochenplan gibt dir die Richtung vor. Oder du wählst einfach Muskeln für heute.").foregroundStyle(Palette.inkSecondary)
+                Text(unhyphenated: "Ein Wochenplan gibt dir die Richtung vor. Oder du wählst einfach Muskeln für heute.").foregroundStyle(Palette.inkSecondary)
             }
             Button("Wochenplan erstellen", action: createPlan).buttonStyle(.primary)
             NavigationLink("Muskeln auswählen", value: Route.muscles()).buttonStyle(.secondary)
@@ -208,7 +208,7 @@ struct ActivityCard: View {
                     Figure(value: today?.sleepHours.map { Fmt.number($0) + " Std." } ?? "–", label: "Schlaf")
                 }
                 if today?.steps == nil, today?.sleepHours == nil {
-                    Text(app.health.lastError == nil ? "Für heute liegen noch keine Daten vor. Freigaben findest du in der Health-App unter Teilen, Apps." : "Apple Health ist gerade nicht erreichbar.")
+                    Text(unhyphenated: app.health.lastError == nil ? "Für heute liegen noch keine Daten vor. Freigaben findest du in der Health-App unter Teilen, Apps." : "Apple Health ist gerade nicht erreichbar.")
                         .font(.footnote).foregroundStyle(Palette.inkSecondary)
                 }
             }
@@ -217,7 +217,7 @@ struct ActivityCard: View {
 
     private var connect: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Zeigt Schritte, Strecke, aktive Minuten und Schlaf aus Apple Health. Der Coach berücksichtigt den Schlaf bei deiner Tagesform. Alles bleibt auf dem iPhone.")
+            Text(unhyphenated: "Zeigt Schritte, Strecke, aktive Minuten und Schlaf aus Apple Health. Der Coach berücksichtigt den Schlaf bei deiner Tagesform. Alles bleibt auf dem iPhone.")
                 .foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
             Button(isConnecting ? "Verbinde …" : "Mit Apple Health verbinden") {
                 run { if await !app.connectHealth(writing: false) { offersSensor = true } }
@@ -229,7 +229,7 @@ struct ActivityCard: View {
 
     private var sensor: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(StepSensor.isAvailable ? "Apple Health ist in dieser Installation nicht freigeschaltet. Schritte und Strecke kann Tonus stattdessen vom Bewegungssensor des iPhones lesen." : "Apple Health ist in dieser Installation nicht freigeschaltet.")
+            Text(unhyphenated: StepSensor.isAvailable ? "Apple Health ist in dieser Installation nicht freigeschaltet. Schritte und Strecke kann Tonus stattdessen vom Bewegungssensor des iPhones lesen." : "Apple Health ist in dieser Installation nicht freigeschaltet.")
                 .foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
             if StepSensor.isAvailable {
                 Button("Bewegungssensor verwenden") { run { await app.connectSensor() } }.buttonStyle(.secondaryCompact).disabled(isConnecting)
@@ -262,13 +262,13 @@ struct RecoveryCard: View {
                     BodyMapThumbnail { states[$0] == .fresh ? nil : states[$0]?.tint }.frame(height: 180)
                     VStack(alignment: .leading, spacing: 10) {
                         if busy.isEmpty {
-                            Text("Alle Muskeln sind voraussichtlich bereit.")
+                            Text(unhyphenated: "Alle Muskeln sind voraussichtlich bereit.")
                         } else {
                             let loaded = busy.filter { states[$0] == .loaded }, recovering = busy.filter { states[$0] == .recovering }
                             if !loaded.isEmpty { group(.loaded, loaded) }
                             if !recovering.isEmpty { group(.recovering, recovering) }
                         }
-                        Text("Grobe Schätzung aus deinem Protokoll, keine Messung.").font(.caption).foregroundStyle(Palette.inkTertiary)
+                        Text(unhyphenated: "Grobe Schätzung aus deinem Protokoll, keine Messung.").font(.caption).foregroundStyle(Palette.inkTertiary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }

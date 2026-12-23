@@ -118,7 +118,7 @@ struct MuscleSelector: View {
                 }
                 Text(touched.role).font(.subheadline).foregroundStyle(Palette.inkSecondary).multilineTextAlignment(.center)
             } else {
-                Text("Tippe auf die Muskeln, die du trainieren willst.").font(.subheadline).foregroundStyle(Palette.inkSecondary)
+                Text(unhyphenated: "Tippe auf die Muskeln, die du trainieren willst.").font(.subheadline).foregroundStyle(Palette.inkSecondary)
             }
         }
         .frame(maxWidth: .infinity, minHeight: 58, alignment: .top)

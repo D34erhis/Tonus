@@ -62,12 +62,21 @@ extension ButtonStyle where Self == RowButtonStyle {
 
 /// Abschnitt mit Überschrift. Bewusst ohne Kasten: Weißraum gliedert.
 struct Block<Content: View, Accessory: View>: View {
-    let title: LocalizedStringKey
+    let title: Text
     @ViewBuilder var accessory: Accessory
     @ViewBuilder var content: Content
 
     init(_ title: LocalizedStringKey, @ViewBuilder accessory: () -> Accessory, @ViewBuilder content: () -> Content) {
-        self.title = title
+        self.init(text: Text(title), accessory: accessory, content: content)
+    }
+
+    /// Für Namen, die der Nutzer selbst vergeben hat.
+    init(verbatim title: String, @ViewBuilder accessory: () -> Accessory, @ViewBuilder content: () -> Content) {
+        self.init(text: Text(verbatim: title), accessory: accessory, content: content)
+    }
+
+    private init(text: Text, accessory: () -> Accessory, content: () -> Content) {
+        title = text
         self.accessory = accessory()
         self.content = content()
     }
@@ -75,7 +84,7 @@ struct Block<Content: View, Accessory: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
-                Text(title).font(.blockTitle).foregroundStyle(Palette.ink)
+                title.font(.blockTitle).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 12)
                 accessory.font(.subheadline).foregroundStyle(Palette.inkSecondary)
@@ -90,17 +99,27 @@ extension Block where Accessory == EmptyView {
     init(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) {
         self.init(title, accessory: { EmptyView() }, content: content)
     }
+
+    init(verbatim title: String, @ViewBuilder content: () -> Content) {
+        self.init(verbatim: title, accessory: { EmptyView() }, content: content)
+    }
 }
 
-/// Erklärung unter einem Listenabschnitt. Der Text kommt fertig übersetzt an: Bei Texten mit bekannter Sprache misst iOS
-/// Fußnoten mit Silbentrennung, zeichnet sie ohne und kürzt sie dann mit „…“.
+extension Text {
+    /// Für Sätze, die über mehrere Zeilen laufen. Texte mit bekannter Sprache trennt iOS am Zeilenende nach Silben, rechnet
+    /// den Trennstrich aber nicht in die Breite ein. Dann passt der Text nicht in seine eigene Fläche und endet mit „…“.
+    /// Fertig übersetzter Text ohne Sprachangabe wird nicht getrennt und ist immer vollständig zu sehen.
+    init(unhyphenated key: String.LocalizationValue) { self.init(verbatim: String(localized: key)) }
+}
+
+/// Erklärung unter einem Listenabschnitt.
 struct SectionNote: View {
-    private let text: String
+    private let text: Text
 
-    init(_ key: String.LocalizationValue) { text = String(localized: key) }
-    init(verbatim string: String) { text = string }
+    init(_ key: String.LocalizationValue) { text = Text(unhyphenated: key) }
+    init(verbatim string: String) { text = Text(verbatim: string) }
 
-    var body: some View { Text(verbatim: text).fixedSize(horizontal: false, vertical: true) }
+    var body: some View { text.fixedSize(horizontal: false, vertical: true) }
 }
 
 struct Hairline: View {
@@ -310,14 +329,14 @@ struct Figure: View {
 /// Leerer Zustand mit einer klaren nächsten Handlung.
 struct EmptyHint: View {
     let title: LocalizedStringKey
-    let text: LocalizedStringKey
+    let text: String.LocalizationValue
     var actionTitle: LocalizedStringKey?
     var action: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title).font(.system(.body, weight: .semibold))
-            Text(text).font(.subheadline).foregroundStyle(Palette.inkSecondary)
+            Text(unhyphenated: text).font(.subheadline).foregroundStyle(Palette.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let actionTitle, let action {
                 Button(actionTitle, action: action).buttonStyle(.secondaryCompact).padding(.top, 4)

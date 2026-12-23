@@ -36,7 +36,7 @@ struct NutritionReviewView: View {
                     insights(review)
                     trends
                 }
-                Text("Die Hinweise ersetzen keine Ernährungsberatung. Mit Essen verbundene Sorgen besprichst du am besten mit einer Ärztin, einem Arzt oder jemandem, dem du vertraust.")
+                Text(unhyphenated: "Die Hinweise ersetzen keine Ernährungsberatung. Mit Essen verbundene Sorgen besprichst du am besten mit einer Ärztin, einem Arzt oder jemandem, dem du vertraust.")
                     .font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
             .padding(Space.page)
@@ -64,11 +64,11 @@ struct NutritionReviewView: View {
                             if let foods = sources[insight.nutrient], !foods.isEmpty { Text("Steckt zum Beispiel in: \(Fmt.list(foods))").font(.subheadline).fixedSize(horizontal: false, vertical: true) }
                         }
                     }
-                    Text("Berücksichtigt sind nur Nährstoffe, zu denen genug Angaben vorliegen.").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                    Text(unhyphenated: "Berücksichtigt sind nur Nährstoffe, zu denen genug Angaben vorliegen.").font(.footnote).foregroundStyle(Palette.inkSecondary)
                 }
             }
         } else if review.days.count >= 3 {
-            Block("Nährstoffe") { Text("Bei den Nährstoffen mit genügend Angaben fällt im Schnitt nichts auf.") }
+            Block("Nährstoffe") { Text(unhyphenated: "Bei den Nährstoffen mit genügend Angaben fällt im Schnitt nichts auf.") }
         }
     }
 

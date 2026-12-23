@@ -49,7 +49,7 @@ struct WorkoutView: View {
             Button("Ja") { Task { _ = await NotificationService.requestPermission() } }
             Button("Nein", role: .cancel) { app.updateSettings { $0.restSound = false } }
         } message: {
-            Text("Dann meldet sich Tonus auch bei gesperrtem iPhone, wenn es weitergeht. iOS fragt dich danach nach der Erlaubnis für Mitteilungen.")
+            Text(unhyphenated: "Dann meldet sich Tonus auch bei gesperrtem iPhone, wenn es weitergeht. iOS fragt dich danach nach der Erlaubnis für Mitteilungen.")
         }
         .task { await offerRestNotification() }
         .onAppear { updateIdleTimer(true) }
@@ -130,7 +130,7 @@ private struct WarmupPage: View {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Aufwärmen").font(.screenTitle)
-                    Text("Bereitet Gelenke und Muskeln auf die heutigen Übungen vor.").foregroundStyle(Palette.inkSecondary)
+                    Text(unhyphenated: "Bereitet Gelenke und Muskeln auf die heutigen Übungen vor.").foregroundStyle(Palette.inkSecondary)
                 }
                 VStack(spacing: 0) {
                     ForEach(workout.warmup) { planned in
@@ -415,7 +415,7 @@ private struct FeedbackView: View {
                 Chip(title: String(localized: "Unangenehm im Gelenk"), isOn: logged.discomfort) { workout.toggleDiscomfort() }
             }
             if logged.discomfort {
-                Text("Der Coach schlägt dir eine angenehmere Alternative vor. Bei anhaltenden Schmerzen bitte ärztlich abklären lassen.")
+                Text(unhyphenated: "Der Coach schlägt dir eine angenehmere Alternative vor. Bei anhaltenden Schmerzen bitte ärztlich abklären lassen.")
                     .font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
         }

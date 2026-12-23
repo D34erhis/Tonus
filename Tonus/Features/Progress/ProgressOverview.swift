@@ -145,7 +145,7 @@ struct ProgressOverview: View {
                 BodyMapThumbnail(showsFibers: true) { muscle in sets[muscle].flatMap { $0 >= 0.5 ? Palette.red.opacity(0.3 + 0.7 * $0 / most) : nil } }.frame(height: 200)
                 VStack(alignment: .leading, spacing: 8) {
                     let top = sets.sorted { ($1.value, $0.key.rawValue) < ($0.value, $1.key.rawValue) }.prefix(4)
-                    if top.isEmpty { Text("In den letzten 7 Tagen hast du nicht trainiert.").foregroundStyle(Palette.inkSecondary) }
+                    if top.isEmpty { Text(unhyphenated: "In den letzten 7 Tagen hast du nicht trainiert.").foregroundStyle(Palette.inkSecondary) }
                     ForEach(Array(top), id: \.key) { muscle, count in
                         HStack {
                             Text(muscle.title).font(.subheadline).lineLimit(1).minimumScaleFactor(0.8)
@@ -153,7 +153,7 @@ struct ProgressOverview: View {
                             Text(Fmt.number(count)).font(.system(.subheadline, weight: .semibold)).monospacedDigit()
                         }
                     }
-                    if !top.isEmpty { Text("Sätze der letzten 7 Tage, Hilfsmuskeln zählen halb").font(.caption).foregroundStyle(Palette.inkTertiary) }
+                    if !top.isEmpty { Text(unhyphenated: "Sätze der letzten 7 Tage, Hilfsmuskeln zählen halb").font(.caption).foregroundStyle(Palette.inkTertiary) }
                 }
             }
         }

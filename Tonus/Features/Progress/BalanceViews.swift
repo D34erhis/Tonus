@@ -25,7 +25,7 @@ struct MuscleBalanceView: View {
                 BodyMapThumbnail(showsFibers: true) { muscle in sets[muscle].flatMap { $0 >= 0.25 ? Palette.red.opacity(0.3 + 0.7 * $0 / most) : nil } }
                     .frame(height: 320).frame(maxWidth: .infinity)
                 Block("Sätze pro Woche") {
-                    if sets.isEmpty { Text("In diesem Zeitraum hast du nicht trainiert.").foregroundStyle(Palette.inkSecondary) } else {
+                    if sets.isEmpty { Text(unhyphenated: "In diesem Zeitraum hast du nicht trainiert.").foregroundStyle(Palette.inkSecondary) } else {
                         MuscleSetsChart(sets: volume, rules: TrainingRules(app.profile), includesEmpty: true, limit: 30)
                     }
                 }
@@ -69,7 +69,7 @@ struct ActivityHistoryView: View {
             VStack(alignment: .leading, spacing: Space.block) {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Aktivität und Schlaf").font(.screenTitle)
-                    Text(app.usesSensor ? "Die letzten 7 Tage vom Bewegungssensor" : "Die letzten 14 Tage aus Apple Health").foregroundStyle(Palette.inkSecondary)
+                    Text(unhyphenated: app.usesSensor ? "Die letzten 7 Tage vom Bewegungssensor" : "Die letzten 14 Tage aus Apple Health").foregroundStyle(Palette.inkSecondary)
                 }
                 if app.health.days.isEmpty {
                     if app.health.isLoading { ProgressView().frame(maxWidth: .infinity, minHeight: 120) } else { EmptyHint(title: "Keine Daten", text: app.usesSensor ? "Prüfe in den iPhone-Einstellungen, ob Tonus Bewegung und Fitness lesen darf." : "Prüfe in der Health-App unter Teilen, Apps, ob Tonus lesen darf.") }
@@ -108,7 +108,7 @@ struct ActivityHistoryView: View {
                     }
                     Text(summary(steps, minutes)).fixedSize(horizontal: false, vertical: true)
                     Text(ActivityLevel.recommendation(age: app.profile.ageYears)).font(.footnote).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
-                    Text("Grobe Einordnung. Liegt das iPhone zu Hause, fehlen Schritte.").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                    Text(unhyphenated: "Grobe Einordnung. Liegt das iPhone zu Hause, fehlen Schritte.").font(.footnote).foregroundStyle(Palette.inkSecondary)
                 }
             }
         }

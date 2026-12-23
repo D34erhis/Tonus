@@ -89,9 +89,9 @@ struct PlanBuilderView: View {
                 HStack(spacing: 16) {
                     BodyMapThumbnail(muscles: muscles).frame(height: 120)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(muscles.isEmpty ? (split == .custom ? "Muskeln auswählen" : "Ausgeglichen") : LocalizedStringKey(Muscle.allCases.filter(muscles.contains).summary))
+                        Text(verbatim: muscles.isEmpty ? (split == .custom ? String(localized: "Muskeln auswählen") : String(localized: "Ausgeglichen")) : Muscle.allCases.filter(muscles.contains).summary)
                             .foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
-                        if split != .custom { Text("Gewählte Muskeln bekommen etwas mehr Sätze.").font(.footnote).foregroundStyle(Palette.inkSecondary) }
+                        if split != .custom { Text(unhyphenated: "Gewählte Muskeln bekommen etwas mehr Sätze.").font(.footnote).foregroundStyle(Palette.inkSecondary) }
                     }
                     Spacer()
                     Image(systemName: "chevron.right").font(.system(.footnote, weight: .semibold)).foregroundStyle(Palette.inkTertiary)
@@ -159,7 +159,7 @@ struct WeekdayPicker: View {
                     .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
             }
-            Text(weekdays.count == 6 ? "6 Tage pro Woche. Ein Tag bleibt immer frei." : LocalizedStringKey(Count.daysPerWeek(weekdays.count)))
+            Text(verbatim: weekdays.count == 6 ? String(localized: "6 Tage pro Woche. Ein Tag bleibt immer frei.") : Count.daysPerWeek(weekdays.count))
                 .font(.footnote).foregroundStyle(Palette.inkSecondary)
         }
         .onAppear { if weekdays.count != count { weekdays = TrainingRules.weekdays(for: count) } }

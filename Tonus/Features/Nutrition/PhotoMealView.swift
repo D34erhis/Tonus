@@ -71,11 +71,11 @@ struct PhotoMealView: View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Mahlzeit fotografieren").font(.heroTitle)
-                Text("Fotografiere von schräg oben, sodass alles zu sehen ist. Die Erkennung läuft auf dem iPhone, das Bild verlässt es nicht.").foregroundStyle(Palette.inkSecondary)
+                Text(unhyphenated: "Fotografiere von schräg oben, sodass alles zu sehen ist. Die Erkennung läuft auf dem iPhone, das Bild verlässt es nicht.").foregroundStyle(Palette.inkSecondary)
             }
             if UIImagePickerController.isSourceTypeAvailable(.camera) { Button("Foto aufnehmen", systemImage: "camera") { openCamera() }.buttonStyle(.primary) }
             PhotosPicker(selection: $item, matching: .images) { Label("Aus Fotos wählen", systemImage: "photo") }.buttonStyle(.secondary)
-            Text("Ein Foto kann Zutaten und Mengen nur grob zeigen. Du prüfst jeden Vorschlag, bevor er im Tagebuch landet.").font(.footnote).foregroundStyle(Palette.inkSecondary)
+            Text(unhyphenated: "Ein Foto kann Zutaten und Mengen nur grob zeigen. Du prüfst jeden Vorschlag, bevor er im Tagebuch landet.").font(.footnote).foregroundStyle(Palette.inkSecondary)
         }
     }
 

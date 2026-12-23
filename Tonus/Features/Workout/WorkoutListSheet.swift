@@ -36,7 +36,7 @@ struct WorkoutListSheet: View {
                             Button("Training verwerfen", role: .destructive) { end(.discard) }
                             Button("Weiter trainieren", role: .cancel) {}
                         } message: {
-                            Text(workout.doneSets > 0 ? "Noch offen: \(Count.sets(workout.totalSets - workout.doneSets)). Erledigte Sätze zählen, offene nicht." : "Du hast noch keinen Satz abgeschlossen.")
+                            Text(unhyphenated: workout.doneSets > 0 ? "Noch offen: \(Count.sets(workout.totalSets - workout.doneSets)). Erledigte Sätze zählen, offene nicht." : "Du hast noch keinen Satz abgeschlossen.")
                         }
                 }
                 .foregroundStyle(Palette.ink)

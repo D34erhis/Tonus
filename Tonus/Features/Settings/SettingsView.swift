@@ -94,7 +94,7 @@ struct ProfileView: View {
                 Block("Zeit") { ScheduleForm(profile: $draft) }
                 Block("Ausrüstung") { EquipmentPicker(equipment: $draft.equipment) }
                 Block("Rücksicht") { LimitationsForm(profile: $draft) }
-                Text("Ein bestehender Plan bleibt, wie er ist. Erstelle einen neuen, wenn er zu geänderten Angaben passen soll.").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                Text(unhyphenated: "Ein bestehender Plan bleibt, wie er ist. Erstelle einen neuen, wenn er zu geänderten Angaben passen soll.").font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
             .padding(Space.page)
         }

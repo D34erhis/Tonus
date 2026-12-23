@@ -42,12 +42,12 @@ struct SetPanel: View {
     }
 
     private var weightField: some View {
-        ValueStepper(title: weightTitle, value: Binding(get: { set.weight }, set: { new in workout.edit(set.id) { $0.weight = new } }), digits: 2, step: app.advisor.step(for: exercise), start: usesBarbell ? app.settings.barWeight : app.advisor.step(for: exercise))
+        ValueStepper(title: Text(weightTitle), value: Binding(get: { set.weight }, set: { new in workout.edit(set.id) { $0.weight = new } }), digits: 2, step: app.advisor.step(for: exercise), start: usesBarbell ? app.settings.barWeight : app.advisor.step(for: exercise))
             .accessibilityIdentifier("set.weight")
     }
 
     private var repsField: some View {
-        ValueStepper(title: exercise.unilateral ? "Wiederholungen je Seite" : "Wiederholungen",
+        ValueStepper(title: Text(exercise.unilateral ? "Wiederholungen je Seite" : "Wiederholungen"),
                      value: Binding(get: { set.reps.map(Double.init) }, set: { new in workout.edit(set.id) { $0.reps = new.map { Int($0) } } }), digits: 0, step: 1, start: 8)
             .accessibilityIdentifier("set.reps")
     }
@@ -59,7 +59,7 @@ struct SetPanel: View {
         if let start = workout.holdStart, !isCorrection {
             HoldClock(start: start, target: set.seconds ?? 30)
         } else {
-            ValueStepper(title: isMinutes ? "Minuten" : (exercise.unilateral ? "Sekunden je Seite" : "Sekunden"),
+            ValueStepper(title: Text(isMinutes ? "Minuten" : (exercise.unilateral ? "Sekunden je Seite" : "Sekunden")),
                          value: Binding(get: { set.seconds.map { Double($0) / (isMinutes ? 60 : 1) } }, set: { new in workout.edit(set.id) { $0.seconds = new.map { Int(($0 * (isMinutes ? 60 : 1)).rounded()) } } }),
                          digits: 0, step: isMinutes ? 1 : 5, start: isMinutes ? 10 : 30)
         }
@@ -98,7 +98,7 @@ struct SetPanel: View {
 
 /// Große Zahl mit Plus und Minus. Tippen auf die Zahl öffnet die Tastatur.
 struct ValueStepper: View {
-    let title: LocalizedStringKey
+    let title: Text
     @Binding var value: Double?
     let digits: Int
     let step: Double
@@ -117,7 +117,7 @@ struct ValueStepper: View {
                     .accessibilityLabel(title)
                 button("plus", 1)
             }
-            Text(title).font(.footnote).foregroundStyle(Palette.inkSecondary).lineLimit(1).minimumScaleFactor(0.8)
+            title.font(.footnote).foregroundStyle(Palette.inkSecondary).lineLimit(1).minimumScaleFactor(0.8)
         }
         .padding(.vertical, 10)
         .padding(.horizontal, 6)

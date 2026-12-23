@@ -21,7 +21,7 @@ struct ReadinessSheet: View {
                 VStack(alignment: .leading, spacing: 28) {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Wie geht’s dir heute?").font(.heroTitle)
-                        Text("Der Coach passt Gewichte und Umfang an deine Angaben an.").foregroundStyle(Palette.inkSecondary)
+                        Text(unhyphenated: "Der Coach passt Gewichte und Umfang an deine Angaben an.").foregroundStyle(Palette.inkSecondary)
                     }
                     ScaleQuestion(title: "Energie", low: "müde", high: "voller Energie", value: $check.energy)
                     ScaleQuestion(title: "Schlaf", low: "schlecht", high: "sehr gut", note: sleepNote, value: $check.sleep)

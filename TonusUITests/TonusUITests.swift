@@ -150,18 +150,23 @@ final class TonusUITests: XCTestCase {
         tap("today.start", timeout: 20)
         tap("workout.start")
         tap("set.complete")
-        XCUIDevice.shared.press(.home)
-        // Der Simulator braucht einen Moment, bis die Erweiterung zum ersten Mal zeichnet.
-        Thread.sleep(forTimeInterval: 15)
-        keep("Live-Aktivität Home-Bildschirm", wholeScreen: true)
-        XCUIApplication(bundleIdentifier: "com.apple.springboard").coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.03)).press(forDuration: 1.2)
-        keep("Live-Aktivität geöffnet", wholeScreen: true)
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         // Den Sperrknopf gibt es für Tests nur unter diesem Namen, und nur im Simulator. Das zweite Drücken weckt den Bildschirm.
         let lock = NSSelectorFromString("pressLockButton")
         if XCUIDevice.shared.responds(to: lock) {
             for _ in 0 ..< 2 { XCUIDevice.shared.perform(lock); Thread.sleep(forTimeInterval: 3) }
+            // Beim ersten Mal fragt iOS nach der Erlaubnis. Der Simulator spricht Englisch.
+            let allow = system.buttons["Allow"].firstMatch
+            if allow.waitForExistence(timeout: 15) { allow.tap() }
             keep("Live-Aktivität Sperrbildschirm", wholeScreen: true)
+            XCUIDevice.shared.press(.home)
+            Thread.sleep(forTimeInterval: 2)
         }
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 4)
+        keep("Live-Aktivität Home-Bildschirm", wholeScreen: true)
+        system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.03)).press(forDuration: 1.2)
+        keep("Live-Aktivität geöffnet", wholeScreen: true)
         app.activate()
         XCTAssertTrue(app.buttons["rest.skip"].waitForExistence(timeout: 15) || app.buttons["set.complete"].exists, "Das Training ist nach dem Sperren weg")
     }

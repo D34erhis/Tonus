@@ -22,13 +22,13 @@ struct NutrientDetailView: View {
                         let rows = VStack(spacing: 14) {
                             ForEach(nutrients) { NutrientRow(nutrient: $0, amount: summary.total.amount($0), coverage: summary.coverage(of: $0), reference: app.nutrition.references.value(for: $0, profile: app.profile)) }
                         }
-                        if section == .energy { rows } else if !nutrients.isEmpty { Block(LocalizedStringKey(section.title)) { rows } }
+                        if section == .energy { rows } else if !nutrients.isEmpty { Block(verbatim: section.title) { rows } }
                     }
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Referenzwerte der Deutschen und Österreichischen Gesellschaft für Ernährung, passend zu deinem Alter. Beim Eiweiß zählen auch Gewicht und Größe. Die Werte gelten für Gruppen gesunder Menschen und sind kein persönlicher Bedarf. Ein einzelner Tag darüber oder darunter bedeutet nichts.")
-                    Text("Der dunklere Abschnitt einer Leiste beginnt beim Referenzwert. Bei Salz endet er dort.")
-                    Text("Bei vielen Produkten fehlen Angaben zu Vitaminen und Mineralstoffen. Dann steht hier weniger, als du wirklich gegessen hast.")
+                    Text(unhyphenated: "Referenzwerte der Deutschen und Österreichischen Gesellschaft für Ernährung, passend zu deinem Alter. Beim Eiweiß zählen auch Gewicht und Größe. Die Werte gelten für Gruppen gesunder Menschen und sind kein persönlicher Bedarf. Ein einzelner Tag darüber oder darunter bedeutet nichts.")
+                    Text(unhyphenated: "Der dunklere Abschnitt einer Leiste beginnt beim Referenzwert. Bei Salz endet er dort.")
+                    Text(unhyphenated: "Bei vielen Produkten fehlen Angaben zu Vitaminen und Mineralstoffen. Dann steht hier weniger, als du wirklich gegessen hast.")
                 }
                 .font(.footnote).foregroundStyle(Palette.inkSecondary)
             }

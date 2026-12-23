@@ -52,7 +52,7 @@ struct TrainingSettingsView: View {
         .alert("Mitteilungen sind ausgeschaltet", isPresented: $showsDenied) {
             Button("Einstellungen öffnen") { if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) } }
             Button("OK", role: .cancel) {}
-        } message: { Text("Erlaube Mitteilungen für Tonus in den iPhone-Einstellungen.") }
+        } message: { Text(unhyphenated: "Erlaube Mitteilungen für Tonus in den iPhone-Einstellungen.") }
     }
 
     private func step(_ title: LocalizedStringKey, _ path: WritableKeyPath<AppSettings, Double>, _ options: [Double]) -> some View {

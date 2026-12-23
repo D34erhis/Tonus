@@ -171,7 +171,7 @@ struct ExercisePicker: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     if let current = alternativesFor, filter.text.isEmpty {
-                        Text("Trainiert ähnliche Muskeln wie \(current.name) und passt zu deiner Ausrüstung.").font(.subheadline).foregroundStyle(Palette.inkSecondary).padding(.bottom, 8)
+                        Text(unhyphenated: "Trainiert ähnliche Muskeln wie \(current.name) und passt zu deiner Ausrüstung.").font(.subheadline).foregroundStyle(Palette.inkSecondary).padding(.bottom, 8)
                         list(app.library.alternatives(for: current, profile: app.profile, limit: 10))
                         Text("Alle Übungen").font(.blockTitle).padding(.top, 28).padding(.bottom, 8)
                     }

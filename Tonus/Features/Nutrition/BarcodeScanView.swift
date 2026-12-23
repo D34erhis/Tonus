@@ -46,7 +46,7 @@ struct BarcodeScanView: View {
         } else {
             VStack(spacing: 14) {
                 Text(CameraAccess.isAvailable ? "Kein Zugriff auf die Kamera" : "Keine Kamera gefunden").font(.blockTitle)
-                Text("Du kannst die Nummer unter dem Barcode auch eintippen.").foregroundStyle(Palette.inkSecondary).multilineTextAlignment(.center)
+                Text(unhyphenated: "Du kannst die Nummer unter dem Barcode auch eintippen.").foregroundStyle(Palette.inkSecondary).multilineTextAlignment(.center)
                 if hasAccess == false, CameraAccess.isAvailable, let url = URL(string: UIApplication.openSettingsURLString) { Link("Einstellungen öffnen", destination: url).buttonStyle(.secondaryCompact) }
             }
             .padding(Space.page)

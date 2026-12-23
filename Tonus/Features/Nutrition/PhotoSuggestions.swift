@@ -77,7 +77,7 @@ struct PhotoSuggestions: View {
         VStack(alignment: .leading, spacing: 28) {
             VStack(alignment: .leading, spacing: 8) {
                 Text(headline).font(.blockTitle).accessibilityAddTraits(.isHeader)
-                Text(candidates.isEmpty ? "Such das Lebensmittel einfach selbst heraus." : "Schätzung aus dem Bild. Passe an, was nicht stimmt.").foregroundStyle(Palette.inkSecondary)
+                Text(unhyphenated: candidates.isEmpty ? "Such das Lebensmittel einfach selbst heraus." : "Schätzung aus dem Bild. Passe an, was nicht stimmt.").foregroundStyle(Palette.inkSecondary)
             }
             if !candidates.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
@@ -93,7 +93,7 @@ struct PhotoSuggestions: View {
                 extras
             }
             Button("Lebensmittel ergänzen", systemImage: "plus", action: addMore).buttonStyle(.secondary)
-            if app.settings.showsEnergy, let range { Text("Zusammen etwa \(Fmt.number(range.lowerBound, digits: 0)) bis \(Fmt.number(range.upperBound, digits: 0)) kcal").foregroundStyle(Palette.inkSecondary) }
+            if app.settings.showsEnergy, let range { Text(unhyphenated: "Zusammen etwa \(Fmt.number(range.lowerBound, digits: 0)) bis \(Fmt.number(range.upperBound, digits: 0)) kcal").foregroundStyle(Palette.inkSecondary) }
         }
         .onChange(of: size) { old, new in for i in candidates.indices { candidates[i].scale(by: new.rawValue / old.rawValue) } }
     }

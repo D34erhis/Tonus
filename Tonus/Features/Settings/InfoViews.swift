@@ -11,7 +11,7 @@ struct CoachInfoView: View {
             VStack(alignment: .leading, spacing: Space.block) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("So rechnet der Coach").font(.screenTitle).fixedSize(horizontal: false, vertical: true)
-                    Text("Der Coach ist ein lernendes Rechenmodell auf deinem iPhone, kein Mensch und kein Chatbot. Er berechnet alles aus deinem Protokoll und deinen Angaben. Deshalb nennt er immer einen Grund.").foregroundStyle(Palette.inkSecondary)
+                    Text(unhyphenated: "Der Coach ist ein lernendes Rechenmodell auf deinem iPhone, kein Mensch und kein Chatbot. Er berechnet alles aus deinem Protokoll und deinen Angaben. Deshalb nennt er immer einen Grund.").foregroundStyle(Palette.inkSecondary)
                 }
                 section("Gewicht und Wiederholungen", [
                     "Aus Gewicht, Wiederholungen und Reserve schätzt er nach jeder Einheit, wie leistungsfähig du bei einer Übung bist. Einzelne gute oder schlechte Tage verschieben die Schätzung nur ein wenig.",

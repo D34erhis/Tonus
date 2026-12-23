@@ -48,9 +48,9 @@ struct LabelScanView: View {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Tabelle abfotografieren").font(.heroTitle)
-                    Text("Halte das iPhone gerade vor die Tabelle, sodass sie das Bild füllt. Die App liest die Werte je 100 g.").foregroundStyle(Palette.inkSecondary)
+                    Text(unhyphenated: "Halte das iPhone gerade vor die Tabelle, sodass sie das Bild füllt. Die App liest die Werte je 100 g.").foregroundStyle(Palette.inkSecondary)
                 }
-                if failed { Text("Keine Nährwerte erkannt. Versuche es mit mehr Licht und ohne Spiegelung.").foregroundStyle(Palette.red) }
+                if failed { Text(unhyphenated: "Keine Nährwerte erkannt. Versuche es mit mehr Licht und ohne Spiegelung.").foregroundStyle(Palette.red) }
                 if isReading {
                     HStack(spacing: 12) { ProgressView(); Text("Lese die Tabelle …") }.frame(minHeight: 54)
                 } else {

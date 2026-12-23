@@ -68,11 +68,11 @@ struct OnboardingView: View {
         }
     }
 
-    private func page<Content: View>(_ title: LocalizedStringKey, _ text: LocalizedStringKey?, @ViewBuilder content: () -> Content) -> some View {
+    private func page<Content: View>(_ title: LocalizedStringKey, _ text: String.LocalizationValue?, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 28) {
             VStack(alignment: .leading, spacing: 8) {
                 Text(title).font(.screenTitle).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-                if let text { Text(text).foregroundStyle(Palette.inkSecondary) }
+                if let text { Text(unhyphenated: text).foregroundStyle(Palette.inkSecondary) }
             }
             content()
         }
@@ -85,7 +85,7 @@ struct OnboardingView: View {
             }
             VStack(alignment: .leading, spacing: 12) {
                 Text("Training, das mit dir mitwächst").font(.screenTitle).fixedSize(horizontal: false, vertical: true)
-                Text("Tonus plant deine Einheiten, lernt aus jedem Satz und hält fest, was du isst. Ohne Konto, ohne Werbung, ohne Abo. Deine Daten bleiben auf dem iPhone.")
+                Text(unhyphenated: "Tonus plant deine Einheiten, lernt aus jedem Satz und hält fest, was du isst. Ohne Konto, ohne Werbung, ohne Abo. Deine Daten bleiben auf dem iPhone.")
                     .foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
             }
         }

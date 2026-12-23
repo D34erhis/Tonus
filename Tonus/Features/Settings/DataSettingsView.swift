@@ -28,7 +28,7 @@ struct DataSettingsView: View {
     var body: some View {
         SettingsPage(title: "Datenschutz und Daten") {
             Section {
-                Text("Was du einträgst, liegt auf diesem iPhone und in deinem normalen iPhone-Backup. Es gibt kein Konto, keinen Server, keine Werbung und keine Auswertung deines Verhaltens. Solange das iPhone gesperrt ist, verschlüsselt iOS die Daten.")
+                Text(unhyphenated: "Was du einträgst, liegt auf diesem iPhone und in deinem normalen iPhone-Backup. Es gibt kein Konto, keinen Server, keine Werbung und keine Auswertung deines Verhaltens. Solange das iPhone gesperrt ist, verschlüsselt iOS die Daten.")
             }
             lockSection
             backupSection
@@ -57,7 +57,7 @@ struct DataSettingsView: View {
             Button("Auf diesem iPhone löschen", role: .destructive) { app.eraseEverything(includingSyncFile: false) }
             if app.local.syncBookmark != nil { Button("Auch die Abgleichsdatei löschen", role: .destructive) { app.eraseEverything(includingSyncFile: true) } }
             Button("Abbrechen", role: .cancel) {}
-        } message: { Text("Das lässt sich nicht rückgängig machen.") }
+        } message: { Text(unhyphenated: "Das lässt sich nicht rückgängig machen.") }
     }
 
     private var lockSection: some View {
@@ -162,7 +162,7 @@ private struct BackupSheet: View {
                     if isEncrypted {
                         SecureField("Passwort, mindestens 8 Zeichen", text: $password).textContentType(.newPassword)
                         SecureField("Passwort wiederholen", text: $repeated).textContentType(.newPassword)
-                        if !repeated.isEmpty, password != repeated { Text("Die Passwörter stimmen nicht überein.").font(.footnote).foregroundStyle(Palette.red) }
+                        if !repeated.isEmpty, password != repeated { Text(unhyphenated: "Die Passwörter stimmen nicht überein.").font(.footnote).foregroundStyle(Palette.red) }
                     }
                 } footer: { SectionNote(isEncrypted ? "Ohne dieses Passwort lässt sich die Sicherung nicht öffnen. Niemand kann es zurücksetzen." : "Unverschlüsselt kann jeder die Datei lesen, der sie bekommt.") }
             }

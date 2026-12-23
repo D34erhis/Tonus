@@ -192,7 +192,7 @@ struct MuscleSetsChart: View {
                 Button(showsAll ? "Weniger anzeigen" : "Alle \(muscles.count) Muskeln anzeigen") { withAnimation(.snappy) { showsAll.toggle() } }
                     .font(.system(.subheadline, weight: .medium)).foregroundStyle(Palette.ink).frame(minHeight: 44)
             }
-            Text("Der helle Bereich zeigt, was für dein Level üblich ist. Mehr Umfang passt in längere oder zusätzliche Einheiten, Fortschritte machst du auch mit weniger.").font(.footnote).foregroundStyle(Palette.inkSecondary)
+            Text(unhyphenated: "Der helle Bereich zeigt, was für dein Level üblich ist. Mehr Umfang passt in längere oder zusätzliche Einheiten, Fortschritte machst du auch mit weniger.").font(.footnote).foregroundStyle(Palette.inkSecondary)
         }
     }
 

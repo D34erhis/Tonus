@@ -68,7 +68,7 @@ struct FoodAmountView: View {
 
     private var amountBlock: some View {
         VStack(alignment: .leading, spacing: 14) {
-            ValueStepper(title: portion.map { LocalizedStringKey($0.label) } ?? (food.isLiquid ? "Milliliter" : "Gramm"), value: $count, digits: portion == nil ? 0 : 2, step: portion == nil ? 10 : 0.5, start: portion == nil ? 100 : 1)
+            ValueStepper(title: portion.map { Text(verbatim: $0.label) } ?? Text(food.isLiquid ? "Milliliter" : "Gramm"), value: $count, digits: portion == nil ? 0 : 2, step: portion == nil ? 10 : 0.5, start: portion == nil ? 100 : 1)
             FlowLayout {
                 ForEach(food.portions, id: \.self) { item in
                     Chip(title: "\(item.label), \(Fmt.number(item.grams, digits: 0)) \(food.unit)", isOn: portion == item) { portion = item; count = 1 }
@@ -158,7 +158,7 @@ struct EntryEditor: View {
             }
             .safeAreaInset(edge: .top, spacing: 0) {
                 if let low = entry.amountLow, let high = entry.amountHigh {
-                    Text("Aus einem Foto geschätzt: \(Fmt.number(low, digits: 0)) bis \(Fmt.number(high, digits: 0)) \(entry.food.unit). Trage die echte Menge ein, wenn du sie kennst.")
+                    Text(unhyphenated: "Aus einem Foto geschätzt: \(Fmt.number(low, digits: 0)) bis \(Fmt.number(high, digits: 0)) \(entry.food.unit). Trage die echte Menge ein, wenn du sie kennst.")
                         .font(.footnote).padding(12).frame(maxWidth: .infinity, alignment: .leading).background(Palette.control)
                 }
             }

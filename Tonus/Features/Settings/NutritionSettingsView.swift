@@ -74,7 +74,7 @@ struct HealthSettingsView: View {
                 }
                 .disabled(isBusy)
             } else {
-                Section { Text("Apple Health ist auf diesem Gerät nicht verfügbar.") }
+                Section { Text(unhyphenated: "Apple Health ist auf diesem Gerät nicht verfügbar.") }
             }
             if !app.local.healthConnected, StepSensor.isAvailable {
                 Section {

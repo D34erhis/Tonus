@@ -61,7 +61,7 @@ struct ExerciseDetailView: View {
         .alert("Eigene Übung löschen?", isPresented: $confirmsDelete) {
             Button("Löschen", role: .destructive) { app.deleteCustom(exercise); dismiss() }
             Button("Abbrechen", role: .cancel) {}
-        } message: { Text("Protokollierte Sätze bleiben gespeichert, die Übung verschwindet aber aus Auswertungen.") }
+        } message: { Text(unhyphenated: "Protokollierte Sätze bleiben gespeichert, die Übung verschwindet aber aus Auswertungen.") }
     }
 
     private var figure: some View {
@@ -149,7 +149,7 @@ struct ExerciseDetailView: View {
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(exercise.safety, id: \.self) { Text($0).fixedSize(horizontal: false, vertical: true) }
                 if app.profile.isMinor, exercise.youth != .good {
-                    Text("Unter 18: leichtes Gewicht, saubere Technik und am besten jemand dabei, der die Übung gut kennt.").foregroundStyle(Palette.inkSecondary)
+                    Text(unhyphenated: "Unter 18: leichtes Gewicht, saubere Technik und am besten jemand dabei, der die Übung gut kennt.").foregroundStyle(Palette.inkSecondary)
                 }
             }
         }
@@ -210,7 +210,7 @@ struct ExerciseDetailView: View {
         Toggle(isOn: Binding(get: { app.profile.avoidedExercises.contains(exercise.id) }, set: { app.setAvoided(exercise, $0) })) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Nicht mehr vorschlagen")
-                Text("Der Coach plant diese Übung dann nicht mehr ein.").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                Text(unhyphenated: "Der Coach plant diese Übung dann nicht mehr ein.").font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
         }
         .tint(Palette.green)

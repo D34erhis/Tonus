@@ -121,7 +121,7 @@ struct WorkoutDetailView: View {
                 dismiss()
             }
             Button("Abbrechen", role: .cancel) {}
-        } message: { Text("Der Coach rechnet danach ohne dieses Training weiter.") }
+        } message: { Text(unhyphenated: "Der Coach rechnet danach ohne dieses Training weiter.") }
         .sheet(isPresented: $showsNote) {
             NoteSheet(text: workout?.note ?? "") { text in
                 guard var copy = workout else { return }

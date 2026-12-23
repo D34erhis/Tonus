@@ -18,23 +18,34 @@ struct WorkoutLiveActivity: Widget {
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(context.shown.exercise).font(.headline).lineLimit(1)
-                        Text(context.shown.detail).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
-                    }
-                    .padding(.leading, 4)
+                    Label(context.shown.isResting ? "Pause" : "Dauer", systemImage: context.shown.isResting ? "timer" : "dumbbell.fill")
+                        .font(.headline).foregroundStyle(context.shown.isResting ? Plates.blue : Plates.red).padding(.leading, 4)
                 }
-                DynamicIslandExpandedRegion(.trailing) { Countdown(state: context.shown, startedAt: context.attributes.startedAt).font(.title2.weight(.heavy).width(.expanded)).frame(maxWidth: 96, alignment: .trailing) }
-                DynamicIslandExpandedRegion(.bottom) { SetProgress(state: context.shown) }
+                DynamicIslandExpandedRegion(.trailing) { Countdown(state: context.shown, startedAt: context.attributes.startedAt).font(.title2.weight(.heavy).width(.expanded)).frame(maxWidth: 110, alignment: .trailing) }
+                // Volle Breite, damit auch lange Übungsnamen Platz haben.
+                DynamicIslandExpandedRegion(.bottom) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(context.shown.exercise).font(.headline).lineLimit(1).minimumScaleFactor(0.8)
+                            Text(context.shown.detail).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                        SetProgress(state: context.shown)
+                    }
+                    .padding(.horizontal, 4)
+                }
             } compactLeading: {
-                Image(systemName: context.shown.restEnd == nil ? "dumbbell.fill" : "timer").foregroundStyle(context.shown.restEnd == nil ? Plates.red : Plates.blue)
+                Image(systemName: context.shown.isResting ? "timer" : "dumbbell.fill").foregroundStyle(context.shown.isResting ? Plates.blue : Plates.red)
             } compactTrailing: {
                 Countdown(state: context.shown, startedAt: context.attributes.startedAt).font(.caption.weight(.bold)).frame(maxWidth: 46)
             } minimal: {
-                Image(systemName: context.shown.restEnd == nil ? "dumbbell.fill" : "timer").foregroundStyle(context.shown.restEnd == nil ? Plates.red : Plates.blue)
+                Image(systemName: context.shown.isResting ? "timer" : "dumbbell.fill").foregroundStyle(context.shown.isResting ? Plates.blue : Plates.red)
             }
         }
     }
+}
+
+private extension WorkoutActivityAttributes.ContentState {
+    var isResting: Bool { restEnd != nil }
 }
 
 private extension ActivityViewContext where Attributes == WorkoutActivityAttributes {
@@ -57,15 +68,17 @@ private struct LockScreenView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .top) {
+            HStack(alignment: .top, spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(context.shown.exercise).font(.headline).lineLimit(1)
+                    Text(context.shown.exercise).font(.headline).lineLimit(2).minimumScaleFactor(0.85)
                     Text(context.shown.detail).font(.subheadline).opacity(0.7).lineLimit(1)
                 }
-                Spacer()
+                .frame(maxWidth: .infinity, alignment: .leading)
                 VStack(alignment: .trailing, spacing: 3) {
-                    Countdown(state: context.shown, startedAt: context.attributes.startedAt).font(.title.weight(.heavy).width(.expanded))
-                    Text(context.shown.restEnd == nil ? "Dauer" : "Pause").font(.caption).opacity(0.7)
+                    // Uhren beanspruchen sonst Platz für Stunden, auch wenn nur Minuten zu sehen sind.
+                    Countdown(state: context.shown, startedAt: context.attributes.startedAt).font(.title.weight(.heavy).width(.expanded)).lineLimit(1).minimumScaleFactor(0.7)
+                        .frame(width: context.shown.isResting ? 92 : 126, alignment: .trailing)
+                    Text(context.shown.isResting ? "Pause" : "Dauer").font(.caption).opacity(0.7)
                 }
             }
             SetProgress(state: context.shown)

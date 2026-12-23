@@ -41,9 +41,9 @@ private struct LaunchFailureView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Spacer()
-            Text("Deine Daten lassen sich gerade nicht öffnen").font(.heroTitle)
+            Text(unhyphenated: "Deine Daten lassen sich gerade nicht öffnen").font(.heroTitle)
             Text(message).foregroundStyle(Palette.inkSecondary)
-            Text("Versuche es noch einmal oder starte das iPhone neu. Sichere die Datei, bevor du sie zurücksetzt.").foregroundStyle(Palette.inkSecondary)
+            Text(unhyphenated: "Versuche es noch einmal oder starte das iPhone neu. Sichere die Datei, bevor du sie zurücksetzt.").foregroundStyle(Palette.inkSecondary)
             Spacer()
             Button("Erneut versuchen", action: retry).buttonStyle(.primary)
             if let database {

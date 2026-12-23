@@ -138,7 +138,7 @@ struct FoodBrowser: View {
             let recent = app.nutrition.suggestions(for: mealID ?? "")
             if !recent.isEmpty { section("Zuletzt gegessen") { rows(recent.map(\.food)) } }
             if recent.isEmpty, app.settings.favoriteFoods.isEmpty {
-                Text("Über 7.000 Lebensmittel und 230.000 Produkte sind auf dem iPhone gespeichert. Die Suche funktioniert ohne Internet.").font(.subheadline).foregroundStyle(Palette.inkSecondary)
+                Text(unhyphenated: "Über 7.000 Lebensmittel und 230.000 Produkte sind auf dem iPhone gespeichert. Die Suche funktioniert ohne Internet.").font(.subheadline).foregroundStyle(Palette.inkSecondary)
             }
         }
     }
@@ -273,7 +273,7 @@ private struct OnlineConsent: ViewModifier {
             }
             Button("Nicht erlauben", role: .cancel) { app.updateSettings { $0.onlineProducts = false } }
         } message: {
-            Text("Dafür geht nur der Barcode oder Suchbegriff an die freie Datenbank Open Food Facts, wie bei jedem Aufruf auch deine IP-Adresse. Keine Angaben zu dir. Du kannst das in den Einstellungen ändern.")
+            Text(unhyphenated: "Dafür geht nur der Barcode oder Suchbegriff an die freie Datenbank Open Food Facts, wie bei jedem Aufruf auch deine IP-Adresse. Keine Angaben zu dir. Du kannst das in den Einstellungen ändern.")
         }
     }
 }

@@ -36,7 +36,7 @@ struct TrainingView: View {
     @ViewBuilder
     private var plan: some View {
         if let plan = app.activePlan {
-            Block(LocalizedStringKey(plan.name), accessory: { NavigationLink("Ansehen", value: Route.plan(plan.id)) }) {
+            Block(verbatim: plan.name, accessory: { NavigationLink("Ansehen", value: Route.plan(plan.id)) }) {
                 VStack(spacing: 0) {
                     let next = app.nextSession?.id
                     ForEach(plan.sessions) { session in
@@ -49,7 +49,7 @@ struct TrainingView: View {
         } else {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Noch kein Plan").font(.blockTitle)
-                Text("Sag dem Coach, wann du Zeit hast und was du trainieren willst. Er stellt dir eine passende Woche zusammen.").foregroundStyle(Palette.inkSecondary)
+                Text(unhyphenated: "Sag dem Coach, wann du Zeit hast und was du trainieren willst. Er stellt dir eine passende Woche zusammen.").foregroundStyle(Palette.inkSecondary)
                 Button("Plan erstellen") { showsBuilder = true }.buttonStyle(.primary).accessibilityIdentifier("training.createPlan")
             }
             .panel()
@@ -78,7 +78,7 @@ struct TrainingView: View {
                         Image(systemName: "text.bubble").font(.title3).foregroundStyle(Palette.ink)
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Dem Coach schreiben").font(.system(.body, weight: .medium)).foregroundStyle(Palette.ink)
-                            Text("„25 Minuten, nur Kurzhanteln, Schulter zwickt“").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                            Text(unhyphenated: "„25 Minuten, nur Kurzhanteln, Schulter zwickt“").font(.footnote).foregroundStyle(Palette.inkSecondary)
                         }
                         Spacer(minLength: 0)
                     }
@@ -95,7 +95,7 @@ struct TrainingView: View {
     private var musclesText: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Muskeln auswählen").font(.blockTitle).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
-            Text("Tippe auf den Körper, der Coach macht eine Einheit daraus.").font(.subheadline).foregroundStyle(Palette.inkSecondary).multilineTextAlignment(.leading)
+            Text(unhyphenated: "Tippe auf den Körper, der Coach macht eine Einheit daraus.").font(.subheadline).foregroundStyle(Palette.inkSecondary).multilineTextAlignment(.leading)
         }
     }
 
@@ -147,7 +147,7 @@ private struct WishSheet: View {
                             }
                         }
                     } else if wish.isEmpty {
-                        Text("Nenne zum Beispiel Zeit, Muskeln, Geräte oder etwas, das geschont werden soll.").font(.subheadline).foregroundStyle(Palette.inkSecondary)
+                        Text(unhyphenated: "Nenne zum Beispiel Zeit, Muskeln, Geräte oder etwas, das geschont werden soll.").font(.subheadline).foregroundStyle(Palette.inkSecondary)
                     } else {
                         VStack(alignment: .leading, spacing: 10) {
                             Text("Verstanden").font(.footnote).foregroundStyle(Palette.inkSecondary)
@@ -158,7 +158,7 @@ private struct WishSheet: View {
                             }
                         }
                     }
-                    Text("Der Coach wertet deinen Text auf dem iPhone aus. Er versteht einfache Angaben, keine Unterhaltung.").font(.footnote).foregroundStyle(Palette.inkTertiary)
+                    Text(unhyphenated: "Der Coach wertet deinen Text auf dem iPhone aus. Er versteht einfache Angaben, keine Unterhaltung.").font(.footnote).foregroundStyle(Palette.inkTertiary)
                 }
                 .padding(Space.page)
             }
