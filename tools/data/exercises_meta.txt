@@ -38,12 +38,14 @@ shoulder_press_machine | Schulterpresse (Maschine) | vpush | compound | upper | 
 landmine_press | Landmine-Press | vpush | compound | upper | 2 | barbell | df | cu,ti,dc | w | 1 | sh1 | g | shoulder_press_machine | overhead_press_barbell | 8-12 | 90
 kettlebell_press | Kettlebell-Drücken einarmig | vpush | compound | upper | 2 | kettlebell | df | ds,ti,dc | w | 1 | sh2,wr1 | t | overhead_press_band | | 6-10 | 90
 pike_push_up | Pike-Liegestütz | vpush | compound | upper | 2 | none | df | ds,ti,cu | b | 0 | wr1,sh2 | g | push_up_incline | handstand_push_up | 5-12 | 90
+overhead_press_towel | Schulterdrücken mit Handtuch | vpush | compound | upper | 1 | none | df | ds,ti,tr | b | 0 | sh1 | g | | pike_push_up | 12-20 | 45
 handstand_push_up | Handstand-Liegestütz an der Wand | vpush | compound | upper | 3 | none | df | ds,ti,tr,dc | b | 0 | wr2,sh2,ne2 | l | pike_push_up | | 3-8 | 150
 handstand_hold | Handstand an der Wand halten | vpush | stability | upper | 3 | none | df | ds,tr,dc,wr | t | 0 | wr2,sh2 | t | pike_push_up | handstand_push_up | 15-40 | 90
 lateral_raise_dumbbell | Seitheben (Kurzhanteln) | latraise | isolation | upper | 1 | dumbbell | ds | tr | w | 0 | sh1 | g | lateral_raise_band | | 10-15 | 60
 lateral_raise_cable | Seitheben am Kabelzug | latraise | isolation | upper | 2 | cable | ds | tr | w | 1 | sh1 | g | lateral_raise_dumbbell | | 10-15 | 60
 lateral_raise_machine | Seitheben (Maschine) | latraise | isolation | upper | 1 | machine | ds | | w | 0 | sh1 | g | | lateral_raise_cable | 10-15 | 60
 lateral_raise_band | Seitheben (Band) | latraise | isolation | upper | 1 | band | ds | tr | b | 0 | sh1 | g | | lateral_raise_dumbbell | 12-20 | 60
+lateral_raise_doorway | Seitheben im Türrahmen | latraise | isolation | upper | 1 | none | ds | tr | t | 0 | | g | | | 15-30 | 45
 front_raise_dumbbell | Frontheben (Kurzhanteln) | frontraise | isolation | upper | 1 | dumbbell | df | ds,cu | w | 0 | sh1 | g | | | 10-15 | 60
 rear_delt_fly_dumbbell | Reverse Flys vorgebeugt (Kurzhanteln) | reardelt | isolation | upper | 2 | dumbbell | dr | ub,tr | w | 0 | lb1 | g | band_pull_apart | | 10-15 | 60
 rear_delt_fly_cable | Reverse Flys am Kabelzug | reardelt | isolation | upper | 2 | cable | dr | ub | w | 0 | | g | band_pull_apart | | 10-15 | 60
@@ -63,6 +65,7 @@ scapular_pull_up | Schulterblatt-Klimmzug | vpull | isolation | upper | 1 | pull
 lat_pulldown | Latzug im weiten Griff | vpull | compound | upper | 1 | cable/machine | la | ub,bi,dr | w | 0 | | g | lat_pulldown_band | pull_up_assisted | 8-12 | 90
 lat_pulldown_close | Latzug im engen Griff | vpull | compound | upper | 1 | cable/machine | la | bi,ub | w | 0 | | g | lat_pulldown_band | chin_up | 8-12 | 90
 lat_pulldown_band | Latzug (Band) | vpull | compound | upper | 1 | band | la | ub,bi | b | 0 | | g | | lat_pulldown | 10-15 | 60
+lat_pulldown_towel | Latziehen mit Handtuch | vpull | isolation | upper | 1 | none | la | ub,bi | b | 0 | sh1 | g | | | 10-15 | 45
 straight_arm_pulldown | Gestreckter Armzug am Kabel | vpull | isolation | upper | 1 | cable | la | ti,ab | w | 0 | | g | lat_pulldown | pullover_dumbbell | 10-15 | 60
 row_barbell | Langhantelrudern vorgebeugt | hpull | compound | upper | 2 | barbell | ub | la,bi,dr,lb | w | 0 | lb2 | t | row_dumbbell | | 6-10 | 120
 row_dumbbell | Kurzhantelrudern einarmig | hpull | compound | upper | 1 | dumbbell+bench/dumbbell+box | la | ub,bi,dr | w | 1 | lb1 | g | row_band | row_barbell | 8-12 | 75
@@ -112,17 +115,19 @@ deadlift_romanian_barbell | Rumänisches Kreuzheben (Langhantel) | hinge | compo
 deadlift_romanian_dumbbell | Rumänisches Kreuzheben (Kurzhanteln) | hinge | compound | lower | 1 | dumbbell | ha | gl,lb,fo | w | 0 | lb2 | g | hip_hinge_drill | deadlift_romanian_barbell | 8-12 | 120
 deadlift_single_leg | Einbeiniges Kreuzheben (Kurzhantel) | hinge | compound | lower | 2 | dumbbell/kettlebell | ha | gl,av,dc | w | 1 | lb1 | g | deadlift_romanian_dumbbell | | 8-10 | 90
 hip_hinge_drill | Hüftbeuge üben | hinge | mobility | lower | 1 | none | ha | gl,lb | b | 0 | | g | | deadlift_kettlebell | 10-15 | 45
+deadlift_single_leg_free | Standwaage | hinge | compound | lower | 1 | none | ha | gl,av,dc | b | 1 | | g | hip_hinge_drill | deadlift_single_leg | 8-12 | 45
 kettlebell_swing | Kettlebell Swing | hinge | plyo | lower | 2 | kettlebell | gl | ha,lb,dc | w | 0 | lb2 | t | deadlift_kettlebell | | 10-20 | 75
 hip_thrust_barbell | Hip Thrust (Langhantel) | hipext | compound | lower | 2 | barbell+bench | gl | ha | w | 0 | | t | hip_thrust | | 8-12 | 120
 hip_thrust | Hip Thrust ohne Gewicht | hipext | compound | lower | 1 | bench/box | gl | ha | b | 0 | | g | glute_bridge | hip_thrust_barbell | 10-20 | 60
 glute_bridge | Beckenheben | hipext | isolation | lower | 1 | none | gl | ha,dc | b | 0 | | g | | glute_bridge_single | 12-20 | 45
 glute_bridge_single | Beckenheben einbeinig | hipext | isolation | lower | 2 | none | gl | ha,dc | b | 1 | | g | glute_bridge | hip_thrust | 8-15 | 60
+glute_bridge_long | Beckenheben mit weiten Füßen | kneeflex | isolation | lower | 1 | none | ha | gl,dc | b | 0 | | g | glute_bridge | leg_curl_slider | 10-15 | 60
 cable_pull_through | Hüftstreckung am Kabelzug | hipext | compound | lower | 1 | cable | gl | ha,lb | w | 0 | lb1 | g | glute_bridge | deadlift_romanian_barbell | 10-15 | 75
 cable_kickback | Beinstrecken nach hinten am Kabel | hipext | isolation | lower | 1 | cable | gl | ha | w | 1 | | g | donkey_kick | | 12-15 | 45
 donkey_kick | Beinheben im Vierfüßlerstand | hipext | isolation | lower | 1 | none | gl | ha,dc | b | 1 | wr1 | g | | glute_bridge_single | 12-20 | 45
 leg_curl_lying | Beinbeuger liegend (Maschine) | kneeflex | isolation | lower | 1 | machine | ha | ca | w | 0 | | g | | nordic_curl | 10-15 | 75
 leg_curl_seated | Beinbeuger sitzend (Maschine) | kneeflex | isolation | lower | 1 | machine | ha | ca | w | 0 | | g | | nordic_curl | 10-15 | 75
-leg_curl_slider | Beinbeuger mit Handtuch | kneeflex | isolation | lower | 2 | none | ha | gl,dc | b | 0 | | g | glute_bridge | nordic_curl | 6-12 | 75
+leg_curl_slider | Beinbeuger mit Handtuch | kneeflex | isolation | lower | 2 | none | ha | gl,dc | b | 0 | | g | glute_bridge_long | nordic_curl | 6-12 | 75
 nordic_curl | Nordic Curl | kneeflex | isolation | lower | 3 | none | ha | gl | b | 0 | kn2 | t | leg_curl_slider | | 3-8 | 120
 hip_abduction_machine | Abduktorenmaschine | hipabd | isolation | lower | 1 | machine | av | gl | w | 0 | | g | | cable_hip_abduction | 12-15 | 60
 hip_adduction_machine | Adduktorenmaschine | hipadd | isolation | lower | 1 | machine | ad | | w | 0 | | g | | cable_hip_adduction | 12-15 | 60
@@ -151,6 +156,7 @@ curl_concentration | Konzentrationscurls (Kurzhantel) | curl | isolation | upper
 curl_preacher | Scottcurls (SZ-Stange) | curl | isolation | upper | 2 | ezBar+bench/machine | bi | fo | w | 0 | el2 | t | curl_ez | | 8-12 | 75
 curl_cable | Bizepscurls am Kabelzug | curl | isolation | upper | 1 | cable | bi | fo | w | 0 | | g | curl_band | | 10-15 | 60
 curl_band | Bizepscurls (Band) | curl | isolation | upper | 1 | band | bi | fo | b | 0 | | g | | curl_dumbbell | 12-20 | 45
+curl_towel | Bizepscurls mit Handtuch | curl | isolation | upper | 1 | none | bi | fo | b | 0 | | g | | | 8-15 | 45
 curl_reverse | Reverse Curls (SZ-Stange) | curl | isolation | upper | 2 | ezBar/barbell | fo | bi,wr | w | 0 | wr1 | g | curl_hammer | | 10-15 | 60
 curl_machine | Bizepscurls (Maschine) | curl | isolation | upper | 1 | machine | bi | | w | 0 | el1 | g | | curl_preacher | 10-12 | 60
 triceps_pushdown | Trizepsdrücken am Kabelzug | triext | isolation | upper | 1 | cable | ti | | w | 0 | | g | triceps_band | triceps_overhead_cable | 10-15 | 60
@@ -160,9 +166,11 @@ triceps_skullcrusher | French Press liegend (SZ-Stange) | triext | isolation | u
 triceps_kickback | Trizeps-Kickbacks (Kurzhanteln) | triext | isolation | upper | 1 | dumbbell | ti | dr | w | 0 | | g | triceps_band | triceps_overhead_dumbbell | 10-15 | 60
 triceps_bench_dip | Bankdips | triext | compound | upper | 1 | bench/box | ti | df,cl | b | 0 | sh2,wr1 | g | triceps_band | dips_triceps | 8-15 | 75
 triceps_band | Trizepsdrücken (Band) | triext | isolation | upper | 1 | band | ti | | b | 0 | | g | | triceps_pushdown | 12-20 | 45
+triceps_wall | Trizepsdrücken an der Wand | triext | isolation | upper | 1 | none | ti | dc,df | b | 0 | el1 | g | | push_up_diamond | 10-20 | 45
 wrist_curl | Handgelenkcurls (Kurzhanteln) | wrist | isolation | upper | 1 | dumbbell | wr | fo | w | 0 | wr1 | g | | | 12-20 | 45
 wrist_extension | Umgekehrte Handgelenkcurls (Kurzhanteln) | wrist | isolation | upper | 1 | dumbbell | wr | fo | w | 0 | wr1 | g | | | 12-20 | 45
 wrist_rocks | Handgelenk-Wippen im Vierfüßlerstand | wrist | mobility | upper | 1 | none | wr | fo | b | 0 | wr1 | g | | wrist_extension | 10-20 | 30
+towel_wring | Handtuch auswringen | wrist | isolation | upper | 1 | none | fo | wr,bi | t | 0 | wr1 | g | | | 20-40 | 45
 farmers_walk | Farmer's Walk (Kurzhanteln) | carry | compound | full | 1 | dumbbell/kettlebell | fo | tr,dc,wr,gl | c | 0 | | g | | suitcase_carry | 20-45 | 75
 suitcase_carry | Koffertragen einseitig | carry | stability | core | 1 | dumbbell/kettlebell | ob | fo,dc,av | c | 1 | | g | farmers_walk | | 20-45 | 60
 plank | Unterarmstütz | antiext | stability | core | 1 | none | dc | ab,gl,df | t | 0 | sh1 | g | plank_knee | plank_shoulder_tap | 20-60 | 60

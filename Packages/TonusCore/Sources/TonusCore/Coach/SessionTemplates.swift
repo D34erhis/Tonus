@@ -201,7 +201,7 @@ enum SessionKind: Hashable {
         case .lowerBack: (nil, [.backext, .mobility])
         case .biceps: (nil, [.curl])
         case .triceps: (nil, [.triext, .hpush])
-        case .forearms: (nil, [.carry, .curl, .vpull])
+        case .forearms: (nil, [.carry, .curl, .vpull, .wrist])
         case .wrists: (nil, [.wrist])
         case .abs: (nil, [.flexion, .antiext])
         case .obliques: (nil, [.rotation, .lateral, .carry])

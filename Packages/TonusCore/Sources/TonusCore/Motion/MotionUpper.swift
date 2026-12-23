@@ -141,8 +141,10 @@ extension MotionLibrary {
             return hold(p, [.wall(z: 0.20)], yaw: -118)
 
         // MARK: Schulter
+        case "overhead_press_towel": return armSwing(dir((0.75, -0.72, 0.10), (0.10, 0.92, 0.42)), dir((0.42, 1, 0.12), (0.12, 1, 0.08)), [.towel(.handL, .handR)], yaw: -28)
         case "lateral_raise_dumbbell": return armSwing(dir((0.14, -1, 0.05), (0.06, -1, 0.16)), dir((1, -0.06, 0.12), (1, -0.02, 0.3)), [.dumbbells(.along)], yaw: -16)
         case "lateral_raise_band": return armSwing(stand(0.09), dir((0.14, -1, 0.05), (0.06, -1, 0.16)), dir((1, -0.06, 0.12), (1, -0.02, 0.3)), [.band(.feet, .handL), .band(.feet, .handR)], yaw: -16)
+        case "lateral_raise_doorway": return hold(stand(0.10) { $0.arms(dir((0.42, -1, 0.02), (0.36, -1, 0.12))) }, [.frame(Vec3(0.44, 0, 0), Vec3(0.44, 2.05, 0)), .frame(Vec3(-0.44, 0, 0), Vec3(-0.44, 2.05, 0)), .frame(Vec3(-0.44, 2.05, 0), Vec3(0.44, 2.05, 0))], yaw: -20)
         case "lateral_raise_machine": return armSwing(seated(), dir((0.22, -1, 0.05), (0.05, -0.35, 1)), dir((1, -0.04, 0.05), (0.18, 0.0, 1)), chair, yaw: -20)
         case "lateral_raise_cable":
             let base = stand()
@@ -181,6 +183,7 @@ extension MotionLibrary {
         case "lat_pulldown_band":
             var base = Pose(); base.hip = Vec3(0, 0.50, 0); base.legs(dir((0.05, -1, 0), (0.05, -0.08, -1))); base.feet(nil); base.pelvis.pitch = 8
             return loop(base.with { $0.arms(dir((0.3, 1, 0.5), (0.05, 1, 0.35))) }, base.with { $0.arms(dir((0.75, -0.75, -0.05), (0.02, 0.9, 0.45))) }, [.bar(2.0, 0.55, half: 0.6), .band(.point(Vec3(0, 2.0, 0.55)), .handL), .band(.point(Vec3(0, 2.0, 0.55)), .handR)], yaw: -140)
+        case "lat_pulldown_towel": return armSwing(dir((0.42, 1, 0.12), (0.12, 1, 0.08)), dir((0.75, -0.72, 0.05), (0.10, 0.92, 0.42)), [.towel(.handL, .handR)], yaw: -148)
         case "straight_arm_pulldown": return armSwing(stand { $0.pelvis.pitch = 18; $0.hip = Vec3(0, 0.90, -0.06) }, dir((0.08, 0.42, 1), (0, 0.45, 1)), dir((0.06, -1, 0.10), (0, -1, 0.10)), [.shortBar(.hands, half: 0.22), .tower(Vec3(0, 2.1, 1.0)), .cable(from: Vec3(0, 2.05, 0.92), to: .hands)], yaw: -118)
         case "row_barbell": return armSwing(hinge(0.68), dir((0.10, -1, 0.02), (0.02, -1, 0.02)), dir((0.42, 0.10, -1), (-0.12, -1, 0.12)), [.barbell(.hands)], yaw: -128)
         case "row_t_bar": return armSwing(hinge(0.66, width: 0.2), dir((0.02, -1, 0.05), (-0.18, -1, 0.05)), dir((0.32, 0.10, -1), (-0.35, -0.95, 0.25)), [.shortBar(.hands, half: 0.14), .lever(Vec3(0, 0.03, -1.2), .hands), .cable(from: Vec3(0, 0.03, -1.2), to: .hands)], yaw: -125)
@@ -219,6 +222,9 @@ extension MotionLibrary {
         case "curl_dumbbell": return armSwing(curlDown, curlUp, [.dumbbells(.across)], yaw: -42)
         case "curl_hammer": return armSwing(curlDown, curlUp, [.dumbbells(.hammer)], yaw: -42)
         case "curl_band": return armSwing(curlDown, curlUp, [.band(.footL, .handL), .band(.footR, .handR)], yaw: -42)
+        case "curl_towel":
+            func p(_ lift: Double, _ arms: Limb) -> Pose { stand(0.09) { $0.legR = at(-0.10, 0.34 + lift, 0.36, -0.1, 0.6, 1); $0.footR = -8; $0.arms(arms) } }
+            return loop(p(0, dir((0.06, -1, 0.10), (-0.10, -0.62, 0.8))), p(0.14, dir((0.06, -1, 0.10), (-0.08, 0.72, 0.72))), [.wall(z: -0.24), .towel(.footR, .handL), .towel(.footR, .handR)], yaw: -26, there: 1.4, back: 1.6)
         case "curl_cable": return armSwing(curlDown, curlUp, [.shortBar(.hands, half: 0.2), .tower(Vec3(0, 2.0, 0.85)), .cable(from: Vec3(0, 0.12, 0.76), to: .hands)], yaw: -62)
         case "curl_incline":
             let base = supine(benchLie, incline: 58)
@@ -232,6 +238,15 @@ extension MotionLibrary {
             return armSwing(base, dir((0.0, -0.62, 0.78), (0, -0.55, 0.85)), dir((0.0, -0.62, 0.78), (0, 0.98, 0.1)), stool + [.pad(Vec3(0, 0.78, 0.36), Vec3(0.52, 0.06, 0.42), 42), .frame(Vec3(0, 0, 0.42), Vec3(0, 0.72, 0.42))] + gear, yaw: -62)
         case "triceps_pushdown": return armSwing(stand { $0.pelvis.pitch = 8 }, dir((0.06, -1, 0.1), (-0.08, 0.35, 1)), dir((0.06, -1, 0.06), (0.02, -1, 0.1)), [.shortBar(.hands, half: 0.16), .tower(Vec3(0, 2.1, 0.8)), .cable(from: Vec3(0, 2.05, 0.62), to: .hands)], yaw: -118)
         case "triceps_band": return armSwing(stand { $0.pelvis.pitch = 8 }, dir((0.06, -1, 0.1), (-0.08, 0.35, 1)), dir((0.06, -1, 0.06), (0.02, -1, 0.1)), [.bar(2.1, 0.5, half: 0.6), .band(.point(Vec3(0, 2.1, 0.5)), .handL), .band(.point(Vec3(0, 2.1, 0.5)), .handR)], yaw: -118)
+        case "triceps_wall":
+            func p(_ lean: Double) -> Pose {
+                let ankle = Vec3(0, 0.075, -0.55), legs = Body.thigh + Body.shank + 0.005
+                var p = Pose()
+                p.hip = ankle + Vec3(0, cos(lean * .pi / 180), sin(lean * .pi / 180)) * legs
+                p.pelvis.pitch = lean; p.legs(at(0.09, 0.075, -0.55, 0, 0, 1)); p.arms(at(0.17, 1.38, 0.64, 0.05, -1, 0.35)); p.head = -14
+                return p
+            }
+            return loop(p(38), p(27.5), [.wall(z: 0.75)], yaw: -72, there: 1.2, back: 1.5)
         case "triceps_overhead_cable": return armSwing(lunge(0.05, front: 0.24, rear: -0.26, lean: 16), dir((0.12, 1, 0.45), (-0.1, -0.35, -1)), dir((0.10, 0.9, 0.7), (0, 0.75, 0.8)), [.tower(Vec3(0, 2.1, -0.95)), .cable(from: Vec3(0, 1.25, -0.86), to: .hands), .shortBar(.hands, half: 0.12)], yaw: -112)
         case "triceps_overhead_dumbbell": return armSwing(dir((0.06, 1, 0.12), (-0.28, -0.72, -0.7)), dir((0.02, 1, 0.06), (-0.14, 1, 0.0)), [.dumbbell(.hands, .vertical)], yaw: -112)
         case "triceps_skullcrusher": return armSwing(supine(benchLie), dir((0, 1, -0.12), (0, 1, -0.05)), dir((0.02, 1, -0.2), (-0.02, -0.35, -0.95)), bench() + [.barbell(.hands, plates: 0.12, half: 0.5)], yaw: -68)
@@ -243,6 +258,9 @@ extension MotionLibrary {
             // Unterarme liegen auf, nur die Hand bewegt sich: dargestellt über die Hantelhöhe.
             let base = seated(lean: 26)
             return armSwing(base, dir((0.02, -0.72, 0.68), (0, -0.16, 1)), dir((0.02, -0.72, 0.68), (0, 0.20, 1)), stool + [.dumbbells(.across)], yaw: -60)
+        case "towel_wring":
+            let high = rel(0.13, -0.20, 0.33, 0.6, -1, -0.3), low = rel(0.13, -0.32, 0.33, 0.6, -1, -0.3)
+            return loop(stand { $0.armL = high; $0.armR = low.mirrored }, stand { $0.armL = low; $0.armR = high.mirrored }, [.towel(.handL, .handR)], yaw: -28, there: 1.0, back: 1.0, holdA: 0.3)
         case "wrist_rocks": return loop(quadruped(), quadruped { $0.hip = $0.hip + Vec3(0, -0.01, 0.12) }, yaw: -68, there: 1.4, back: 1.4)
         default: return nil
         }

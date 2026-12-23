@@ -18,7 +18,7 @@ struct BodyDataForm: View {
             row("Referenzwerte") {
                 Picker("Referenzwerte", selection: $profile.nutrientReference) { ForEach(NutrientReference.allCases) { Text($0.title).tag($0) } }.tint(Palette.ink)
             }
-            Text("Alles ist freiwillig. Das Alter sorgt für passende Belastung, das Gewicht für den Eiweiß-Referenzwert. Daraus entstehen keine Kalorienziele. Vitamine und Mineralstoffe haben bei Frauen und Männern teils andere Referenzwerte.")
+            Text("Alles ist freiwillig. Das Alter sorgt für passende Belastung, die Größe für passende Geräte und Höhen. Größe und Gewicht zusammen ergeben den Eiweiß-Referenzwert, aber nie ein Kalorienziel. Vitamine und Mineralstoffe haben bei Frauen und Männern teils andere Referenzwerte.")
                 .font(.footnote).foregroundStyle(Palette.inkSecondary).padding(.top, 14)
             if profile.isMinor {
                 Text("Unter 18 plant der Coach mit moderaten Gewichten, mehr Technik und genug Pausen. Abnehmziele gibt es in dieser App nicht.")
@@ -81,6 +81,10 @@ struct LevelForm: View {
                         } label: { ChipLabel(title: Text(option.title), isOn: profile.experienceMonths == option.months) }
                         .buttonStyle(.plain)
                     }
+                }
+                if profile.planningLevel < profile.level {
+                    Text("Der Coach richtet sich auch nach deiner Trainingszeit und plant zuerst wie beim Level „\(profile.planningLevel.title)“.")
+                        .font(.footnote).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
                 }
             }
         }

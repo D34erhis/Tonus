@@ -16,10 +16,13 @@ public struct LoadAdvice: Equatable, Sendable {
 public struct LoadAdvisor: Sendable {
     let rules: TrainingRules
     let settings: AppSettings
+    /// Nötig, um die nächste Stufe einer Körpergewichtsübung beim Namen zu nennen.
+    let library: ExerciseLibrary?
 
-    public init(profile: UserProfile, settings: AppSettings) {
+    public init(profile: UserProfile, settings: AppSettings, library: ExerciseLibrary? = nil) {
         rules = TrainingRules(profile)
         self.settings = settings
+        self.library = library
     }
 
     /// Kleinster Gewichtsschritt der Übung.
@@ -81,9 +84,21 @@ public struct LoadAdvisor: Sendable {
         if exercise.tracking == .minutes {
             return LoadAdvice(weight: nil, low: target.low, high: target.high, change: .same, reason: String(format: L("Zuletzt %@. Ein Tempo, bei dem du noch sprechen kannst, reicht völlig."), Fmt.minutes(max(1, best / 60))))
         }
+        if exercise.type == .mobility { return LoadAdvice(weight: nil, low: target.low, high: target.high, change: .same, reason: L("Ruhig atmen und nur so weit gehen, bis es leicht zieht.")) }
         if pause > 21 { return LoadAdvice(weight: weight, low: max(1, target.low * 4 / 5), high: target.low, change: .down, reason: L("Nach längerer Pause beginnst du mit weniger.")) }
         if readiness <= .reduced { return LoadAdvice(weight: weight, low: max(1, target.low * 4 / 5), high: target.low, change: .down, reason: L("Heute reicht das untere Ende des Bereichs.")) }
-        if state.topStreak >= 2, exercise.harder != nil { return LoadAdvice(weight: weight, low: target.low, high: target.high, change: .up, reason: L("Du beherrschst diese Stufe. Probiere die schwerere Variante.")) }
+        if state.topStreak >= 2 {
+            let reason = if let harder = exercise.harder.flatMap({ library?[$0] }), Suitability.isAllowed(harder, for: rules.profile) {
+                String(format: L("Du beherrschst diese Stufe. Der nächste Schritt: %@."), harder.name)
+            } else if exercise.tracking == .assistedReps {
+                L("Du schaffst das obere Ende sicher. Nimm etwas weniger Unterstützung.")
+            } else if exercise.tracking.usesReps {
+                L("Du schaffst das obere Ende sicher. Senke langsamer ab, etwa 3 Sekunden, oder nimm etwas Zusatzgewicht.")
+            } else {
+                L("Du schaffst das obere Ende sicher. Halte mit mehr Spannung oder häng 10 Sekunden an.")
+            }
+            return LoadAdvice(weight: weight, low: target.low, high: target.high, change: .up, reason: reason)
+        }
         let unit = exercise.tracking.usesReps ? L("Wiederholungen") : L("Sekunden")
         let extra = exercise.tracking.usesReps ? 1 : 5
         let goal = min(target.high, best + extra)

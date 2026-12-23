@@ -1,0 +1,246 @@
+{
+ "glute_bridge_long": {
+  "aka": [
+   "Hamstring Bridge",
+   "Long Lever Bridge",
+   "Beckenheben für die Beinrückseite"
+  ],
+  "summary": "Kräftigt die hinteren Oberschenkel, Gesäß und tiefer Rumpf helfen mit. Je weiter die Füße entfernt stehen, desto schwerer wird es.",
+  "steps": [
+   "Lege dich auf den Rücken und stelle die Fersen etwa eine Fußlänge weiter weg auf als beim normalen Beckenheben.",
+   "Zieh die Zehen an, spanne den Bauch an und drücke die Fersen in den Boden.",
+   "Hebe das Becken, bis Schultern, Hüfte und Knie fast eine Linie bilden.",
+   "Halte kurz und senke das Becken langsam wieder ab."
+  ],
+  "cue": "Die Fersen in den Boden ziehen.",
+  "breathing": "Beim Heben ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Füße rutschen weg.",
+    "fix": "Auf rutschfestem Boden üben oder Schuhe tragen."
+   },
+   {
+    "error": "Der untere Rücken übernimmt die Arbeit.",
+    "fix": "Den Bauch angespannt lassen und nur bis zur geraden Linie heben."
+   }
+  ],
+  "safety": [
+   "Bei Krämpfen im hinteren Oberschenkel die Füße näher ans Gesäß stellen oder kurz pausieren."
+  ]
+ },
+ "deadlift_single_leg_free": {
+  "aka": [
+   "Einbeiniges Kreuzheben ohne Gewicht",
+   "Single Leg Hinge",
+   "Waage"
+  ],
+  "summary": "Kräftigt hintere Oberschenkel und Gesäß, fordert seitliche Hüfte und Rumpf und schult das Gleichgewicht, ganz ohne Gerät.",
+  "steps": [
+   "Stehe auf einem Bein, das Knie ist leicht gebeugt, die Arme hängen locker.",
+   "Neige den Oberkörper mit geradem Rücken aus der Hüfte nach vorn, das freie Bein wandert gestreckt nach hinten.",
+   "Gehe nur so tief, wie das Becken waagerecht und der Rücken gerade bleibt.",
+   "Richte dich langsam auf, beende alle Wiederholungen und wechsle dann die Seite."
+  ],
+  "cue": "Kopf und Ferse bewegen sich wie eine Wippe.",
+  "breathing": "Beim Vorneigen einatmen, beim Aufrichten ausatmen.",
+  "mistakes": [
+   {
+    "error": "Das Becken dreht zur freien Seite auf.",
+    "fix": "Die Zehen des freien Fußes zum Boden zeigen lassen."
+   },
+   {
+    "error": "Du wackelst stark.",
+    "fix": "Mit einer Hand an der Wand abstützen und langsamer bewegen."
+   },
+   {
+    "error": "Das Standknie ist durchgedrückt.",
+    "fix": "Das Knie die ganze Zeit leicht gebeugt halten."
+   }
+  ],
+  "safety": [
+   "Übe neben einer Wand, an der du dich bei Bedarf festhalten kannst."
+  ]
+ },
+ "curl_towel": {
+  "aka": [
+   "Towel Curl",
+   "Bizeps ohne Geräte",
+   "Curls gegen das Bein"
+  ],
+  "summary": "Trainiert den Bizeps gegen den Widerstand des eigenen Beins, die Unterarme helfen mit. Eine Lösung für zu Hause ohne Hanteln.",
+  "steps": [
+   "Lehne den Rücken an eine Wand und lege ein festes Handtuch als Schlaufe unter einen Fuß.",
+   "Fasse beide Enden, die Handflächen zeigen zu dir, die Oberarme liegen am Körper.",
+   "Zieh die Hände langsam zur Schulter, während das Bein das Handtuch nach unten drückt.",
+   "Gib langsam nach, bis die Arme fast gestreckt sind. Wechsle nach jedem Satz das Bein."
+  ],
+  "cue": "Das Bein bestimmt, wie schwer es ist.",
+  "breathing": "Beim Hochziehen ausatmen, beim Nachgeben einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen wandern nach vorn.",
+    "fix": "Oberarme am Körper lassen, nur die Unterarme bewegen."
+   },
+   {
+    "error": "Das Bein drückt ruckartig.",
+    "fix": "Den Druck gleichmäßig halten, ein Zug dauert etwa 3 Sekunden."
+   },
+   {
+    "error": "Du hältst die Luft an.",
+    "fix": "Weiteratmen und den Druck lieber etwas verringern."
+   }
+  ],
+  "safety": [
+   "Nimm ein reißfestes Handtuch und lege es unter die Fußmitte, damit es nicht abrutscht."
+  ]
+ },
+ "triceps_wall": {
+  "aka": [
+   "Wall Triceps Extension",
+   "Trizeps ohne Geräte",
+   "Unterarmdrücken an der Wand"
+  ],
+  "summary": "Trainiert den Trizeps mit dem eigenen Körpergewicht, tiefer Rumpf und vordere Schulter halten dich stabil. Ein guter Einstieg ohne Geräte.",
+  "steps": [
+   "Stelle dich einen großen Schritt vor eine Wand und lege die Unterarme schulterbreit auf Brusthöhe an.",
+   "Spanne Bauch und Gesäß an, der Körper bildet eine gerade Linie.",
+   "Drücke die Handflächen in die Wand, bis sich die Ellbogen lösen und die Arme gestreckt sind.",
+   "Beuge die Ellbogen langsam, bis die Unterarme wieder an der Wand liegen."
+  ],
+  "cue": "Nur die Ellbogen bewegen sich.",
+  "breathing": "Beim Wegdrücken ausatmen, beim Beugen einatmen.",
+  "mistakes": [
+   {
+    "error": "Die Ellbogen wandern nach außen.",
+    "fix": "Die Ellbogen schulterbreit halten, sie zeigen zum Boden."
+   },
+   {
+    "error": "Die Hüfte hängt durch.",
+    "fix": "Bauch und Gesäß anspannen oder näher an die Wand treten."
+   }
+  ],
+  "safety": [
+   "Trage rutschfeste Schuhe und übe an einer festen, glatten Wand."
+  ]
+ },
+ "lat_pulldown_towel": {
+  "aka": [
+   "Towel Lat Pulldown",
+   "Latissimus ohne Geräte",
+   "Handtuchziehen"
+  ],
+  "summary": "Trainiert den Latissimus mit eigener Spannung, oberer Rücken und Bizeps arbeiten mit. Eine Zugübung für zu Hause ohne Stange.",
+  "steps": [
+   "Stehe aufrecht und fasse ein Handtuch etwas breiter als schulterbreit, die Arme sind über dem Kopf gestreckt.",
+   "Zieh das Handtuch kräftig auseinander und halte diese Spannung die ganze Zeit.",
+   "Führe die Ellbogen nach unten zu den Rippen, bis das Handtuch vor der oberen Brust ist.",
+   "Strecke die Arme langsam wieder nach oben, ohne die Spannung zu verlieren."
+  ],
+  "cue": "Auseinanderziehen, dann nach unten.",
+  "breathing": "Beim Herunterziehen ausatmen, beim Strecken einatmen.",
+  "mistakes": [
+   {
+    "error": "Das Handtuch hängt durch.",
+    "fix": "Schon oben kräftig nach außen ziehen und den Zug nie lösen."
+   },
+   {
+    "error": "Die Schultern ziehen zu den Ohren.",
+    "fix": "Vor jedem Zug die Schulterblätter nach unten führen."
+   },
+   {
+    "error": "Der Rücken geht ins Hohlkreuz.",
+    "fix": "Den Bauch anspannen und die Rippen unten halten."
+   }
+  ],
+  "safety": [
+   "Wenn es in der Schulter über Kopf zwickt, beginne mit den Händen auf Stirnhöhe."
+  ]
+ },
+ "lateral_raise_doorway": {
+  "aka": [
+   "Isometrisches Seitheben",
+   "Doorway Lateral Raise",
+   "Türrahmendrücken"
+  ],
+  "summary": "Trainiert die seitliche Schulter als Halteübung, der Trapezmuskel hilft mit. Du brauchst nur einen Türrahmen.",
+  "steps": [
+   "Stelle dich aufrecht in einen Türrahmen, die Arme hängen leicht gebeugt neben dem Körper.",
+   "Lege die Handrücken innen an den Rahmen.",
+   "Drücke beide Arme gleichmäßig nach außen, als wolltest du sie seitlich anheben.",
+   "Halte den Druck, atme ruhig weiter und löse ihn am Ende langsam."
+  ],
+  "cue": "Nach außen drücken, Schultern tief lassen.",
+  "breathing": "Ruhig weiteratmen, nicht die Luft anhalten.",
+  "mistakes": [
+   {
+    "error": "Die Schultern ziehen zu den Ohren.",
+    "fix": "Schulterblätter tief halten und den Hals lang lassen."
+   },
+   {
+    "error": "Du drückst sofort mit aller Kraft.",
+    "fix": "Den Druck in den ersten 3 Sekunden langsam aufbauen."
+   }
+  ],
+  "safety": [
+   "Drücke nur gegen einen festen Rahmen und halte die Finger von Tür und Scharnieren fern."
+  ]
+ },
+ "towel_wring": {
+  "aka": [
+   "Towel Wringing",
+   "Unterarme ohne Geräte",
+   "Wringen"
+  ],
+  "summary": "Kräftigt Unterarme und Handgelenke und verbessert den Griff. Der Bizeps hält die Arme in Position.",
+  "steps": [
+   "Rolle ein Handtuch der Länge nach zusammen und fasse es vor dem Bauch mit beiden Händen.",
+   "Drehe die Hände kräftig gegeneinander, als würdest du Wasser herauspressen.",
+   "Halte die Spannung kurz und löse sie langsam.",
+   "Drehe dann in die andere Richtung und wechsle so ab, bis die Zeit um ist."
+  ],
+  "cue": "Fest greifen, langsam drehen.",
+  "breathing": "Ruhig und gleichmäßig weiteratmen.",
+  "mistakes": [
+   {
+    "error": "Die Schultern arbeiten mit.",
+    "fix": "Ellbogen am Körper lassen, nur Hände und Unterarme drehen."
+   },
+   {
+    "error": "Du drehst nur in eine Richtung.",
+    "fix": "Nach jeder Drehung die Richtung wechseln."
+   }
+  ],
+  "safety": [
+   "Bei Schmerzen im Handgelenk die Drehung kleiner machen oder pausieren."
+  ]
+ },
+ "overhead_press_towel": {
+  "aka": [
+   "Towel Press",
+   "Schulterdrücken ohne Geräte",
+   "Überkopfdrücken mit Handtuch"
+  ],
+  "summary": "Trainiert die vordere Schulter mit eigener Spannung, seitliche Schulter, Trizeps und Trapezmuskel helfen mit. Drücken über Kopf ohne Hanteln.",
+  "steps": [
+   "Fasse ein Handtuch etwas breiter als schulterbreit und halte es vor der oberen Brust.",
+   "Zieh es kräftig auseinander und spanne Bauch und Gesäß an.",
+   "Drücke die Arme langsam nach oben, bis sie gestreckt sind. Der Zug im Handtuch bleibt.",
+   "Senke die Hände in etwa 3 Sekunden wieder vor die Brust."
+  ],
+  "cue": "Das Handtuch bleibt immer straff.",
+  "breathing": "Beim Hochdrücken ausatmen, beim Senken einatmen.",
+  "mistakes": [
+   {
+    "error": "Der Rücken geht ins Hohlkreuz.",
+    "fix": "Bauch und Gesäß anspannen, die Rippen unten halten."
+   },
+   {
+    "error": "Das Handtuch hängt durch.",
+    "fix": "Langsamer bewegen und die ganze Zeit nach außen ziehen."
+   }
+  ],
+  "safety": [
+   "Drücke nur so hoch, wie es in der Schulter angenehm ist."
+  ]
+ }
+}

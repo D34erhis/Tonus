@@ -42,7 +42,9 @@ struct SessionBuilder: Sendable {
         var drafts: [Draft] = []
         var spare: [Draft] = []
         let warmupTime = minutes >= 40 ? 6.0 : (minutes >= 25 ? 4.0 : 2.5)
-        let budget = Double(max(10, minutes)) - warmupTime
+        // „Beweglichkeit“ heißt: Am Ende jeder Einheit bleibt Zeit zum Dehnen.
+        let stretchCount = profile.styles.contains(.mobility) && minutes >= 20 && slots.contains { ![.mobility, .cardio].contains($0.patterns[0]) && $0.role != .core } ? (minutes >= 40 ? 3 : 2) : 0
+        let budget = Double(max(10, minutes)) - warmupTime - Double(stretchCount) * 1.4
         for slot in slots.sorted(by: { ($0.priority, $0.role.rawValue) < ($1.priority, $1.role.rawValue) }) {
             guard let exercise = pick(slot, taken: drafts.map(\.exercise)) else { continue }
             let draft = Draft(slot: slot, planned: prescribe(exercise, role: slot.role, minutes: minutes), exercise: exercise)
@@ -54,13 +56,25 @@ struct SessionBuilder: Sendable {
         }
         if !filling.isEmpty { fill(&drafts, for: filling, share: share, budget: budget, minutes: minutes) }
         fit(&drafts, spare: spare, budget: budget, share: filling.isEmpty ? nil : share)
+        drafts += stretches(after: drafts, count: stretchCount)
         // Bei freier Auswahl zuerst die gewählten Muskeln, dann der Ausgleich, dann Übungen, bei denen sie nur mithelfen.
         let selected = Set(filling.map(TrainingVolume.merged))
-        func place(_ draft: Draft) -> Int { filling.isEmpty || !selected.isDisjoint(with: draft.exercise.primary.map(TrainingVolume.merged)) ? 0 : (draft.slot.isBalance ? 1 : 2) }
+        func place(_ draft: Draft) -> Int { draft.slot.role == .finisher ? 3 : filling.isEmpty || !selected.isDisjoint(with: draft.exercise.primary.map(TrainingVolume.merged)) ? 0 : (draft.slot.isBalance ? 1 : 2) }
         drafts.sort { (place($0), $0.slot.role.rawValue, $0.slot.priority) < (place($1), $1.slot.role.rawValue, $1.slot.priority) }
         var session = PlannedSession(name: name, focus: sessionFocus, warmup: warmup(for: drafts.map(\.exercise), minutes: warmupTime), exercises: drafts.map(\.planned), minutes: 0)
         session.minutes = totalMinutes(session)
         return session
+    }
+
+    /// Dehnübungen für die Muskeln, die am meisten gearbeitet haben.
+    private mutating func stretches(after drafts: [Draft], count: Int) -> [Draft] {
+        var result: [Draft] = []
+        for (muscle, _) in volume(drafts).sorted(by: { ($0.value, $1.key.rawValue) > ($1.value, $0.key.rawValue) }) where result.count < count {
+            let slot = Slot(patterns: [.mobility], role: .finisher, priority: 3, muscles: [muscle])
+            guard let exercise = pick(slot, taken: (drafts + result).map(\.exercise), where: { $0.tracking == .duration }) else { continue }
+            result.append(Draft(slot: slot, planned: prescribe(exercise, role: .finisher), exercise: exercise))
+        }
+        return result
     }
 
     /// Ergänzt Übungen für die gewählten Muskeln: erst solche, die sie direkt trainieren, dann solche, bei denen sie mithelfen.
@@ -161,9 +175,9 @@ struct SessionBuilder: Sendable {
 
     // MARK: Übung wählen
 
-    private mutating func pick(_ slot: Slot, taken: [Exercise]) -> Exercise? {
+    private mutating func pick(_ slot: Slot, taken: [Exercise], where fits: (Exercise) -> Bool = { _ in true }) -> Exercise? {
         var best: (Exercise, Double)?
-        for exercise in library.all {
+        for exercise in library.all where fits(exercise) {
             guard let position = slot.patterns.firstIndex(of: exercise.pattern), !taken.contains(where: { $0.id == exercise.id }) else { continue }
             if !slot.muscles.isEmpty, slot.muscles.isDisjoint(with: exercise.primary) { continue }
             guard Suitability.isAllowed(exercise, for: profile) else { continue }
@@ -192,15 +206,16 @@ struct SessionBuilder: Sendable {
         // Ausrüstung und Vorlieben
         let loaded = exercise.tracking == .weightReps
         if profile.styles.contains(.calisthenics) { score += loaded ? -3 : 5 } else if loaded { score += 4 }
-        if profile.styles.contains(.strength), slot.role == .main, exercise.allEquipment.contains(.barbell) { score += profile.level == .beginner ? 0 : 3 }
-        if profile.level == .beginner, exercise.allEquipment.contains(.barbell) { score -= 2 }
+        if profile.styles.contains(.strength), slot.role == .main, exercise.allEquipment.contains(.barbell) { score += rules.level == .beginner ? 0 : 3 }
+        if rules.level == .beginner, exercise.allEquipment.contains(.barbell) { score -= 2 }
         if profile.ageBand == .senior, exercise.allEquipment.contains(.machine) { score += 2 }
-        if profile.isMinor, exercise.youth == .technique { score -= profile.level == .beginner ? 5 : 2 }
+        if exercise.allEquipment.contains(.machine), !profile.fitsMachines { score -= 4 }
+        if profile.isMinor, exercise.youth == .technique { score -= rules.level == .beginner ? 5 : 2 }
         if Self.staples.contains(exercise.id) { score += 2.5 }
         if Self.gentle.contains(exercise.id), profile.ageBand != .senior, profile.ageBand != .child { score -= 3.5 }
         // Gelenke
         let strain = exercise.stress.values.reduce(0, +)
-        score -= Double(strain) * (profile.level == .beginner || profile.isMinor ? 0.7 : 0.3)
+        score -= Double(strain) * (rules.level == .beginner || profile.isMinor ? 0.7 : 0.3)
         for joint in profile.limitations { score -= Double(exercise.stressLevel(joint)) * 5 }
         // Schwerpunkt
         if !focus.isDisjoint(with: exercise.primary) { score += 5 } else if !focus.isDisjoint(with: exercise.secondary) { score += 1.5 }
@@ -248,7 +263,7 @@ struct SessionBuilder: Sendable {
         case .bodyweightReps, .assistedReps:
             if profile.styles.contains(.endurance), !profile.styles.contains(.strength) { high += 5; rest = max(30, rest * 7 / 10) }
         case .duration, .weightDuration:
-            if profile.level == .beginner { high = max(low, (low + high) / 2) }
+            if rules.level == .beginner { high = max(low, (low + high) / 2) }
         case .minutes:
             sets = 1; reserve = 4
             let goal = (role == .finisher || role == .main ? min(minutes / 2, 20) : 10).clamped(to: exercise.rangeLow ... exercise.rangeHigh)
@@ -381,7 +396,9 @@ struct SessionBuilder: Sendable {
                 tries += 1
                 var target: (Int, Int)?
                 for s in sessions.indices where totalMinutes(sessions[s]) < minutes {
-                    for e in sessions[s].exercises.indices where sessions[s].exercises[e].sets < rules.maxSetsPerExercise && library[sessions[s].exercises[e].exerciseID]?.primary.contains(muscle) == true {
+                    for e in sessions[s].exercises.indices where sessions[s].exercises[e].sets < rules.maxSetsPerExercise {
+                        // Dehnen und Technikübungen bleiben bei einem Satz.
+                        guard let exercise = library[sessions[s].exercises[e].exerciseID], exercise.primary.contains(muscle), ![.mobility, .cardio].contains(exercise.type) else { continue }
                         if target == nil || sessions[s].exercises[e].sets < sessions[target!.0].exercises[target!.1].sets { target = (s, e) }
                     }
                 }

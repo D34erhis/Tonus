@@ -126,6 +126,77 @@ final class PlanGeneratorTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(shoulders.exercises.count, 4)
     }
 
+    /// Wer erst kurz trainiert, bekommt trotz höherem Level einen passenden Einstieg und erfährt den Grund.
+    func testTrainingTimeLimitsTheLevel() {
+        var profile = makeProfile(age: 30, level: .advanced, days: 4, minutes: 60, equipment: Equipment.gym)
+        XCTAssertEqual(profile.planningLevel, .advanced)
+        let full = generator.makePlan(PlanRequest(profile: profile))
+        profile.experienceMonths = 0
+        XCTAssertEqual(profile.planningLevel, .beginner)
+        let start = generator.makePlan(PlanRequest(profile: profile))
+        XCTAssertLessThan(start.sessions.reduce(0) { $0 + $1.totalSets }, full.sessions.reduce(0) { $0 + $1.totalSets })
+        XCTAssertTrue(start.sessions.flatMap(\.exercises).allSatisfy { library[$0.exerciseID]!.difficulty == .beginner })
+        XCTAssertTrue(start.reasons.contains { $0.contains("noch nicht lange") })
+        XCTAssertFalse(full.reasons.contains { $0.contains("noch nicht lange") })
+        // Der angenommene Vorschlag des Coaches hebt beides an.
+        profile.raise(to: .intermediate)
+        XCTAssertEqual(profile.planningLevel, .intermediate)
+        XCTAssertEqual(profile.level, .advanced)
+        profile.raise(to: .advanced)
+        XCTAssertEqual(profile.planningLevel, .advanced)
+        profile.level = .beginner; profile.experienceMonths = 60
+        XCTAssertEqual(profile.planningLevel, .beginner, "Lange Erfahrung hebt das gewählte Level nicht an")
+    }
+
+    /// „Beweglichkeit“ bringt Dehnübungen ans Ende jeder Krafteinheit und als einziger Wunsch eigene Einheiten.
+    func testMobilityStyleAddsStretching() {
+        for equipment in [Set<Equipment>(), Equipment.gym] {
+            for minutes in [30, 60] {
+                let profile = makeProfile(days: 3, minutes: minutes, equipment: equipment, styles: [.muscle, .mobility])
+                let plan = generator.makePlan(PlanRequest(profile: profile))
+                XCTAssertTrue(plan.reasons.contains { $0.contains("dehnst") })
+                for session in plan.sessions {
+                    let exercises = session.exercises.map { library[$0.exerciseID]! }
+                    let end = exercises.suffix(minutes >= 40 ? 3 : 2)
+                    XCTAssertTrue(end.allSatisfy { $0.type == .mobility && $0.tracking == .duration }, "\(session.name): \(exercises.map(\.name))")
+                    let trained = Set(exercises.filter { $0.type != .mobility }.flatMap(\.allMuscles).map(TrainingVolume.merged))
+                    XCTAssertTrue(end.allSatisfy { !trained.isDisjoint(with: $0.primary) })
+                    XCTAssertTrue(session.exercises.filter { library[$0.exerciseID]!.type == .mobility }.allSatisfy { $0.sets == 1 })
+                    XCTAssertLessThanOrEqual(Double(session.minutes), Double(minutes) * 1.15)
+                }
+            }
+        }
+        let plan = generator.makePlan(PlanRequest(profile: makeProfile(days: 4, minutes: 45, styles: [.mobility])))
+        XCTAssertEqual(plan.sessions.count, 4)
+        XCTAssertEqual(plan.sessions.filter { $0.name == SessionKind.recovery.name }.count, 2)
+        let single = generator.makeSession(muscles: [.quads, .glutes], profile: makeProfile(styles: [.muscle, .mobility]), minutes: 45).session
+        XCTAssertEqual(library[single.exercises.last!.exerciseID]!.type, .mobility)
+    }
+
+    func testBodyHeightShapesEquipmentAndSetup() {
+        func machines(_ height: Double?) -> (count: Int, reasons: [String]) {
+            var profile = makeProfile(age: 30, level: .intermediate, days: 3, minutes: 60, equipment: Equipment.gym)
+            profile.heightCm = height
+            let plans = (1 ... 6).map { generator.makePlan(PlanRequest(profile: profile, seed: $0)) }
+            return (plans.flatMap(\.sessions).flatMap(\.exercises).filter { library[$0.exerciseID]!.allEquipment.contains(.machine) }.count, plans[0].reasons)
+        }
+        let usual = machines(178), small = machines(150)
+        XCTAssertEqual(usual.count, machines(nil).count)
+        XCTAssertLessThan(small.count, usual.count)
+        XCTAssertTrue(small.reasons.contains { $0.contains("Maschinen") })
+        XCTAssertFalse(usual.reasons.contains { $0.contains("Maschinen") })
+
+        var profile = UserProfile()
+        XCTAssertNil(BodySizeAdvice.setup(for: library["step_up"]!, profile: profile))
+        profile.heightCm = 180
+        XCTAssertTrue(BodySizeAdvice.setup(for: library["step_up"]!, profile: profile)!.contains("50 cm"))
+        XCTAssertTrue(BodySizeAdvice.setup(for: library["squat_box"]!, profile: profile)!.contains("50 cm"))
+        XCTAssertNil(BodySizeAdvice.setup(for: library["push_up"]!, profile: profile))
+        for id in ["step_up_dumbbell", "split_squat_bulgarian", "squat_single_leg"] { XCTAssertNotNil(library[id], id) }
+        profile.heightCm = 17
+        XCTAssertNil(BodySizeAdvice.setup(for: library["step_up"]!, profile: profile), "Tippfehler dürfen keine Empfehlung ergeben")
+    }
+
     func testAvoidedAndPainfulExercisesDisappear() {
         var profile = makeProfile(days: 3)
         let first = generator.makePlan(PlanRequest(profile: profile)).sessions[0].exercises[0].exerciseID
@@ -215,6 +286,21 @@ final class CoachModelTests: XCTestCase {
         let advice = LoadAdvisor(profile: makeProfile(), settings: AppSettings()).advice(for: curl, target: target, state: model.exercises[curl.id])
         XCTAssertEqual(advice.weight, 8)
         XCTAssertEqual(advice.high, 15)
+    }
+
+    /// Die nächste Stufe wird nur genannt, wenn sie mit der eigenen Ausrüstung möglich ist.
+    func testBodyweightProgressNamesAPossibleNextStep() {
+        func reason(_ id: String, equipment: Set<Equipment>, reps: Int) -> String {
+            let exercise = library[id]!, profile = makeProfile(equipment: equipment)
+            let target = PlannedExercise(exerciseID: id, sets: 2, low: reps - 5, high: reps, rest: 60)
+            let logs = [7, 3].map { makeWorkout($0, [(id, [(nil, reps, 2), (nil, reps, 2)])], target: (reps - 5) ... reps) }
+            let state = CoachModel(workouts: logs, library: library, profile: profile).exercises[id]
+            return LoadAdvisor(profile: profile, settings: AppSettings(), library: library).advice(for: exercise, target: target, state: state).reason
+        }
+        XCTAssertTrue(reason("push_up_knee", equipment: [], reps: 15).contains("Liegestütz"))
+        // Vom einbeinigen Beckenheben geht es mit Bank zum Hip Thrust, ohne Bank langsamer oder mit Zusatzgewicht.
+        XCTAssertTrue(reason("glute_bridge_single", equipment: [.bench], reps: 15).contains("Hip Thrust"))
+        XCTAssertTrue(reason("glute_bridge_single", equipment: [], reps: 15).contains("langsamer"))
     }
 
     func testWarmupAndPlates() {

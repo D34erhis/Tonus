@@ -27,6 +27,11 @@ Deutsche und Österreichische Gesellschaft für Ernährung: Referenzwerte für d
 Zahlenwerte nach Alter, Bezugsgruppe und Art des Werts (Empfehlung, Schätzwert, Richtwert). Die App zeigt sie als
 Orientierung, nie als Ziel.
 
+Eiweiß in Gramm pro Tag stammt aus [derselben Quelle](https://www.dge.de/wissenschaft/referenzwerte/protein/). Sind
+Gewicht und Größe eingetragen, rechnet die App bei Erwachsenen wie die DGE: im Normalgewicht mit dem eigenen Gewicht,
+sonst mit dem Gewicht, das bei dieser Größe einem BMI von 22 entspricht
+([Fragen und Antworten der DGE](https://www.dge.de/fileadmin/dok/gesunde-ernaehrung/faq/DGE-FAQ-Protein-2021.pdf), Frage 7).
+
 ## Fotoerkennung: `photo_labels.json`
 
 233 der 1303 Bildbegriffe von Apples `VNClassifyImageRequest` (vollständige Liste: `tools/data/vision_begriffe.txt`), von

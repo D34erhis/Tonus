@@ -127,7 +127,8 @@
     "vitE": 8,
     "vitK": 40,
     "waterDrinks": 1170,
-    "zinc": 9
+    "zinc": 9,
+    "proteinPerDay": 37
    },
    "w": {
     "biotin": 35,
@@ -169,7 +170,8 @@
     "vitE": 8,
     "vitK": 40,
     "waterDrinks": 1170,
-    "zinc": 8
+    "zinc": 8,
+    "proteinPerDay": 38
    }
   },
   "13-14": {
@@ -213,7 +215,8 @@
     "vitE": 8,
     "vitK": 50,
     "waterDrinks": 1330,
-    "zinc": 12
+    "zinc": 12,
+    "proteinPerDay": 50
    },
    "w": {
     "biotin": 35,
@@ -255,7 +258,8 @@
     "vitE": 8,
     "vitK": 50,
     "waterDrinks": 1330,
-    "zinc": 10
+    "zinc": 10,
+    "proteinPerDay": 49
    }
   },
   "15-18": {
@@ -299,7 +303,8 @@
     "vitE": 8,
     "vitK": 70,
     "waterDrinks": 1530,
-    "zinc": 14
+    "zinc": 14,
+    "proteinPerDay": 62
    },
    "w": {
     "biotin": 40,
@@ -341,7 +346,8 @@
     "vitE": 8,
     "vitK": 60,
     "waterDrinks": 1530,
-    "zinc": 11
+    "zinc": 11,
+    "proteinPerDay": 48
    }
   },
   "19-24": {
@@ -386,7 +392,8 @@
     "vitE": 8,
     "vitK": 70,
     "waterDrinks": 1470,
-    "zinc": 14
+    "zinc": 14,
+    "proteinPerDay": 57
    },
    "w": {
     "biotin": 40,
@@ -429,7 +436,8 @@
     "vitE": 8,
     "vitK": 60,
     "waterDrinks": 1470,
-    "zinc": 8
+    "zinc": 8,
+    "proteinPerDay": 48
    }
   },
   "25-50": {
@@ -474,7 +482,8 @@
     "vitE": 8,
     "vitK": 70,
     "waterDrinks": 1410,
-    "zinc": 14
+    "zinc": 14,
+    "proteinPerDay": 57
    },
    "w": {
     "biotin": 40,
@@ -517,7 +526,8 @@
     "vitE": 8,
     "vitK": 60,
     "waterDrinks": 1410,
-    "zinc": 8
+    "zinc": 8,
+    "proteinPerDay": 48
    }
   },
   "51-64": {
@@ -562,7 +572,8 @@
     "vitE": 8,
     "vitK": 80,
     "waterDrinks": 1230,
-    "zinc": 14
+    "zinc": 14,
+    "proteinPerDay": 55
    },
    "w": {
     "biotin": 40,
@@ -605,7 +616,8 @@
     "vitE": 8,
     "vitK": 65,
     "waterDrinks": 1230,
-    "zinc": 8
+    "zinc": 8,
+    "proteinPerDay": 47
    }
   },
   "65+": {
@@ -650,7 +662,8 @@
     "vitE": 8,
     "vitK": 80,
     "waterDrinks": 1310,
-    "zinc": 14
+    "zinc": 14,
+    "proteinPerDay": 67
    },
    "w": {
     "biotin": 40,
@@ -693,7 +706,8 @@
     "vitE": 8,
     "vitK": 65,
     "waterDrinks": 1310,
-    "zinc": 8
+    "zinc": 8,
+    "proteinPerDay": 57
    }
   }
  },

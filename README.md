@@ -11,7 +11,7 @@ ohne eigenen Server. Die wichtigsten Funktionen laufen ohne Internet.
 **Training**
 * Muskeln auf einer Körperkarte antippen (vorn, hinten oder als Liste) und daraus eine Einheit oder einen Wochenplan machen
 * Pläne passend zu Alter, Level, Zeit, Tagen, Ausrüstung, Vorlieben und Einschränkungen, jederzeit änderbar
-* 216 Übungen mit Anleitung, Fehlern, Sicherheit, Alternativen und einer drehbaren, animierten Figur
+* 224 Übungen mit Anleitung, Fehlern, Sicherheit, Alternativen und einer drehbaren, animierten Figur
 * Training mitschreiben: Gewicht, Wiederholungen, Reserve, Pausenuhr, Scheibenrechner, Supersätze, Live-Aktivität auf dem Sperrbildschirm
 * Der Coach lernt aus jedem Satz, begründet jeden Vorschlag und berücksichtigt Erholung, Tagesform und Pausen
 

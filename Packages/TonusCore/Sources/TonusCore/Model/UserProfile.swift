@@ -109,4 +109,20 @@ public struct UserProfile: Codable, Equatable, Sendable {
     }
 
     public var isMinor: Bool { ageBand.isMinor }
+
+    /// Level, nach dem der Coach plant. Eine kurze Trainingszeit begrenzt das gewählte Level: fortgeschritten ab etwa
+    /// sechs Monaten, erfahren erst nach Jahren (Einteilung nach ACSM 2009). Ohne Angabe gilt das gewählte Level.
+    public var planningLevel: TrainingLevel {
+        guard let months = experienceMonths else { return level }
+        return min(level, months < 6 ? .beginner : (months < 24 ? .intermediate : .advanced))
+    }
+
+    /// Übernimmt ein höheres Level samt der Trainingszeit, die es voraussetzt.
+    public mutating func raise(to new: TrainingLevel) {
+        level = max(level, new)
+        if let months = experienceMonths { experienceMonths = max(months, new == .advanced ? 24 : (new == .intermediate ? 6 : 0)) }
+    }
+
+    /// Größe in Metern, sofern plausibel.
+    var heightMeters: Double? { heightCm.flatMap { (100 ... 230).contains($0) ? $0 / 100 : nil } }
 }

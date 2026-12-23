@@ -42,6 +42,8 @@ enum Prop: Sendable {
     case rails(y: Double, gap: Double, from: Double, to: Double)
     case cable(from: Vec3, to: Anchor), tower(Vec3)
     case band(Anchor, Anchor)
+    /// Straff gehaltenes Handtuch.
+    case towel(Anchor, Anchor)
     case wall(z: Double), sideWall(x: Double)
     case roller(Anchor)
     case lever(Vec3, Anchor)
@@ -342,6 +344,7 @@ struct FigureRenderer {
         case let .tower(p):
             box(Vec3(p.x, p.y / 2 + 0.06, p.z), Vec3(0.13, p.y + 0.12, 0.13), tones: (.gearLight, .gearDark, .gearDark))
         case let .band(a, b): line(at(a), at(b), width: 0.018, .cable)
+        case let .towel(a, b): line(at(a), at(b), width: 0.046, .gear)
         case let .wall(z): box(Vec3(0, 1.0, z), Vec3(1.5, 2.0, 0.03), tones: (.gearLight, .floor, .floor))
         case let .sideWall(x): box(Vec3(x, 1.0, 0), Vec3(0.03, 2.0, 1.3), tones: (.gearLight, .floor, .floor))
         case let .roller(anchor):

@@ -156,7 +156,7 @@ final class AppModel {
 
     var activePlan: TrainingPlan? { plans.last { $0.isActive } }
     var generator: PlanGenerator { PlanGenerator(library: library, settings: settings, model: coach) }
-    var advisor: LoadAdvisor { LoadAdvisor(profile: profile, settings: settings) }
+    var advisor: LoadAdvisor { LoadAdvisor(profile: profile, settings: settings, library: library) }
 
     var trainedToday: Bool { workouts.last?.day == today }
     var nextSession: PlannedSession? { activePlan?.nextSession(after: workouts) }
@@ -186,7 +186,7 @@ final class AppModel {
     func apply(_ suggestion: CoachSuggestion) {
         switch suggestion.action {
         case let .raiseLevel(level):
-            updateProfile { $0.level = level }
+            updateProfile { $0.raise(to: level) }
             show(String(localized: "Level auf „\(level.title)“ gesetzt"))
         case let .fewerDays(days):
             updateProfile { $0.daysPerWeek = days; $0.weekdays = TrainingRules.weekdays(for: days) }

@@ -160,11 +160,4 @@ public struct NutrientProfile: Codable, Equatable, Hashable, Sendable {
     public var energyFromMacros: Double {
         amount(.fat) * 9 + amount(.carbs) * 4 + amount(.protein) * 4 + amount(.fiber) * 2 + amount(.alcohol) * 7 - amount(.polyols) * 1.6
     }
-
-    /// Anteile von Eiweiß, Kohlenhydraten und Fett an der Energie (zusammen 1).
-    public var macroShares: (protein: Double, carbs: Double, fat: Double)? {
-        let p = amount(.protein) * 4, c = amount(.carbs) * 4, f = amount(.fat) * 9
-        let sum = p + c + f
-        return sum > 0 ? (p / sum, c / sum, f / sum) : nil
-    }
 }

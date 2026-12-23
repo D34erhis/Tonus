@@ -138,6 +138,21 @@ final class NutritionLogicTests: XCTestCase {
         XCTAssertEqual(references.value(for: .iron, profile: makeProfile(age: 30))?.low, 16, "ohne Angabe der höhere Wert")
         XCTAssertEqual(references.value(for: .protein, profile: teen)?.low, 54)
         XCTAssertNil(references.value(for: .protein, profile: teen)?.high)
+        // Eiweiß bei Erwachsenen: außerhalb des Normalgewichts zählt das Gewicht mit BMI 22 (Beispiel der DGE: 1,70 m und 80 kg, etwa 50 g).
+        var adult = UserProfile(); adult.age = AgeRecord(years: 40)
+        XCTAssertEqual(references.value(for: .protein, profile: adult)?.low, 57)
+        adult.weightKg = 80
+        XCTAssertEqual(references.value(for: .protein, profile: adult)?.low, 64)
+        adult.heightCm = 170
+        XCTAssertEqual(references.value(for: .protein, profile: adult)?.low, 51)
+        XCTAssertEqual(references.value(for: .protein, profile: adult)?.high, 116)
+        adult.heightCm = 185
+        XCTAssertEqual(references.value(for: .protein, profile: adult)?.low, 64)
+        XCTAssertEqual(references.value(for: .protein, profile: adult)?.high, 128)
+        adult.weightKg = nil
+        XCTAssertEqual(references.value(for: .protein, profile: adult)?.low, 60)
+        teen.weightKg = nil
+        XCTAssertNotNil(references.value(for: .protein, profile: teen)?.low)
         XCTAssertNil(references.value(for: .kcal, profile: teen), "kein Kalorienziel")
         XCTAssertEqual(references.value(for: .copper, profile: teen)?.high, 1.5)
         XCTAssertEqual(references.drinks(for: teen), 1530)

@@ -81,10 +81,11 @@ public struct ReferenceValues: Sendable {
         switch nutrient {
         case .kcal: return nil
         case .protein:
-            guard let perKg = entry("proteinPerKg", profile)?.0 else { return nil }
-            let weight = profile.weightKg ?? (profile.nutrientReference == .female ? 60 : 70)
+            guard let perKg = entry("proteinPerKg", profile)?.0, let perDay = entry("proteinPerDay", profile)?.0 else { return nil }
+            let weights = Self.proteinWeights(profile)
+            let low = weights.map { perKg * $0.low } ?? perDay
             // Die Spanne nach oben gilt für Erwachsene mit regelmäßigem Krafttraining.
-            return ReferenceValue(kind: .recommended, low: (perKg * weight).rounded(), high: profile.isMinor ? nil : (1.6 * weight).rounded())
+            return ReferenceValue(kind: .recommended, low: low.rounded(), high: profile.isMinor ? nil : (1.6 * (weights?.high ?? perDay / perKg)).rounded())
         case .fiber: return ReferenceValue(kind: .recommended, low: entry("fiber", profile)?.0 ?? 25, high: nil)
         case .salt: return ReferenceValue(kind: .upperGuide, low: 6, high: nil)
         case .water, .alcohol: return nil
@@ -92,6 +93,17 @@ public struct ReferenceValues: Sendable {
             guard let (low, high) = entry(nutrient.rawValue, profile) else { return nil }
             return ReferenceValue(kind: high == nil ? .recommended : .range, low: low, high: high)
         }
+    }
+
+    /// Gewicht, auf das sich die Eiweißwerte beziehen. Die DGE rechnet bei Erwachsenen außerhalb des Normalgewichts mit dem
+    /// Gewicht, das bei dieser Größe einem BMI von 22 entspricht. Die Spanne nach oben endet bei der Grenze des Normalgewichts.
+    private static func proteinWeights(_ profile: UserProfile) -> (low: Double, high: Double)? {
+        let weight = profile.weightKg.flatMap { $0 > 0 ? $0 : nil }
+        guard !profile.isMinor, let height = profile.heightMeters else { return weight.map { ($0, $0) } }
+        let usual = 22 * height * height
+        guard let weight else { return (usual, usual) }
+        let bmi = weight / (height * height)
+        return (18.5 ... 25).contains(bmi) ? (weight, weight) : (usual, bmi > 25 ? 25 * height * height : usual)
     }
 
     /// Trinkmenge aus Getränken in ml.

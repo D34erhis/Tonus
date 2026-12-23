@@ -52,6 +52,14 @@ Muskel bekommt an einem Tag höchstens etwa 60 Prozent seines Wochenumfangs, der
 90 Prozent. Diese Anteile sind Festlegungen dieser App. Füllt die Auswahl die gewünschte Zeit nicht oder fehlt für einen
 Muskel jede passende Übung, sagt die App das, statt die Einheit mit unpassenden Übungen zu verlängern.
 
+## Trainingsarten
+
+* Kraft: schwerere Bereiche, längere Pausen, mehr Langhantel. Muskelaufbau: mittlere Bereiche.
+* Kraftausdauer: mehr Wiederholungen, kürzere Pausen. Eigenes Körpergewicht: Übungen ohne Gewichte haben Vorrang.
+* Kondition: zum Schluss drei Sätze einer Konditionsübung, wenn die Zeit reicht.
+* Beweglichkeit: zum Schluss zwei bis drei Dehnübungen für die Muskeln, die am meisten gearbeitet haben. Ist sie der
+  einzige Wunsch, bekommt die Hälfte der Tage eigene Einheiten für Ausdauer und Beweglichkeit.
+
 ## Aktivität
 
 `ActivityLevel` ordnet Schritte und aktive Minuten der letzten Tage grob ein. Die Schrittgrenzen (5.000, 7.500, 12.500)
@@ -69,6 +77,13 @@ neben den eigenen Angaben in die Tagesform ein.
 | Erwachsene, fortgeschritten / erfahren | 5 / 6 | 4 | 2 | 8 % |
 | ab 60 | 3 bis 4 | 8 | 2 bis 3 | 8 % |
 
+Die Trainingszeit begrenzt das gewählte Level (`planningLevel`): unter sechs Monaten plant der Coach wie beim Einstieg,
+unter zwei Jahren höchstens wie bei „Fortgeschritten“. Die Einteilung folgt der ACSM-Stellungnahme von 2009.
+
+Die Körpergröße wirkt an zwei Stellen: Unter 1,55 m und über 1,95 m bevorzugt der Plan Kabel, Hanteln und
+Körpergewicht, weil viele Maschinen dafür nicht gebaut sind (Grenzen sind eine Annahme dieser App). Bei Aufstiegen und
+Kniebeugen zur Bank nennt die Übung eine passende Höhe. Grundlage ist die mittlere Kniehöhe von 28,5 % der Körpergröße.
+
 Übungen, die für Jugendliche ungeeignet sind (`youth: later`), kommen unter 18 nie in einen automatischen Plan. Es gibt
 keine Maximalversuche, keine Kalorienziele und keine Abnehmpläne.
 
@@ -78,6 +93,10 @@ keine Maximalversuche, keine Kalorienziele und keine Abnehmpläne.
   Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews.* Med Sci Sports Exerc, April 2026.
   <https://pmc.ncbi.nlm.nih.gov/articles/PMC12965823>. Daraus: jede große Muskelgruppe mindestens zweimal pro Woche, für
   Muskelaufbau rund 10 Sätze pro Woche, wichtiger als Feinheiten ist Regelmäßigkeit.
+* American College of Sports Medicine: *Progression models in resistance training for healthy adults.*
+  Med Sci Sports Exerc 2009;41(3):687–708. doi:10.1249/MSS.0b013e3181915670. Daraus: fortgeschritten ab etwa sechs
+  Monaten regelmäßigem Training, erfahren nach Jahren.
+* Drillis R, Contini R: *Body Segment Parameters.* New York University, 1966. Daraus: mittlere Kniehöhe.
 * Lloyd RS et al.: *Position statement on youth resistance training: the 2014 International Consensus.*
   Br J Sports Med 2014;48(7):498–505. doi:10.1136/bjsports-2013-092952
 * Fragala MS et al.: *Resistance Training for Older Adults: Position Statement From the NSCA.*

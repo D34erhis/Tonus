@@ -143,9 +143,9 @@ public struct PlanAdvisor: Sendable {
 
     private func generalSuggestions(_ finished: [WorkoutLog], today: DayKey) -> [CoachSuggestion] {
         var result: [CoachSuggestion] = []
-        if let next = TrainingLevel(rawValue: profile.level.rawValue + 1) {
+        if let next = TrainingLevel(rawValue: profile.planningLevel.rawValue + 1) {
             let window = finished.filter { $0.day.days(until: today) <= 90 }
-            let needed = profile.level == .beginner ? 24 : 60
+            let needed = profile.planningLevel == .beginner ? 24 : 60
             let clean = window.flatMap(\.exercises).filter { $0.technique != nil }
             let share = clean.isEmpty ? 0 : Double(clean.filter { $0.technique == .clean }.count) / Double(clean.count)
             if window.count >= needed, share >= 0.8 {

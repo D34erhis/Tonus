@@ -26,7 +26,7 @@ struct NutrientDetailView: View {
                     }
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Referenzwerte der Deutschen und Österreichischen Gesellschaft für Ernährung, passend zu deinem Alter. Sie gelten für Gruppen gesunder Menschen und sind kein persönlicher Bedarf. Ein einzelner Tag darüber oder darunter bedeutet nichts.")
+                    Text("Referenzwerte der Deutschen und Österreichischen Gesellschaft für Ernährung, passend zu deinem Alter. Beim Eiweiß zählen auch Gewicht und Größe. Die Werte gelten für Gruppen gesunder Menschen und sind kein persönlicher Bedarf. Ein einzelner Tag darüber oder darunter bedeutet nichts.")
                     Text("Der dunklere Abschnitt einer Leiste beginnt beim Referenzwert. Bei Salz endet er dort.")
                     Text("Bei vielen Produkten fehlen Angaben zu Vitaminen und Mineralstoffen. Dann steht hier weniger, als du wirklich gegessen hast.")
                 }

@@ -32,9 +32,13 @@ public struct PlanGenerator: Sendable {
         var reasons: [String] = []
         let days = profile.daysPerWeek.clamped(to: 1 ... 6)
         var strengthDays = min(days, rules.maxStrengthDays)
+        let onlyMobility = request.split == .automatic && days > 1 && profile.styles.contains(.mobility) && profile.styles.isDisjoint(with: [.strength, .muscle, .endurance, .calisthenics])
+        if onlyMobility { strengthDays = min(strengthDays, max(1, days / 2)) }
         let split = resolve(request.split, days: strengthDays, profile: profile)
 
-        if split == .custom, days > 3, request.muscles.count < 8 {
+        if onlyMobility {
+            reasons.append(String(format: L("Dir ist Beweglichkeit wichtig: %d von %d Einheiten sind dafür da. Etwas Krafttraining pro Woche bleibt sinnvoll."), days - strengthDays, days))
+        } else if split == .custom, days > 3, request.muscles.count < 8 {
             strengthDays = min(strengthDays, 3)
             reasons.append(L("Dieselben Muskeln brauchen Pausentage. Darum trainierst du sie höchstens dreimal pro Woche."))
         } else if strengthDays < days {
@@ -196,7 +200,10 @@ public struct PlanGenerator: Sendable {
         case .senior: reasons.append(L("Etwas mehr Pause und keine Sprünge, dafür gleichmäßige Kraftarbeit."))
         case .adult, .unknown: break
         }
+        if profile.planningLevel < profile.level { reasons.append(String(format: L("Du trainierst noch nicht lange. Umfang und Übungen richten sich darum zunächst nach dem Level „%@“."), profile.planningLevel.title)) }
+        if !profile.fitsMachines, profile.equipment.contains(.machine) { reasons.append(L("Viele Maschinen lassen sich für deine Größe schlecht einstellen. Der Plan bevorzugt darum Kabel, Hanteln und Körpergewicht.")) }
         if request.split != .custom, !request.muscles.isEmpty { reasons.append(String(format: L("Schwerpunkt: mehr Sätze für %@."), [Muscle](request.muscles).summary)) }
+        if profile.styles.contains(.mobility), profile.minutesPerSession >= 20 { reasons.append(L("Zum Schluss dehnst du die Muskeln, die am meisten gearbeitet haben.")) }
         if !added.isEmpty { reasons.append(String(format: L("Als Ausgleich ergänzt: %@."), Fmt.list(added.map(\.title)))) }
         if !profile.limitations.isEmpty { reasons.append(String(format: L("Schonend für %@: stark belastende Übungen sind ausgeschlossen."), Fmt.list(Joint.allCases.filter(profile.limitations.contains).map(\.title)))) }
         let canPull = library.all.contains { [.vpull, .hpull].contains($0.pattern) && $0.type == .compound && Suitability.isAllowed($0, for: profile) }

@@ -112,6 +112,9 @@ extension MotionLibrary {
             let a = stand(0.05) { $0.armR = barHang.mirrored; $0.armL = dir((0.35, -1, 0), (0.2, -1, 0.2)) }
             let b = hinge(0.98, width: 0.05) { $0.hip.z = -0.12; $0.legR = dir((-0.03, 0.08, -1), (0, 0.05, -1)); $0.footR = nil; $0.armR = barLow.mirrored; $0.armL = dir((0.9, -0.3, 0.1), (0.7, -0.6, 0.2)) }
             return loop(a, b.with { $0.legR = dir((-0.03, 0.08, -1), (0, 0.05, -1)) }, [.dumbbell(.handR, .across)], yaw: -108, there: 1.6, back: 1.2)
+        case "deadlift_single_leg_free":
+            let b = hinge(0.98, width: 0.05) { $0.hip.z = -0.12; $0.legR = dir((-0.03, 0.08, -1), (0, 0.05, -1)); $0.footR = nil; $0.arms(dir((0.75, -0.65, 0.1), (0.6, -0.8, 0.15))) }
+            return loop(stand(0.05) { $0.arms(sides) }, b, yaw: -108, there: 1.7, back: 1.3)
         case "hip_hinge_drill": return hingeLoop(rel(0.13, -0.42, 0.05, 1, -0.2, -0.5), rel(0.13, -0.42, 0.05, 1, -0.2, -0.5), depth: 0.8, props: [], yaw: -74)
         case "good_morning": return hingeLoop(onBack, onBack, depth: 0.86, width: 0.15, props: [.barbell(.neck, plates: 0.16)], yaw: -104)
         case "kettlebell_swing":
@@ -125,6 +128,9 @@ extension MotionLibrary {
             let gear: [Prop] = [.box(Vec3(0, 0.19, -0.50), Vec3(1.0, 0.38, 0.32))] + (id == "hip_thrust" ? [] : [.barbell(.hips)])
             return thrust(low: 0.26, high: 0.50, shoulder: 0.47, props: gear, arms: id == "hip_thrust" ? dir((0.9, -0.1, -0.5), (0.6, 0, 0.5)) : dir((0.5, 0.15, 0.65), (-0.05, 0.05, 1)))
         case "glute_bridge": return thrust(low: 0.115, high: 0.36, shoulder: 0.11, props: [], arms: dir((0.25, -0.08, 1), (0.05, -0.04, 1)))
+        case "glute_bridge_long":
+            let base = thrust(low: 0.115, high: 0.33, shoulder: 0.11, props: [], arms: dir((0.25, -0.08, 1), (0.05, -0.04, 1)))
+            return M(base.keys.map { key in var key = key; key.pose.legs(at(0.14, 0.075, 0.92, 0.1, 1, 0.2)); key.pose.feet(-32); return key }, yaw: -72)
         case "glute_bridge_single": return thrust(low: 0.115, high: 0.36, shoulder: 0.11, props: [], single: true, arms: dir((0.25, -0.08, 1), (0.05, -0.04, 1)))
         case "cable_kickback":
             let base = stand(0.09) { $0.pelvis.pitch = 24; $0.hip = Vec3(0, 0.91, -0.08); $0.arms(at(0.15, 1.12, 0.45, 0.5, -1, -0.3)) }

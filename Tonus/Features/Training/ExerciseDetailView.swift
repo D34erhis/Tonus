@@ -118,6 +118,7 @@ struct ExerciseDetailView: View {
                 }
                 if !exercise.cue.isEmpty { hint("scope", exercise.cue) }
                 if !exercise.breathing.isEmpty { hint("wind", exercise.breathing) }
+                if let setup = BodySizeAdvice.setup(for: exercise, profile: app.profile) { hint("ruler", setup) }
             }
         }
     }

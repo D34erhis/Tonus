@@ -8,14 +8,15 @@ public struct TrainingRules: Sendable {
     public init(_ profile: UserProfile) { self.profile = profile }
 
     private var band: AgeBand { profile.ageBand }
+    var level: TrainingLevel { profile.planningLevel }
 
     /// Höchstzahl an Krafteinheiten pro Woche.
     public var maxStrengthDays: Int {
         switch band {
         case .child: 3
         case .youth: 4
-        case .senior: profile.level == .beginner ? 3 : 4
-        case .adult, .unknown: profile.level == .beginner ? 4 : (profile.level == .intermediate ? 5 : 6)
+        case .senior: level == .beginner ? 3 : 4
+        case .adult, .unknown: level == .beginner ? 4 : (level == .intermediate ? 5 : 6)
         }
     }
 
@@ -23,8 +24,8 @@ public struct TrainingRules: Sendable {
     public var reserve: Int {
         switch band {
         case .child, .youth: 3
-        case .senior: profile.level == .advanced ? 2 : 3
-        case .adult, .unknown: profile.level == .beginner ? 3 : 2
+        case .senior: level == .advanced ? 2 : 3
+        case .adult, .unknown: level == .beginner ? 3 : 2
         }
     }
 
@@ -34,18 +35,18 @@ public struct TrainingRules: Sendable {
         case .child: 10
         case .youth: 8
         case .senior: 8
-        case .adult: profile.level == .beginner ? 8 : 4
-        case .unknown: profile.level == .advanced ? 5 : 8
+        case .adult: level == .beginner ? 8 : 4
+        case .unknown: level == .advanced ? 5 : 8
         }
     }
 
     public var mainSets: Int {
         if band.isMinor { return band == .child ? 2 : 3 }
-        return profile.level == .advanced ? 4 : 3
+        return level == .advanced ? 4 : 3
     }
 
-    public var accessorySets: Int { band.isMinor || profile.level == .beginner ? 2 : 3 }
-    public var maxSetsPerExercise: Int { band.isMinor ? 3 : (profile.level == .advanced ? 5 : 4) }
+    public var accessorySets: Int { band.isMinor || level == .beginner ? 2 : 3 }
+    public var maxSetsPerExercise: Int { band.isMinor ? 3 : (level == .advanced ? 5 : 4) }
 
     /// Unter 18 gelten die Leitplanken auch für selbst bearbeitete, ältere oder abgeglichene Pläne:
     /// keine Maximalversuche, keine Sätze bis zum Versagen.
@@ -71,10 +72,10 @@ public struct TrainingRules: Sendable {
         let large = muscle.isLarge
         switch band {
         case .child: return large ? 4 ... 8 : 2 ... 6
-        case .youth: return large ? (profile.level == .beginner ? 5 ... 10 : 6 ... 12) : 3 ... 9
+        case .youth: return large ? (level == .beginner ? 5 ... 10 : 6 ... 12) : 3 ... 9
         case .senior: return large ? 5 ... 11 : 3 ... 8
         case .adult, .unknown:
-            switch profile.level {
+            switch level {
             case .beginner: return large ? 6 ... 12 : 3 ... 9
             case .intermediate: return large ? 8 ... 16 : 4 ... 12
             case .advanced: return large ? 10 ... 20 : 6 ... 16
@@ -84,7 +85,7 @@ public struct TrainingRules: Sendable {
 
     /// Obergrenze für das Können, das eine Übung verlangt.
     public var maxDifficulty: Difficulty {
-        switch profile.level {
+        switch level {
         case .beginner: .beginner
         case .intermediate: .intermediate
         case .advanced: band == .child ? .intermediate : .advanced
