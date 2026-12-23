@@ -29,7 +29,7 @@ struct SessionBuilder: Sendable {
         "triceps_pushdown", "triceps_overhead_cable", "triceps_overhead_dumbbell", "triceps_band", "pec_deck", "cable_fly",
         "plank", "dead_bug", "pallof_press", "plank_side", "cable_crunch", "reverse_crunch", "back_extension", "hip_abduction_machine", "hip_adduction_machine",
     ]
-    /// Einstiegsstufen, die nur bei Bedarf (Alter, Einschränkung) vorgeschlagen werden.
+    /// Einstiegsstufen, die nur bei Bedarf (Alter, Einschränkung) vorgeschlagen werden. Eher kommt eine andere Übung zweimal pro Woche.
     private static let gentle: Set<String> = ["push_up_wall", "squat_box", "plank_knee", "plank_side_knee", "hip_hinge_drill", "breathing_90_90"]
 
     private struct Draft { var slot: Slot; var planned: PlannedExercise; var exercise: Exercise }
@@ -203,6 +203,8 @@ struct SessionBuilder: Sendable {
         }
         // Können
         score += exercise.difficulty == rules.maxDifficulty ? 2 : (exercise.difficulty.rawValue == rules.maxDifficulty.rawValue - 1 ? 1 : -2)
+        // Fortgeschrittene beginnen nicht auf der leichteren Stufe derselben Körpergewichtsübung.
+        if rules.level > .beginner, exercise.tracking == .bodyweightReps, let harder = exercise.harder.flatMap({ library[$0] }), harder.difficulty <= rules.maxDifficulty, Suitability.isAllowed(harder, for: profile) { score -= 6 }
         // Ausrüstung und Vorlieben
         let loaded = exercise.tracking == .weightReps
         if profile.styles.contains(.calisthenics) { score += loaded ? -3 : 5 } else if loaded { score += 4 }
@@ -212,7 +214,7 @@ struct SessionBuilder: Sendable {
         if exercise.allEquipment.contains(.machine), !profile.fitsMachines { score -= 4 }
         if profile.isMinor, exercise.youth == .technique { score -= rules.level == .beginner ? 5 : 2 }
         if Self.staples.contains(exercise.id) { score += 2.5 }
-        if Self.gentle.contains(exercise.id), profile.ageBand != .senior, profile.ageBand != .child { score -= 3.5 }
+        if Self.gentle.contains(exercise.id), profile.ageBand != .senior, profile.ageBand != .child { score -= 9 }
         // Gelenke
         let strain = exercise.stress.values.reduce(0, +)
         score -= Double(strain) * (rules.level == .beginner || profile.isMinor ? 0.7 : 0.3)

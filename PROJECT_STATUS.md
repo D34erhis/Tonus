@@ -15,15 +15,16 @@ Das Repository ist öffentlich, weil Mac-Läufer dort kostenlos sind.
 | Was | Wie geprüft | Ergebnis |
 |---|---|---|
 | Kern: Coach, Pläne, Ernährung, Suche, Statistik, Speicher, Sicherung, Abgleich, Fotozuordnung | `swift test` in `Packages/TonusCore`, Linux | 67 Tests, 0 Fehler |
-| App-Schicht: Training mitschreiben, Tagebuch, Vorschläge, Löschen, Wiederherstellen | `TonusTests`, Linux mit Nachbildungen und Simulator | @UNIT@ |
-| Verschlüsselte Sicherung, Bildbegriffe | `TonusTests`, nur Simulator | @IOS@ |
-| Wege durch die App: Einführung, Plan, Muskelauswahl, Training, Tagebuch, Löschen, alle Reiter | `TonusUITests`, Simulator | @UI@ |
+| App-Schicht: Training mitschreiben, Tagebuch, Vorschläge, Löschen, Wiederherstellen, Abgleich über eine Datei | `TonusTests`, Linux mit Nachbildungen und Simulator | 24 Tests, 0 Fehler |
+| Verschlüsselte Sicherung, Bildbegriffe, Live-Aktivität, Bildertour | `TonusTests`, nur Simulator | 7 Tests, 0 Fehler |
+| Wege durch die App: Einführung, Plan, Wunsch, Muskelauswahl, Training, Eintippen, Tagebuch, Barcode-Nummer, eigenes Lebensmittel, Onlinesuche, Löschen, alle Reiter | `TonusUITests`, Simulator | 14 Tests, 0 Fehler |
 | Aussehen aller Bildschirme, hell und dunkel, die wichtigsten auch mit großer Schrift | Bildertour im Simulator, von Hand durchgesehen | in Ordnung |
 | Bau und Archiv für das iPhone | Xcode 26.3 auf GitHub | erfolgreich, keine Warnungen im eigenen Code |
 | Fotoerkennung | 108 freie Fotos auf einem Mac mit derselben Bilderkennung ausgewertet | Hauptgericht bei 69 dabei, bei 18 teilweise, bei 21 daneben ([Einzelheiten](docs/DATENQUELLEN.md)) |
 | Start mit drei Jahren Trainingsdaten (469 Trainings) | Messung unter Linux, unoptimiert | 0,4 Sekunden |
-| Kamera, Barcode, Texterkennung, Apple Health, Bewegungssensor, Mitteilungen, Live-Aktivität, Face ID, iCloud-Ordner | – | **nur auf dem iPhone prüfbar, noch nicht gelaufen** |
-| Abruf bei Open Food Facts | Adressen und Felder mit der offiziellen Dokumentation verglichen, Auswertung mit Beispieldaten getestet | echter Abruf noch nicht gelaufen |
+| Abruf bei Open Food Facts | echte Anfrage im Simulator, Auswertung mit Beispieldaten getestet | Produkt gefunden |
+| Live-Aktivität | Bilder von Sperrbildschirm und Dynamic Island aus dem Simulator | zählt die Pause herunter |
+| Kamera, Barcode scannen, Texterkennung, Apple Health, Bewegungssensor, Mitteilungen, Face ID, iCloud-Ordner | – | **nur auf dem iPhone prüfbar, noch nicht gelaufen** |
 
 ## Nächste Schritte
 
