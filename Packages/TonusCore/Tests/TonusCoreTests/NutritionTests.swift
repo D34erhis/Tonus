@@ -51,7 +51,12 @@ final class FoodCatalogTests: XCTestCase {
     func testSourcesOfNutrients() {
         let calcium = catalog.sources(of: .calcium)
         XCTAssertGreaterThanOrEqual(calcium.count, 4)
-        print("Calciumquellen:", calcium.map(\.name), "| Eisen:", catalog.sources(of: .iron).map(\.name), "| Ballaststoffe:", catalog.sources(of: .fiber).map(\.name))
+        XCTAssertTrue(calcium.allSatisfy { $0.per100.amount(.calcium) > 60 })
+        for nutrient in [Nutrient.calcium, .iron, .fiber, .iodine, .vitD] {
+            let names = catalog.sources(of: nutrient).map(\.shortName)
+            XCTAssertEqual(Set(names).count, names.count, "doppelte Beispiele für \(nutrient)")
+            XCTAssertFalse(names.contains { $0.isEmpty || $0.contains(",") })
+        }
     }
 
     func testBarcodesAndQuantities() {
@@ -162,6 +167,27 @@ final class ProgressTests: XCTestCase {
         let better = makeWorkout(0, [("bench_press_barbell", [(70, 5, 1)]), ("squat_goblet", [(20, 10, 2)])])
         let records = ProgressStats(workouts: logs + [better], library: library).newRecords(in: better)
         XCTAssertEqual(records.map(\.exerciseID), ["bench_press_barbell"], "Das erste Mal ist kein Rekord.")
+    }
+
+    func testVolumeCountsHelpersHalfAndChestOnce() {
+        let bench = library["barbell-bench-press"] ?? library.all.first { $0.primary.contains(.chestMid) && $0.type == .compound }!
+        let volume = TrainingVolume.sets([(bench, 4)])
+        XCTAssertEqual(volume[.chestMid], 4)
+        XCTAssertNil(volume[.chestUpper]); XCTAssertNil(volume[.chestLower])
+        for helper in bench.secondary where helper.group != .chest { XCTAssertEqual(volume[helper], 2) }
+        XCTAssertFalse(TrainingVolume.muscles.contains(.chestUpper))
+        // Aufwärmen und Dehnen zählen nicht als Umfang.
+        let stretch = library.all.first { $0.type == .mobility }!
+        XCTAssertTrue(TrainingVolume.sets([(stretch, 3)]).isEmpty)
+    }
+
+    func testPlanVolumeFollowsTrainingDays() {
+        let profile = makeProfile(days: 3)
+        var plan = PlanGenerator(library: library, settings: AppSettings()).makePlan(PlanRequest(profile: profile, seed: 3))
+        let full = TrainingVolume.weeklySets(of: plan, library: library)
+        plan.weekdays = Array(plan.weekdays.prefix(1))
+        let reduced = TrainingVolume.weeklySets(of: plan, library: library)
+        for (muscle, sets) in full { XCTAssertEqual(reduced[muscle] ?? 0, sets / Double(plan.sessions.count), accuracy: 0.001) }
     }
 
     func testWeekStreakCountsFullWeeks() {
