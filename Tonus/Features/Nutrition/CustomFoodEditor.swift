@@ -102,7 +102,7 @@ struct CustomFoodForm: View {
         HStack {
             Text(nutrient.title).foregroundStyle([.satFat, .sugar].contains(nutrient) ? Palette.inkSecondary : Palette.ink)
             Spacer()
-            NumberField(placeholder: "–", value: Binding(get: { food.per100[nutrient] }, set: { food.per100[nutrient] = $0 }), digits: nutrient == .kcal ? 0 : 2).frame(width: 90)
+            NumberField(placeholder: "–", value: Binding(get: { food.per100[nutrient] }, set: { food.per100[nutrient] = $0 }), digits: nutrient == .kcal ? 0 : 2).frame(width: 90).accessibilityIdentifier("custom.\(nutrient.rawValue)")
             Text(nutrient.unit.rawValue).foregroundStyle(Palette.inkSecondary).frame(width: 36, alignment: .leading)
         }
     }

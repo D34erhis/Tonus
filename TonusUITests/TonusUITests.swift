@@ -34,6 +34,12 @@ final class TonusUITests: XCTestCase {
         add(picture)
     }
 
+    private func openTab(_ name: String) {
+        let button = app.tabBars.buttons[name]
+        XCTAssertTrue(button.waitForExistence(timeout: 12))
+        button.tap()
+    }
+
     // MARK: Einführung und Plan
 
     func testOnboardingEndsWithAPlan() {
@@ -44,8 +50,7 @@ final class TonusUITests: XCTestCase {
         }
         keep("Einführung Plan")
         tap("onboarding.finish")
-        XCTAssertTrue(app.tabBars.buttons["Training"].waitForExistence(timeout: 10))
-        app.tabBars.buttons["Training"].tap()
+        openTab("Training")
         XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Min., ")).firstMatch.waitForExistence(timeout: 5), "Der Plan zeigt keine Einheiten")
     }
 
@@ -53,9 +58,37 @@ final class TonusUITests: XCTestCase {
         launch()
         tap("onboarding.skip")
         XCTAssertTrue(any("Womit willst du anfangen?").waitForExistence(timeout: 10))
-        app.tabBars.buttons["Fortschritt"].tap()
-        app.tabBars.buttons["Ernährung"].tap()
+        openTab("Fortschritt")
+        openTab("Ernährung")
         XCTAssertTrue(app.buttons["meal.add.breakfast"].waitForExistence(timeout: 10))
+    }
+
+    func testPlanBuilderMakesAPlan() {
+        launch()
+        tap("onboarding.skip")
+        openTab("Training")
+        tap("training.createPlan")
+        tap("plan.create")
+        XCTAssertTrue(app.buttons["plan.use"].waitForExistence(timeout: 15))
+        keep("Plan Vorschlag")
+        tap("plan.use")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Min., ")).firstMatch.waitForExistence(timeout: 10), "Der Plan zeigt keine Einheiten")
+        keep("Plan übernommen")
+    }
+
+    func testWishBecomesASession() {
+        launch()
+        tap("onboarding.skip")
+        openTab("Training")
+        tap("training.wish")
+        let text = app.descendants(matching: .any)["wish.text"].firstMatch
+        XCTAssertTrue(text.waitForExistence(timeout: 10))
+        text.tap()
+        text.typeText("30 Minuten Schulter ohne Geräte")
+        keep("Wunsch")
+        tap("wish.create")
+        XCTAssertTrue(app.buttons["proposal.start"].waitForExistence(timeout: 12), "Aus dem Wunsch wird kein Vorschlag")
+        keep("Wunsch Vorschlag")
     }
 
     // MARK: Muskelauswahl
@@ -63,7 +96,7 @@ final class TonusUITests: XCTestCase {
     func testMuscleOnTheBodyMapBecomesASession() {
         launch()
         tap("onboarding.skip")
-        app.tabBars.buttons["Training"].tap()
+        openTab("Training")
         tap("training.muscles")
         let body = any("Körper von vorn")
         XCTAssertTrue(body.waitForExistence(timeout: 10))
@@ -107,8 +140,25 @@ final class TonusUITests: XCTestCase {
         // Danach steht die Startseite da, und der Reiter „Training“ zeigt wieder den Plan statt der erledigten Einheit.
         XCTAssertTrue(any("Heute geschafft").waitForExistence(timeout: 10))
         keep("Heute nach dem Training")
-        app.tabBars.buttons["Training"].tap()
+        openTab("Training")
         XCTAssertTrue(app.buttons["training.muscles"].waitForExistence(timeout: 10))
+    }
+
+    func testMinimizedWorkoutStaysReachable() {
+        launch("-uitest-data")
+        tap("today.start", timeout: 20)
+        tap("Training minimieren")
+        XCTAssertTrue(app.buttons["workout.bar"].waitForExistence(timeout: 10))
+        openTab("Ernährung")
+        keep("Leiste laufendes Training")
+        tap("workout.bar")
+        tap("workout.list")
+        tap("workout.end")
+        let discard = app.buttons["Training verwerfen"].firstMatch
+        XCTAssertTrue(discard.waitForExistence(timeout: 10))
+        discard.tap()
+        XCTAssertTrue(app.tabBars.buttons["Heute"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["workout.bar"].exists)
     }
 
     // MARK: Ernährung
@@ -116,7 +166,7 @@ final class TonusUITests: XCTestCase {
     func testFoodIsFoundAndLogged() {
         launch()
         tap("onboarding.skip")
-        app.tabBars.buttons["Ernährung"].tap()
+        openTab("Ernährung")
         tap("meal.add.breakfast")
         let search = app.searchFields.firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 10))
@@ -136,6 +186,61 @@ final class TonusUITests: XCTestCase {
         XCTAssertTrue(any("Banane").waitForExistence(timeout: 10))
         tap("water.add")
         keep("Tagebuch")
+    }
+
+    private func scan(_ code: String) {
+        tap("food.source.barcode")
+        let field = app.textFields["barcode.field"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText(code)
+        tap("barcode.search")
+    }
+
+    func testTypedBarcodeAndOwnFood() {
+        launch()
+        tap("onboarding.skip")
+        openTab("Ernährung")
+        tap("meal.add.breakfast")
+        scan("4008400402222")
+        XCTAssertTrue(any("Nutella").waitForExistence(timeout: 15), "Das Produkt aus der mitgelieferten Datenbank fehlt")
+        keep("Barcode gefunden")
+        tap("food.confirm")
+        XCTAssertTrue(any("1 Eintrag gesichert").waitForExistence(timeout: 10))
+        scan("2999999999991")
+        let own = app.buttons["Selbst anlegen"].firstMatch
+        XCTAssertTrue(own.waitForExistence(timeout: 12))
+        keep("Barcode unbekannt")
+        own.tap()
+        // Das Formular folgt erst, wenn der Scanner geschlossen ist.
+        let name = app.textFields["custom.name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 12), "Nach dem Scanner öffnet sich das Formular nicht")
+        name.tap()
+        name.typeText("Testriegel")
+        let energy = app.textFields["custom.kcal"]
+        XCTAssertTrue(energy.waitForExistence(timeout: 5))
+        energy.tap()
+        energy.typeText("400")
+        tap("custom.save")
+        XCTAssertTrue(app.buttons["food.confirm"].waitForExistence(timeout: 12))
+        keep("Eigenes Lebensmittel")
+    }
+
+    /// Fragt wirklich bei Open Food Facts an. Ohne Netz oder Antwort bleibt der Test grün und meldet es nur im Protokoll.
+    func testOnlineLookupAsksFirst() {
+        launch()
+        tap("onboarding.skip")
+        openTab("Ernährung")
+        tap("meal.add.breakfast")
+        scan("737628064502")
+        tap("Online nachsehen")
+        let allow = app.alerts.buttons["Erlauben"]
+        XCTAssertTrue(allow.waitForExistence(timeout: 8), "Die Onlinesuche muss vorher fragen")
+        keep("Zustimmung Onlinesuche")
+        allow.tap()
+        let answered = app.buttons["food.confirm"].waitForExistence(timeout: 30)
+        keep("Onlinesuche")
+        print("INFO Open Food Facts:", answered ? "Produkt gefunden" : "keine Antwort")
     }
 
     // MARK: Daten

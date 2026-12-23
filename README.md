@@ -3,8 +3,8 @@
 Private Fitness- und Ernährungs-App für das iPhone 15 (iOS 17 oder neuer). Deutsch, kostenlos, ohne Konto, ohne Werbung,
 ohne eigenen Server. Die wichtigsten Funktionen laufen ohne Internet.
 
-> **Stand:** Der Code ist vollständig, aber noch nie mit Xcode gebaut worden, weil bisher kein Mac zur Verfügung stand.
-> Was geprüft ist und was nicht, steht in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+> **Stand:** Gebaut mit Xcode und im iPhone-15-Simulator getestet. Auf einem echten iPhone noch nicht geprüft.
+> Einzelheiten stehen in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Was die App kann
 
@@ -30,8 +30,9 @@ ohne eigenen Server. Die wichtigsten Funktionen laufen ohne Internet.
 
 **Ohne Mac.** Bei jedem Hochladen nach `main` baut GitHub die App ([Ablauf](.github/workflows/ios-build.yml)).
 1. Auf GitHub unter *Actions* den letzten grünen Lauf öffnen und unten **Tonus-IPA** herunterladen.
-2. `Tonus.ipa` mit Sideloadly oder AltStore und der eigenen Apple-ID installieren. Lehnt das Werkzeug die Datei wegen
-   der Health-Berechtigung ab, `Tonus-ohne-Apple-Health.ipa` nehmen. Schritte liest Tonus dann vom Bewegungssensor.
+2. `Tonus.ipa` mit Sideloadly oder AltStore und der eigenen Apple-ID installieren (unter Windows vorher iTunes und iCloud
+   von apple.com, nicht aus dem Microsoft Store). Lehnt das Werkzeug die Datei wegen der Health-Berechtigung ab,
+   `Tonus-ohne-Apple-Health.ipa` nehmen. Schritte liest Tonus dann vom Bewegungssensor.
 3. Auf dem iPhone unter *Einstellungen, Allgemein, VPN und Geräteverwaltung* dem eigenen Entwicklerprofil vertrauen und
    unter *Datenschutz & Sicherheit* den Entwicklermodus einschalten.
 

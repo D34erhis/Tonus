@@ -4,35 +4,33 @@ Stand: 23. Dezember 2026. Diese Datei reicht, um das Projekt in einer neuen Sitz
 
 ## Kurz
 
-Die App ist vollständig programmiert. **Sie wurde noch nie mit Xcode gebaut und lief noch auf keinem iPhone und in keinem
-Simulator**, weil kein Mac verfügbar war. Alles für den Bau auf GitHub-Läufern liegt bereit.
+Die App ist vollständig programmiert, wird bei jedem Hochladen nach `main` auf GitHub mit Xcode 26.3 gebaut und dort im
+Simulator (iPhone 15, iOS 26) getestet. Die installierbare Datei entsteht im selben Lauf. **Auf einem echten iPhone lief
+sie noch nicht**, das kann nur der Besitzer prüfen.
 
-Das Projekt liegt in einem öffentlichen GitHub-Repository, weil Mac-Läufer dort kostenlos sind. Der Bau läuft dort bei
-jedem Hochladen nach `main`.
+Das Repository ist öffentlich, weil Mac-Läufer dort kostenlos sind.
 
 ## Geprüft und nicht geprüft
 
 | Was | Wie geprüft | Ergebnis |
 |---|---|---|
-| Kern: Coach, Pläne, Ernährung, Suche, Statistik, Speicher, Sicherung, Abgleich | `swift test` in `Packages/TonusCore`, Linux, Swift 6.2.4 | 57 Tests, 0 Fehler |
-| App-Schicht: Training mitschreiben, Tagebuch, Vorschläge, Löschen, Wiederherstellen | `swift test` in `tools/Vorschau`, Apple-Bibliotheken nachgebildet | 21 Tests, 0 Fehler |
-| Syntax und Typen aller App- und Widget-Dateien | Übersetzt gegen selbst geschriebene Signaturen | keine Fehler, **ersetzt Xcode nicht** |
-| Zwei unabhängige Durchsichten des gesamten App-Codes gegen Apples Dokumentation | gelesen, nicht gebaut | kein Baufehler gefunden, rund 20 Fehler im Ablauf gefunden und behoben |
-| Aussehen aller 37 Bildschirme, hell und dunkel | mit eigener Nachbildung gezeichnet und durchgesehen | in Ordnung, **keine echten Screenshots** |
-| Rechenzeit | Messung unter Linux (Release): Übungsfigur 0,1 ms je Bild, Lebensmittelsuche 12 bis 46 ms, Datenbank öffnen 70 ms | reicht rechnerisch für 60 Bilder pro Sekunde, **auf dem iPhone nicht gemessen** |
-| Projektdatei | mit einem Parser gelesen, alle Verweise vorhanden | in Ordnung, nie in Xcode geöffnet |
-| Bau mit Xcode, Simulator, Oberflächentests (7), Tests für Verschlüsselung und Bildbegriffe | – | **noch nicht gelaufen** |
-| Kamera, Barcode, Fotoerkennung, Texterkennung, Apple Health, Bewegungssensor, Mitteilungen, Live-Aktivität, Face ID, iCloud-Ordner | – | **nur auf dem iPhone prüfbar, noch nicht gelaufen** |
+| Kern: Coach, Pläne, Ernährung, Suche, Statistik, Speicher, Sicherung, Abgleich, Fotozuordnung | `swift test` in `Packages/TonusCore`, Linux | 62 Tests, 0 Fehler |
+| App-Schicht: Training mitschreiben, Tagebuch, Vorschläge, Löschen, Wiederherstellen | `TonusTests`, Linux mit Nachbildungen und Simulator | @UNIT@ |
+| Verschlüsselte Sicherung, Bildbegriffe | `TonusTests`, nur Simulator | @IOS@ |
+| Wege durch die App: Einführung, Plan, Muskelauswahl, Training, Tagebuch, Löschen, alle Reiter | `TonusUITests`, Simulator | @UI@ |
+| Aussehen aller Bildschirme, hell und dunkel, die wichtigsten auch mit großer Schrift | Bildertour im Simulator, von Hand durchgesehen | in Ordnung |
+| Bau und Archiv für das iPhone | Xcode 26.3 auf GitHub | erfolgreich, keine Warnungen im eigenen Code |
+| Fotoerkennung | 108 freie Fotos auf einem Mac mit derselben Bilderkennung ausgewertet | Hauptgericht bei 69 dabei, bei 18 teilweise, bei 21 daneben ([Einzelheiten](docs/DATENQUELLEN.md)) |
+| Start mit drei Jahren Trainingsdaten (469 Trainings) | Messung unter Linux, unoptimiert | 0,4 Sekunden |
+| Kamera, Barcode, Texterkennung, Apple Health, Bewegungssensor, Mitteilungen, Live-Aktivität, Face ID, iCloud-Ordner | – | **nur auf dem iPhone prüfbar, noch nicht gelaufen** |
 | Abruf bei Open Food Facts | Adressen und Felder mit der offiziellen Dokumentation verglichen, Auswertung mit Beispieldaten getestet | echter Abruf noch nicht gelaufen |
 
 ## Nächste Schritte
 
-1. Fehler aus `xcodebuild.log` beheben, bis alle drei Aufgaben grün sind. Wahrscheinlichste Stellen: abweichende
-   Signaturen von HealthKit, Charts, Vision, ActivityKit; Bindung der Unit-Tests an die App.
-2. Screenshots aus dem Artefakt *simulator-ergebnisse* ansehen und die Gestaltung am echten Bild nachziehen.
-3. `INFO Vision kennt …` im Testprotokoll lesen und `tools/build_photo_labels.py` um passende Begriffe ergänzen.
-4. IPA installieren und auf dem iPhone durchgehen: Barcode, Foto, Nährwerttabelle, Health, Pausenmitteilung,
-   Live-Aktivität, App-Sperre, Abgleich.
+1. IPA installieren und auf dem iPhone durchgehen: Barcode, Foto, Nährwerttabelle, Health, Pausenmitteilung,
+   Live-Aktivität, App-Sperre, Abgleich, Onlinesuche.
+2. Wünsche und Fehler aus der Benutzung einarbeiten.
+3. Der Zweig `pruefung/fotos` stammt aus der Abstimmung der Fotoerkennung und kann gelöscht werden.
 
 ## Entscheidungen
 
@@ -54,7 +52,8 @@ Mehr dazu: [Architektur](docs/ARCHITEKTUR.md), [Coach](docs/COACH.md), [Datenque
 * **Apple Health beim Sideload:** Ob Sideloadly oder AltStore die Health-Berechtigung übernehmen, ist offen. Ersatz ist
   der Bewegungssensor (Schritte und Strecke, 7 Tage). Schlaf und Puls gibt es dann nicht.
 * **Fotoerkennung:** erkennt typische Lebensmittel, keine Mengen. Mengen sind übliche Portionen mit Spanne und müssen
-  geprüft werden. Aus bestätigten Fotos erkennt die App ähnliche Mahlzeiten wieder.
+  geprüft werden. Gekochte Eier, Lasagne, Fisch und Hähnchen erkennt sie oft nicht. Aus bestätigten Fotos erkennt die
+  App ähnliche Mahlzeiten wieder.
 * **Abgleichsdatei** ist nicht zusätzlich verschlüsselt. Die Sicherung kann ein Passwort bekommen.
 * **Freitext** beim Coach versteht Zeit, Muskeln, Geräte und Einschränkungen, führt aber kein Gespräch.
 * **Bewegte Last** zählt bei Kurzhanteln das Gewicht einer Hantel, so wie es eingetragen wird.
