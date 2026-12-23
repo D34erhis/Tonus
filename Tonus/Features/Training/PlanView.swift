@@ -97,7 +97,7 @@ struct SessionRow: View {
                 if isNext { Text("Als Nächstes").font(.system(.footnote, weight: .semibold)).foregroundStyle(Palette.red) }
                 Text(session.name).font(.system(.body, weight: .semibold)).foregroundStyle(Palette.ink)
                 Text(session.exercises.compactMap { app.library[$0.exerciseID]?.shortName }.joined(separator: ", ")).font(.footnote).foregroundStyle(Palette.inkSecondary).lineLimit(2).multilineTextAlignment(.leading)
-                Text("\(session.minutes) Min., \(session.exercises.count) Übungen").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                Text(Fmt.minutes(session.minutes) + ", " + Count.exercises(session.exercises.count)).font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right").font(.system(.footnote, weight: .semibold)).foregroundStyle(Palette.inkTertiary)

@@ -39,7 +39,7 @@ struct WorkoutView: View {
             Button("Training verwerfen", role: .destructive) { discard() }
             Button("Weiter trainieren", role: .cancel) {}
         } message: {
-            Text(workout.doneSets > 0 ? "Noch \(workout.totalSets - workout.doneSets) Sätze offen. Erledigte Sätze zählen, offene nicht." : "Du hast noch keinen Satz abgeschlossen.")
+            Text(workout.doneSets > 0 ? "Noch offen: \(Count.sets(workout.totalSets - workout.doneSets)). Erledigte Sätze zählen, offene nicht." : "Du hast noch keinen Satz abgeschlossen.")
         }
         .onAppear { updateIdleTimer(true) }
         .onDisappear { updateIdleTimer(false) }
@@ -98,7 +98,7 @@ private struct WorkoutSegments: View {
         .animation(.snappy, value: workout.doneSets)
         .accessibilityElement()
         .accessibilityLabel("Fortschritt")
-        .accessibilityValue("\(workout.doneSets) von \(workout.totalSets) Sätzen erledigt")
+        .accessibilityValue(Count.setsDone(workout.doneSets, of: workout.totalSets))
     }
 }
 

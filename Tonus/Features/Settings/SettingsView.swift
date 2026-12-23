@@ -48,7 +48,7 @@ struct SettingsView: View {
 
     private var profileSummary: String {
         let profile = app.profile
-        return [profile.ageYears.map { String(localized: "\($0) Jahre") }, profile.level.title, String(localized: "\(profile.daysPerWeek) Tage pro Woche")].compactMap { $0 }.joined(separator: ", ")
+        return [profile.ageYears.map { String(localized: "\($0) Jahre") }, profile.level.title, Count.daysPerWeek(profile.daysPerWeek)].compactMap { $0 }.joined(separator: ", ")
     }
 
     static var version: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0" }

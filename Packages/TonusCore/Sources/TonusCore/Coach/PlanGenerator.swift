@@ -96,7 +96,7 @@ public struct PlanGenerator: Sendable {
         if lighter { reasons.append(L("Leichtere Einheit: weniger Sätze und mehr Reserve.")) }
         if let model {
             let loaded = session.focus.filter { model.recovery(of: $0) == .loaded }
-            if !loaded.isEmpty { reasons.append(String(format: L("%@ wurde kürzlich stark belastet. Halte dich dort zurück."), Fmt.list(loaded.prefix(3).map(\.title)))) }
+            if !loaded.isEmpty { reasons.append(String(format: L("Kürzlich stark belastet: %@. Halte dich dort zurück."), Fmt.list(loaded.prefix(3).map(\.title)))) }
         }
         return (session, reasons)
     }

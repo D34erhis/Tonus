@@ -72,7 +72,7 @@ struct MyFoodsView: View {
         } else {
             Section {
                 ForEach(nutrition.recipes) { item in
-                    Button { recipe = item } label: { LinkRow(title: item.name, detail: String(localized: "\(item.ingredients.count) Zutaten, \(Fmt.number(item.servings)) Portionen"), symbol: "book.closed") }.buttonStyle(.row).listRowBackground(Palette.surface)
+                    Button { recipe = item } label: { LinkRow(title: item.name, detail: Count.ingredients(item.ingredients.count) + ", " + Count.portions(item.servings), symbol: "book.closed") }.buttonStyle(.row).listRowBackground(Palette.surface)
                 }
                 .onDelete { offsets in offsets.map { nutrition.recipes[$0] }.forEach { nutrition.delete($0) } }
             }

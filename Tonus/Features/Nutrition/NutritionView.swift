@@ -122,7 +122,7 @@ struct NutritionView: View {
         Menu {
             Button("Von gestern übernehmen", systemImage: "doc.on.doc") {
                 let count = nutrition.copy(mealID: meal.id, from: nutrition.day.adding(days: -1), to: nutrition.day)
-                app.show(count == 0 ? String(localized: "Gestern war hier nichts eingetragen") : String(localized: "\(count) Einträge übernommen"))
+                app.show(count == 0 ? String(localized: "Gestern war hier nichts eingetragen") : count == 1 ? String(localized: "1 Eintrag übernommen") : String(localized: "\(count) Einträge übernommen"))
             }
             if !entries.isEmpty { Button("Als Vorlage sichern", systemImage: "bookmark") { templateName = meal.name; templateMeal = meal } }
         } label: { Image(systemName: "ellipsis").frame(width: 40, height: 44).contentShape(.rect) }

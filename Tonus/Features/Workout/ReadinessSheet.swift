@@ -22,7 +22,7 @@ struct ReadinessSheet: View {
                         Text("Der Coach passt Gewichte und Umfang an deine Angaben an.").foregroundStyle(Palette.inkSecondary)
                     }
                     ScaleQuestion(title: "Energie", low: "müde", high: "voller Energie", value: $check.energy)
-                    ScaleQuestion(title: "Schlaf", low: "schlecht", high: "sehr gut", value: $check.sleep)
+                    ScaleQuestion(title: "Schlaf", low: "schlecht", high: "sehr gut", note: sleepNote, value: $check.sleep)
                     ScaleQuestion(title: "Muskeln", low: "Muskelkater", high: "frisch", value: $check.freshness)
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(spacing: 8) {
@@ -48,6 +48,9 @@ struct ReadinessSheet: View {
         .presentationDetents([.large])
     }
 
+    /// Die gemessene Dauer fließt zusätzlich in die Einschätzung ein, dein Eindruck zählt genauso.
+    private var sleepNote: String? { app.health.today?.sleepHours.map { String(localized: "Apple Health: \(Fmt.number($0)) Std.") } }
+
     private var tint: Color {
         switch readiness.level {
         case .high, .normal: Palette.green
@@ -72,11 +75,16 @@ private struct ScaleQuestion: View {
     let title: LocalizedStringKey
     let low: LocalizedStringKey
     let high: LocalizedStringKey
+    var note: String?
     @Binding var value: Int
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(.system(.body, weight: .semibold))
+            HStack(alignment: .firstTextBaseline) {
+                Text(title).font(.system(.body, weight: .semibold))
+                Spacer()
+                if let note { Text(note).font(.footnote).foregroundStyle(Palette.inkSecondary) }
+            }
             HStack(alignment: .bottom, spacing: 8) {
                 ForEach(1 ..< 6) { n in
                     Button {
@@ -102,7 +110,7 @@ private struct ScaleQuestion: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
-        .accessibilityValue("\(value) von 5")
+        .accessibilityValue([String(localized: "\(value) von 5"), note].compactMap { $0 }.joined(separator: ", "))
         .accessibilityAdjustableAction { direction in
             switch direction {
             case .increment: value = min(5, value + 1)

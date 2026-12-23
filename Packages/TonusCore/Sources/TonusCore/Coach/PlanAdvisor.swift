@@ -161,8 +161,8 @@ public struct PlanAdvisor: Sendable {
                 return last.days(until: today) >= 14
             }
             if let muscle = neglected.first, finished.last!.day.days(until: today) <= 10 {
-                result.append(CoachSuggestion(id: "neglected.\(muscle.rawValue)", title: String(format: L("%@ kam zu kurz"), muscle.title),
-                                              text: String(format: L("Seit mindestens zwei Wochen war %@ kaum dabei. Eine kurze Einheit bringt das Training wieder ins Gleichgewicht."), muscle.title),
+                result.append(CoachSuggestion(id: "neglected.\(muscle.rawValue)", title: String(format: L("Zu kurz gekommen: %@"), muscle.title),
+                                              text: L("Seit mindestens zwei Wochen hast du diesen Bereich kaum trainiert. Eine kurze Einheit bringt das Training wieder ins Gleichgewicht."),
                                               action: .openMusclePicker, weight: 40))
             }
         }

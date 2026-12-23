@@ -37,7 +37,7 @@ struct ExerciseLibraryView: View {
             LazyVStack(alignment: .leading, spacing: 0) {
                 FilterBar(filter: $filter) { showsFilter = true }
                     .padding(.bottom, 10)
-                Text("\(hits.count) Übungen").font(.footnote).foregroundStyle(Palette.inkSecondary).padding(.bottom, 4)
+                Text(Count.exercises(hits.count)).font(.footnote).foregroundStyle(Palette.inkSecondary).padding(.bottom, 4)
                 ForEach(hits) { exercise in
                     NavigationLink(value: Route.exercise(exercise.id)) { ExerciseRow(exercise: exercise, isFavorite: app.isFavorite(exercise)) }
                         .buttonStyle(.row)

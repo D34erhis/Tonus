@@ -13,7 +13,7 @@ struct WorkoutRow: View {
             .frame(width: 44)
             VStack(alignment: .leading, spacing: 2) {
                 Text(workout.title).font(.system(.body, weight: .medium)).foregroundStyle(Palette.ink).lineLimit(1)
-                Text("\(Fmt.minutes(workout.minutes)), \(workout.workSetCount) Sätze").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                Text(Fmt.minutes(workout.minutes) + ", " + Count.sets(workout.workSetCount)).font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
             Spacer()
             Image(systemName: "chevron.right").font(.system(.footnote, weight: .semibold)).foregroundStyle(Palette.inkTertiary)

@@ -24,7 +24,7 @@ struct NutritionReviewView: View {
                 if review.days.isEmpty {
                     EmptyHint(title: "Noch zu wenig Einträge", text: "Sobald ein Tag mindestens vier Einträge aus zwei Mahlzeiten hat, zählt er für den Durchschnitt.")
                 } else {
-                    Block("Im Schnitt pro Tag", accessory: { Text("\(review.days.count) vollständige Tage") }) {
+                    Block("Im Schnitt pro Tag", accessory: { Text(review.days.count == 1 ? "1 vollständiger Tag" : "\(review.days.count) vollständige Tage") }) {
                         VStack(alignment: .leading, spacing: 16) {
                             MacroBar(profile: review.averages)
                             if app.settings.showsEnergy, let kcal = review.averages[.kcal] { Text(Nutrient.kcal.format(kcal)).font(.figureMedium) }

@@ -15,7 +15,7 @@ struct RecipeEditor: View {
             Form {
                 Section {
                     TextField("Name des Rezepts", text: $recipe.name)
-                    Stepper("\(Fmt.number(recipe.servings)) Portionen", value: $recipe.servings, in: 1 ... 30, step: 1)
+                    Stepper(Count.portions(recipe.servings), value: $recipe.servings, in: 1 ... 30, step: 1)
                 }
                 .listRowBackground(Palette.surface)
                 Section {

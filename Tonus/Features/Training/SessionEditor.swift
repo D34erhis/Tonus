@@ -84,7 +84,7 @@ private struct PlannedExerciseEditor: View {
     private var step: Int { exercise?.tracking.usesTime == true && exercise?.tracking != .minutes ? 5 : 1 }
 
     var body: some View {
-        Stepper("\(planned.sets) Sätze", value: $planned.sets, in: 1 ... 10)
+        Stepper(Count.sets(planned.sets), value: $planned.sets, in: 1 ... 10)
         Stepper("Ab \(planned.low) \(unit)", value: Binding(get: { planned.low }, set: { planned.low = $0; planned.high = max(planned.high, $0) }), in: 1 ... 300, step: step)
         Stepper("Bis \(planned.high) \(unit)", value: Binding(get: { planned.high }, set: { planned.high = $0; planned.low = min(planned.low, $0) }), in: 1 ... 300, step: step)
         Stepper("Pause \(Fmt.seconds(planned.rest))", value: $planned.rest, in: 0 ... 300, step: 15)

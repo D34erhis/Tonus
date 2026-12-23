@@ -302,7 +302,7 @@ public extension CoachModel {
         let loaded = focus.filter { recovery(of: $0, at: date) == .loaded }
         if !loaded.isEmpty {
             score -= 0.7 + 0.3 * Double(min(loaded.count, 4))
-            reasons.append(String(format: L("%@ wurde zuletzt stark belastet."), Fmt.list(loaded.prefix(3).map(\.title))))
+            reasons.append(String(format: L("Zuletzt stark belastet: %@."), Fmt.list(loaded.prefix(3).map(\.title))))
         }
         if let ratio = loadRatio(at: date), ratio > 1.5 {
             score -= 0.8

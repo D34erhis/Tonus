@@ -28,7 +28,7 @@ struct SessionCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Training läuft").foregroundStyle(Palette.inkSecondary)
                 FittingTitle(workout.log.title, size: 28)
-                Text("\(workout.doneSets) von \(workout.totalSets) Sätzen, begonnen um \(DateText.time(workout.log.startedAt)) Uhr").font(.subheadline).foregroundStyle(Palette.inkSecondary)
+                Text("\(Count.setsDone(workout.doneSets, of: workout.totalSets)), begonnen um \(DateText.time(workout.log.startedAt)) Uhr").font(.subheadline).foregroundStyle(Palette.inkSecondary)
             }
             Button("Fortsetzen") { app.showsWorkout = true }.buttonStyle(.primary)
         }
@@ -57,7 +57,7 @@ struct SessionCard: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Heute geschafft").foregroundStyle(Palette.inkSecondary)
                         FittingTitle(workout.title, size: 28).foregroundStyle(Palette.ink)
-                        Text("\(Fmt.minutes(workout.minutes)), \(workout.workSetCount) Sätze").font(.subheadline).foregroundStyle(Palette.inkSecondary)
+                        Text(Fmt.minutes(workout.minutes) + ", " + Count.sets(workout.workSetCount)).font(.subheadline).foregroundStyle(Palette.inkSecondary)
                     }
                     Spacer()
                     CheckMark(isOn: true)
@@ -211,7 +211,7 @@ struct ActivityCard: View {
 
     private var connect: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Schritte, Strecke, aktive Minuten und Schlaf aus Apple Health helfen dem Coach, deine Belastung einzuschätzen. Alles bleibt auf dem iPhone.")
+            Text("Zeigt Schritte, Strecke, aktive Minuten und Schlaf aus Apple Health. Der Coach berücksichtigt den Schlaf bei deiner Tagesform. Alles bleibt auf dem iPhone.")
                 .foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
             Button(isConnecting ? "Verbinde …" : "Mit Apple Health verbinden") {
                 run { if await !app.connectHealth(writing: false) { offersSensor = true } }

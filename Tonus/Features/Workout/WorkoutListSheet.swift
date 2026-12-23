@@ -51,7 +51,7 @@ struct WorkoutListSheet: View {
             if let exercise { ExerciseThumbnail(exercise: exercise).frame(width: 64, height: 56) }
             VStack(alignment: .leading, spacing: 2) {
                 Text(exercise?.name ?? logged.exerciseID).font(.system(.body, weight: index == workout.index ? .semibold : .regular)).foregroundStyle(Palette.ink)
-                Text("\(done) von \(logged.sets.count) Sätzen").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                Text(Count.setsDone(done, of: logged.sets.count)).font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
             Spacer()
             CheckMark(isOn: done == logged.sets.count && done > 0)

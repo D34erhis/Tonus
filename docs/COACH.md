@@ -49,7 +49,8 @@ Hinweis, dass es eine Schätzung ist.
 
 `ActivityLevel` ordnet Schritte und aktive Minuten der letzten Tage grob ein. Die Schrittgrenzen (5.000, 7.500, 12.500)
 folgen Tudor-Locke und gelten nur für Erwachsene, unter 18 zeigt die App daher nur Mittelwerte und die Empfehlung der WHO.
-Die Einordnung verändert weder Trainingspläne noch Nährwerte. Schlaf aus Apple Health füllt die Frage nach der Tagesform vor.
+Die Einordnung verändert weder Trainingspläne noch Nährwerte. Die Schlafdauer aus Apple Health fließt
+neben den eigenen Angaben in die Tagesform ein.
 
 ## Leitplanken
 

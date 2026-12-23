@@ -159,7 +159,7 @@ struct WeekdayPicker: View {
                     .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
             }
-            Text(weekdays.count == 6 ? "6 Tage pro Woche. Ein Tag bleibt immer frei." : (weekdays.count == 1 ? "1 Tag pro Woche" : "\(weekdays.count) Tage pro Woche"))
+            Text(weekdays.count == 6 ? "6 Tage pro Woche. Ein Tag bleibt immer frei." : LocalizedStringKey(Count.daysPerWeek(weekdays.count)))
                 .font(.footnote).foregroundStyle(Palette.inkSecondary)
         }
         .onAppear { if weekdays.count != count { weekdays = TrainingRules.weekdays(for: count) } }

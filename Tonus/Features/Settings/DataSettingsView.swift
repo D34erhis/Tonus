@@ -129,7 +129,7 @@ struct DataSettingsView: View {
     private func restore(_ data: Data, password: String?) {
         app.attempt {
             let changes = try app.restore(data, password: password)
-            app.show(changes == 0 ? String(localized: "Alles war schon vorhanden") : String(localized: "\(changes) Einträge wiederhergestellt"))
+            app.show(changes == 0 ? String(localized: "Alles war schon vorhanden") : changes == 1 ? String(localized: "1 Eintrag wiederhergestellt") : String(localized: "\(changes) Einträge wiederhergestellt"))
         }
     }
 }

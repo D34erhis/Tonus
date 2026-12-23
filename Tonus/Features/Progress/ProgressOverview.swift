@@ -98,9 +98,9 @@ struct ProgressOverview: View {
 
     private func format(_ value: Double) -> String {
         switch metric {
-        case .sessions: value == 1 ? String(localized: "1 Einheit") : String(localized: "\(Fmt.number(value, digits: 0)) Einheiten")
+        case .sessions: Count.sessions(Int(value))
         case .minutes: Fmt.minutes(Int(value))
-        case .sets: String(localized: "\(Fmt.number(value, digits: 0)) Sätze")
+        case .sets: Count.sets(Int(value))
         case .volume: Fmt.number(value, digits: 0) + " kg"
         }
     }
@@ -220,7 +220,7 @@ private struct ExerciseTrendRow: View {
     }
 
     private var trend: String {
-        guard let weekly = app.coach.exercises[exercise.id]?.weeklyTrend else { return String(localized: "\(sessions) Einheiten") }
+        guard let weekly = app.coach.exercises[exercise.id]?.weeklyTrend else { return Count.sessions(sessions) }
         let percent = weekly * 100
         if abs(percent) < 0.3 { return String(localized: "gleichbleibend") }
         return percent > 0 ? String(localized: "etwa +\(Fmt.number(percent)) % pro Woche") : String(localized: "etwa −\(Fmt.number(-percent)) % pro Woche")
@@ -286,6 +286,6 @@ struct ConsistencyGrid: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Trainingstage der letzten \(weeks) Wochen")
-        .accessibilityValue("\(sets.count) Tage trainiert")
+        .accessibilityValue(sets.count == 1 ? "1 Tag trainiert" : "\(sets.count) Tage trainiert")
     }
 }

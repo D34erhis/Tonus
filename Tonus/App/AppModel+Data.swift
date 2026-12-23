@@ -38,7 +38,7 @@ extension AppModel {
                 $0.lastSync = Date()
                 if let renewed { $0.syncBookmark = renewed }
             }
-            if !silently { show(changes == 0 ? String(localized: "Alles auf dem neuesten Stand") : String(localized: "\(changes) Änderungen übernommen")) }
+            if !silently { show(changes == 0 ? String(localized: "Alles auf dem neuesten Stand") : changes == 1 ? String(localized: "1 Änderung übernommen") : String(localized: "\(changes) Änderungen übernommen")) }
         case let .failure(error):
             log.error("Abgleich: \(error.localizedDescription, privacy: .public)")
             if !silently { report(error) }

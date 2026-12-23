@@ -74,7 +74,7 @@ private struct WorkoutBar: View {
                 Image(systemName: "dumbbell.fill").foregroundStyle(Palette.red)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(workout.currentExercise?.name ?? workout.log.title).font(.system(.subheadline, weight: .semibold)).lineLimit(1)
-                    Text("\(workout.doneSets) von \(workout.totalSets) Sätzen").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                    Text(Count.setsDone(workout.doneSets, of: workout.totalSets)).font(.footnote).foregroundStyle(Palette.inkSecondary)
                 }
                 Spacer()
                 if let rest = workout.rest, rest.end > Date() {
