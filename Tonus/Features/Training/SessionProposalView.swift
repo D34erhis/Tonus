@@ -151,14 +151,28 @@ struct SessionHeader: View {
     let session: PlannedSession
 
     var body: some View {
-        HStack(alignment: .center, spacing: 18) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(session.name).font(.screenTitle).fixedSize(horizontal: false, vertical: true)
-                if !session.focus.isEmpty { Text(session.focus.summary).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true) }
-                Text("Etwa \(session.minutes) Minuten, \(session.totalSets) Sätze").foregroundStyle(Palette.inkSecondary)
+        VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 6) {
+                FittingTitle(session.name)
+                if !session.focus.isEmpty, session.focus.summary != session.name { Text(session.focus.summary).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true) }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if !session.focus.isEmpty { BodyMapThumbnail(muscles: Set(session.focus)).frame(height: 170) }
+            SessionFacts(session: session)
+        }
+    }
+}
+
+/// Umfang als Zahlen, daneben die trainierten Muskeln.
+struct SessionFacts: View {
+    let session: PlannedSession
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 16) {
+            VStack(alignment: .leading, spacing: 16) {
+                Figure(value: "\(session.minutes) Min.", label: "ungefähr")
+                Figure(value: "\(session.exercises.count)", label: session.exercises.count == 1 ? "Übung" : "Übungen")
+                Figure(value: "\(session.totalSets)", label: "Sätze")
+            }
+            if !session.focus.isEmpty { BodyMapThumbnail(muscles: Set(session.focus), sides: session.focus.bestSides, showsFibers: true).frame(height: 205) }
         }
     }
 }

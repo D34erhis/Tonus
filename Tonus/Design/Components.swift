@@ -90,7 +90,37 @@ extension Block where Accessory == EmptyView {
 }
 
 struct Hairline: View {
-    var body: some View { Rectangle().fill(Palette.line).frame(height: 1 / UIScreen.main.scale).accessibilityHidden(true) }
+    @Environment(\.displayScale) private var displayScale
+
+    var body: some View { Rectangle().fill(Palette.line).frame(height: 1 / max(1, displayScale)).accessibilityHidden(true) }
+}
+
+/// Überschrift, die lange deutsche Wörter nicht zerreißt: Die Schrift schrumpft nur so weit,
+/// bis das längste Wort in die Zeile passt. Folgt der Textgröße des Systems.
+struct FittingTitle: View {
+    let text: String
+    /// Größe bei Standardeinstellung.
+    var size: CGFloat = 34
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var width: CGFloat = 353
+
+    init(_ text: String, size: CGFloat = 34) { self.text = text; self.size = size }
+
+    var body: some View {
+        Text(text)
+            .font(.system(size: fitted, weight: .heavy).width(.expanded))
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(GeometryReader { proxy in Color.clear.onChange(of: proxy.size.width, initial: true) { _, new in width = new } })
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var fitted: CGFloat {
+        let scaled = UIFontMetrics(forTextStyle: .largeTitle).scaledValue(for: size, compatibleWith: UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(typeSize)))
+        let font = UIFont.systemFont(ofSize: scaled, weight: .heavy, width: .expanded)
+        let longest = text.split(whereSeparator: { $0 == " " || $0 == "\n" }).map { NSAttributedString(string: String($0), attributes: [.font: font]).size().width }.max() ?? 0
+        return longest > width && width > 0 ? max(17, (scaled * width / longest).rounded(.down)) : scaled
+    }
 }
 
 /// Fläche für ein hervorgehobenes Objekt.

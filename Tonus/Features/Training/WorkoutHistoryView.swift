@@ -80,7 +80,7 @@ struct WorkoutDetailView: View {
                 VStack(alignment: .leading, spacing: Space.block) {
                     VStack(alignment: .leading, spacing: 18) {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(workout.title).font(.screenTitle)
+                            FittingTitle(workout.title)
                             Text("\(DateText.long(workout.day)), \(DateText.time(workout.startedAt)) Uhr").foregroundStyle(Palette.inkSecondary)
                         }
                         HStack(alignment: .top) {

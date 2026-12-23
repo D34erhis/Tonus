@@ -73,7 +73,7 @@ extension Muscle {
 extension FoodCategory {
     var symbol: String {
         switch self {
-        case .obst: "apple.logo"
+        case .obst: "leaf"
         case .gemuese: "carrot"
         case .kartoffeln: "oval.portrait"
         case .brot: "birthday.cake"
@@ -93,7 +93,7 @@ extension FoodCategory {
         case .sossen: "drop.halffull"
         case .getraenke: "waterbottle"
         case .fruehstueck: "sun.horizon"
-        case .pflanzlich: "leaf"
+        case .pflanzlich: "tree"
         case .gewuerze: "sparkles"
         case .sonstiges: "takeoutbag.and.cup.and.straw"
         }

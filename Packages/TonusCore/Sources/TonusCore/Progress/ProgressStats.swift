@@ -115,6 +115,11 @@ public struct ProgressStats: Sendable {
         return result
     }
 
+    /// Wie `setsPerMuscle`, aber für Auswertungen: Die Brust zählt als ein Muskel.
+    public func volume(from start: DayKey, to end: DayKey) -> [Muscle: Double] {
+        TrainingVolume.sets(workouts.filter { $0.day >= start && $0.day <= end }.flatMap(\.exercises).compactMap { logged in library[logged.exerciseID].map { ($0, Double(logged.workSets.count)) } })
+    }
+
     /// Übungen mit Verlauf, die am häufigsten trainierten zuerst.
     public func trackedExercises(minimumSessions: Int = 2) -> [(exercise: Exercise, sessions: Int)] {
         var counts: [String: Int] = [:]

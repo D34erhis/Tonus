@@ -27,7 +27,7 @@ struct SessionCard: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Training läuft").foregroundStyle(Palette.inkSecondary)
-                Text(workout.log.title).font(.heroTitle)
+                FittingTitle(workout.log.title, size: 28)
                 Text("\(workout.doneSets) von \(workout.totalSets) Sätzen, begonnen um \(DateText.time(workout.log.startedAt)) Uhr").font(.subheadline).foregroundStyle(Palette.inkSecondary)
             }
             Button("Fortsetzen") { app.showsWorkout = true }.buttonStyle(.primary)
@@ -37,14 +37,12 @@ struct SessionCard: View {
     private func today(_ session: PlannedSession, _ plan: TrainingPlan) -> some View {
         VStack(alignment: .leading, spacing: 18) {
             NavigationLink(value: Route.session(plan: plan.id, session: session.id)) {
-                HStack(alignment: .center, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 4) {
                         Text("Heute dran").foregroundStyle(Palette.inkSecondary)
-                        Text(session.name).font(.heroTitle).foregroundStyle(Palette.ink).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                        Text("\(session.exercises.count) Übungen, etwa \(session.minutes) Minuten").font(.subheadline).foregroundStyle(Palette.inkSecondary)
+                        FittingTitle(session.name, size: 28).foregroundStyle(Palette.ink)
                     }
-                    Spacer(minLength: 0)
-                    BodyMapThumbnail(muscles: Set(session.focus), sides: session.focus.bestSides, showsFibers: true).frame(height: 190)
+                    SessionFacts(session: session)
                 }
             }
             .buttonStyle(.row)
@@ -58,7 +56,7 @@ struct SessionCard: View {
                 HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Heute geschafft").foregroundStyle(Palette.inkSecondary)
-                        Text(workout.title).font(.heroTitle).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
+                        FittingTitle(workout.title, size: 28).foregroundStyle(Palette.ink)
                         Text("\(Fmt.minutes(workout.minutes)), \(workout.workSetCount) Sätze").font(.subheadline).foregroundStyle(Palette.inkSecondary)
                     }
                     Spacer()

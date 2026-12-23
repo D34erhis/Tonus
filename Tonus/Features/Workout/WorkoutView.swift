@@ -224,7 +224,7 @@ private struct ExercisePage: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(exercise.name).font(.heroTitle).fixedSize(horizontal: false, vertical: true)
+            FittingTitle(exercise.name, size: 28)
                 .accessibilityAddTraits(.isHeader)
             if let target = logged.target {
                 Text(targetText(target)).font(.body).foregroundStyle(Palette.inkSecondary)

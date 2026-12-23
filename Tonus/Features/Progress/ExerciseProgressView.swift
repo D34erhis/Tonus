@@ -15,7 +15,7 @@ struct ExerciseProgressView: View {
         let records = app.stats.records(for: exercise)
         ScrollView {
             VStack(alignment: .leading, spacing: Space.block) {
-                Text(exercise.name).font(.screenTitle).fixedSize(horizontal: false, vertical: true)
+                FittingTitle(exercise.name)
                 if points.isEmpty {
                     EmptyHint(title: "Noch keine Daten", text: "Sobald du diese Übung protokollierst, entsteht hier dein Verlauf.")
                 } else {

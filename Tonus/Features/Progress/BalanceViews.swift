@@ -10,7 +10,7 @@ struct MuscleBalanceView: View {
         let total = app.stats.setsPerMuscle(from: app.today.adding(days: -(weeks * 7 - 1)), to: app.today)
         let sets = total.mapValues { $0 / Double(weeks) }
         let most = max(sets.values.max() ?? 1, 1)
-        let rules = TrainingRules(app.profile)
+        let volume = app.stats.volume(from: app.today.adding(days: -(weeks * 7 - 1)), to: app.today).mapValues { $0 / Double(weeks) }
         ScrollView {
             VStack(alignment: .leading, spacing: Space.block) {
                 VStack(alignment: .leading, spacing: 14) {
@@ -26,7 +26,7 @@ struct MuscleBalanceView: View {
                     .frame(height: 320).frame(maxWidth: .infinity)
                 Block("Sätze pro Woche") {
                     if sets.isEmpty { Text("In diesem Zeitraum hast du nicht trainiert.").foregroundStyle(Palette.inkSecondary) } else {
-                        MuscleSetsChart(rows: Muscle.allCases.filter { ![.wrists, .deepCore].contains($0) || sets[$0] != nil }.sorted { (sets[$0] ?? 0) > (sets[$1] ?? 0) }.map { MuscleSetsChart.Row(muscle: $0, sets: sets[$0] ?? 0, range: rules.weeklySets(for: $0)) })
+                        MuscleSetsChart(sets: volume, rules: TrainingRules(app.profile), includesEmpty: true, limit: 30)
                     }
                 }
             }

@@ -16,11 +16,16 @@ enum DebugSeed {
 
     static func fillIfRequested(_ app: AppModel) {
         guard isUITest else { return }
-        if wantsData { fill(app) }
+        if wantsData { fill(app, catalog: bundledCatalog()) }
         if let startTab { app.tab = startTab }
     }
 
-    private static func fill(_ app: AppModel) {
+    private static func bundledCatalog() -> FoodCatalog? {
+        guard let foods = Bundle.main.path(forResource: "foods", ofType: "sqlite"), let products = Bundle.main.path(forResource: "products", ofType: "sqlite") else { return nil }
+        return try? FoodCatalog(foodsPath: foods, productsPath: products)
+    }
+
+    static func fill(_ app: AppModel, catalog: FoodCatalog?) {
         app.updateProfile {
             $0.name = "Alex"
             $0.age = AgeRecord(years: 27)
@@ -37,7 +42,7 @@ enum DebugSeed {
         plan.weekdays = [1, 3, 5]
         app.save(plan)
         workouts(app, plan)
-        diary(app)
+        if let catalog { diary(app, catalog) }
         app.reload()
     }
 
@@ -65,9 +70,7 @@ enum DebugSeed {
         app.attempt { try app.store.save(logs) }
     }
 
-    private static func diary(_ app: AppModel) {
-        guard let foods = Bundle.main.path(forResource: "foods", ofType: "sqlite"), let products = Bundle.main.path(forResource: "products", ofType: "sqlite"),
-              let catalog = try? FoodCatalog(foodsPath: foods, productsPath: products) else { return }
+    private static func diary(_ app: AppModel, _ catalog: FoodCatalog) {
         let menu: [(meal: String, name: String, amount: Double)] = [
             ("breakfast", "Haferflocken, zart", 60), ("breakfast", "Vollmilch 3,5 %", 200), ("breakfast", "Banane", 120), ("lunch", "Vollkornnudeln, gekocht", 250), ("lunch", "Linsen, gekocht", 150),
             ("dinner", "Vollkornbrot", 90), ("dinner", "Emmentaler", 60), ("dinner", "Paprika, rot", 150), ("snacks", "Magerquark", 150), ("snacks", "Mandeln", 25),

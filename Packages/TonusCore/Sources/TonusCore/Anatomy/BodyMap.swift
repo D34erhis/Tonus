@@ -115,6 +115,20 @@ public struct BodyMap: Sendable {
     /// Muskeln, die auf dieser Seite zu sehen sind.
     public func muscles(on side: BodySide) -> Set<Muscle> { Set(self[side].parts.compactMap(\.muscle)) }
 
+    /// Seite, auf der ein Muskel am größten zu sehen ist.
+    public func mainSide(of muscle: Muscle) -> BodySide? {
+        func area(_ side: BodySide) -> Double { self[side].parts.filter { $0.muscle == muscle }.reduce(0) { $0 + Self.area($1.polygon) } }
+        let a = area(.front), b = area(.back)
+        return a == 0 && b == 0 ? nil : (a >= b ? .front : .back)
+    }
+
+    static func area(_ polygon: [Vec2]) -> Double {
+        guard var last = polygon.last else { return 0 }
+        var sum = 0.0
+        for point in polygon { sum += last.x * point.y - point.x * last.y; last = point }
+        return abs(sum) / 2
+    }
+
     /// Muskel unter dem Finger. Knapp danebengetippt zählt der nächste innerhalb von `tolerance`.
     public func muscle(at point: Vec2, side: BodySide, tolerance: Double = 14) -> Muscle? {
         var best: (Muscle, Double)?

@@ -7,7 +7,11 @@ import UserNotifications
 struct TonusApp: App {
     @State private var state = LaunchState.start()
 
-    init() { UNUserNotificationCenter.current().delegate = ForegroundNotifications.shared }
+    init() {
+        UNUserNotificationCenter.current().delegate = ForegroundNotifications.shared
+        // Große Titel in der breiten Schrift der App, sonst bleibt die Leiste wie im System.
+        UINavigationBar.appearance().largeTitleTextAttributes = [.font: UIFont.systemFont(ofSize: 34, weight: .heavy, width: .expanded)]
+    }
 
     var body: some Scene {
         WindowGroup {

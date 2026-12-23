@@ -25,10 +25,12 @@ final class BodyArtwork {
 
     let map: BodyMap
     private let sides: [BodySide: Side]
+    let mainSides: [Muscle: BodySide]
     var aspect: CGFloat { map.width / map.height }
 
     init(_ map: BodyMap) {
         self.map = map
+        mainSides = Dictionary(uniqueKeysWithValues: Muscle.allCases.compactMap { muscle in map.mainSide(of: muscle).map { (muscle, $0) } })
         sides = Dictionary(uniqueKeysWithValues: BodySide.allCases.map { side in
             (side, Side(base: Path(map[side].base), parts: map[side].parts.enumerated().map { i, part in
                 var fibers = Path()
@@ -137,10 +139,7 @@ struct BodyMapThumbnail: View {
 /// Sinnvolle Seite(n) für eine Auswahl: nur vorn, nur hinten oder beide.
 extension Collection where Element == Muscle {
     @MainActor var bestSides: [BodySide] {
-        guard let map = BodyArtwork.shared?.map else { return [.front] }
-        let front = filter(map.muscles(on: .front).contains).count, back = filter(map.muscles(on: .back).contains).count
-        if front == count { return [.front] }
-        if back == count { return [.back] }
-        return [.front, .back]
+        let sides = Set(compactMap { BodyArtwork.shared?.mainSides[$0] })
+        return sides.count == 1 ? Array(sides) : [.front, .back]
     }
 }

@@ -41,11 +41,11 @@ open class CALayer: NSObject {}
 @MainActor public class UIScene: UIResponder {}
 @MainActor public class UIWindowScene: UIScene { public var windows: [UIWindow] { [] } }
 @MainActor public class UIScreen: NSObject {
-    public static var main: UIScreen { fatalError() }
-    public var scale: CGFloat { 1 }
+    public static let main = UIScreen()
+    public var scale: CGFloat { 3 }
 }
 @MainActor public class UIApplication: UIResponder {
-    public static var shared: UIApplication { fatalError() }
+    public static let shared = UIApplication()
     public var isIdleTimerDisabled = false
     public var connectedScenes: Set<UIScene> { [] }
     public nonisolated static let openSettingsURLString = ""
@@ -53,10 +53,12 @@ open class CALayer: NSObject {}
     @discardableResult public func sendAction(_ action: Selector, to target: Any?, from sender: Any?, for event: UIEvent?) -> Bool { false }
 }
 public enum UIUserInterfaceStyle: Int, Sendable { case unspecified, light, dark }
-public class UITraitCollection: NSObject { public var userInterfaceStyle: UIUserInterfaceStyle { .light } }
+public class UITraitCollection: NSObject { public let userInterfaceStyle: UIUserInterfaceStyle; public init(_ style: UIUserInterfaceStyle) { userInterfaceStyle = style }; public init(preferredContentSizeCategory: UIContentSizeCategory) { userInterfaceStyle = .light } }
 public class UIColor: NSObject, @unchecked Sendable {
-    public init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {}
-    public init(dynamicProvider: @escaping (UITraitCollection) -> UIColor) {}
+    public var rgba: (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 1)
+    public var provider: ((UITraitCollection) -> UIColor)?
+    public init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) { rgba = (red, green, blue, alpha) }
+    public init(dynamicProvider: @escaping (UITraitCollection) -> UIColor) { provider = dynamicProvider }
     public static let clear = UIColor(red: 0, green: 0, blue: 0, alpha: 0)
 }
 public class UIImage: NSObject, @unchecked Sendable {
@@ -100,3 +102,20 @@ public class UIGraphicsImageRenderer: NSObject {
 }
 public enum UIKeyboardType: Int, Sendable { case `default`, numberPad, decimalPad }
 public struct UITextContentType: Hashable, Sendable { public static let givenName = UITextContentType(), name = UITextContentType(), newPassword = UITextContentType(), password = UITextContentType() }
+
+public struct UIContentSizeCategory: Hashable, Sendable { public init() {} }
+public class UIFont: NSObject, @unchecked Sendable {
+    public struct Weight: Hashable, Sendable { public static let regular = Weight(), semibold = Weight(), bold = Weight(), heavy = Weight() }
+    public struct Width: Hashable, Sendable { public static let standard = Width(), expanded = Width() }
+    public struct TextStyle: Hashable, Sendable { public static let largeTitle = TextStyle(), body = TextStyle() }
+    public let pointSize: CGFloat
+    init(_ s: CGFloat) { pointSize = s }
+    public static func systemFont(ofSize size: CGFloat, weight: Weight, width: Width) -> UIFont { UIFont(size) }
+    public static func systemFont(ofSize size: CGFloat, weight: Weight) -> UIFont { UIFont(size) }
+    /// Von der Vorschau gesetzt: Breite eines Textes in der breiten Schrift.
+    nonisolated(unsafe) public static var measure: (String, CGFloat) -> CGFloat = { CGFloat($0.count) * $1 * 0.68 }
+}
+public class UIFontMetrics: NSObject { public init(forTextStyle: UIFont.TextStyle) {}; public func scaledValue(for v: CGFloat, compatibleWith: UITraitCollection?) -> CGFloat { v } }
+extension NSAttributedString.Key { public static let font = NSAttributedString.Key("font") }
+extension NSAttributedString { public func size() -> CGSize { let f = length > 0 ? attribute(.font, at: 0, effectiveRange: nil) as? UIFont : nil; return CGSize(width: UIFont.measure(string, f?.pointSize ?? 17), height: 20) } }
+@MainActor public class UINavigationBar: UIView { static let proxy = UINavigationBar(frame: .zero); public class func appearance() -> UINavigationBar { proxy }; public var largeTitleTextAttributes: [NSAttributedString.Key: Any]? }

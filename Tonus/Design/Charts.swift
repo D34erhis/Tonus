@@ -135,32 +135,39 @@ struct SeriesChart: View {
     }
 }
 
-/// Sätze je Muskel mit hinterlegtem Orientierungsbereich.
+/// Sätze je Muskel und Woche mit hinterlegtem Orientierungsbereich. Zeigt zuerst die größten Werte.
 struct MuscleSetsChart: View {
-    struct Row: Identifiable {
-        let muscle: Muscle
-        let sets: Double
-        let range: ClosedRange<Int>
-        var id: String { muscle.rawValue }
-    }
-
-    let rows: [Row]
+    let sets: [Muscle: Double]
+    let rules: TrainingRules
+    /// Auch Muskeln ohne Sätze zeigen.
+    var includesEmpty = false
+    var limit = 8
+    @State private var showsAll = false
 
     var body: some View {
-        let scale = max(rows.map { max($0.sets, Double($0.range.upperBound)) }.max() ?? 1, 1)
+        let muscles = TrainingVolume.muscles.filter { (sets[$0] ?? 0) >= 0.25 || (includesEmpty && ![.wrists, .deepCore, .hipFlexors].contains($0)) }.sorted { (sets[$0] ?? 0) > (sets[$1] ?? 0) }
+        let shown = showsAll ? muscles : Array(muscles.prefix(limit))
+        let scale = max(muscles.map { max(sets[$0] ?? 0, Double(rules.weeklySets(for: $0).upperBound)) }.max() ?? 1, 1)
         VStack(alignment: .leading, spacing: 12) {
-            ForEach(rows) { row in
-                HStack(spacing: 12) {
-                    Text(row.muscle.title).font(.subheadline).lineLimit(1).minimumScaleFactor(0.8).frame(width: 128, alignment: .leading)
-                    Meter(share: row.sets / scale, tint: Palette.red, height: 8, band: Double(row.range.lowerBound) / scale ... Double(row.range.upperBound) / scale)
-                    Text(Fmt.number(row.sets, digits: 1)).font(.system(.subheadline, weight: .semibold)).monospacedDigit().frame(width: 38, alignment: .trailing)
-                }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(row.muscle.title)
-                .accessibilityValue("\(Fmt.number(row.sets)) Sätze, üblich sind \(row.range.lowerBound) bis \(row.range.upperBound)")
+            ForEach(shown) { row($0, scale: scale) }
+            if muscles.count > limit {
+                Button(showsAll ? "Weniger anzeigen" : "Alle \(muscles.count) Muskeln anzeigen") { withAnimation(.snappy) { showsAll.toggle() } }
+                    .font(.system(.subheadline, weight: .medium)).foregroundStyle(Palette.ink).frame(minHeight: 44)
             }
-            Text("Der helle Bereich zeigt, was für dein Level üblich ist. Hilfsmuskeln zählen halb.").font(.caption).foregroundStyle(Palette.inkTertiary)
+            Text("Der helle Bereich zeigt, was für dein Level üblich ist. Mehr Umfang passt in längere oder zusätzliche Einheiten, Fortschritte machst du auch mit weniger.").font(.footnote).foregroundStyle(Palette.inkSecondary)
         }
+    }
+
+    private func row(_ muscle: Muscle, scale: Double) -> some View {
+        let count = sets[muscle] ?? 0, range = rules.weeklySets(for: muscle)
+        return HStack(spacing: 12) {
+            Text(TrainingVolume.title(muscle)).font(.subheadline).lineLimit(1).minimumScaleFactor(0.8).frame(width: 128, alignment: .leading)
+            Meter(share: count / scale, tint: Palette.red, height: 8, band: Double(range.lowerBound) / scale ... Double(range.upperBound) / scale)
+            Text(Fmt.number(count, digits: 1)).font(.system(.subheadline, weight: .semibold)).monospacedDigit().frame(width: 38, alignment: .trailing)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(TrainingVolume.title(muscle))
+        .accessibilityValue("\(Fmt.number(count)) Sätze, üblich sind \(range.lowerBound) bis \(range.upperBound)")
     }
 }
 

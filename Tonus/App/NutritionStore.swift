@@ -94,6 +94,11 @@ final class NutritionStore {
         catalogFailed = loaded == nil
     }
 
+    #if DEBUG
+    /// Nur für die Vorschau ohne App-Paket.
+    func useForPreview(_ catalog: FoodCatalog) { self.catalog = catalog }
+    #endif
+
     // MARK: Suche
 
     var ownItems: [FoodItem] { customFoods.map(\.item) + recipes.map(\.item) }

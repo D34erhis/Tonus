@@ -29,7 +29,7 @@ public enum Muscle: String, CaseIterable, Codable, Sendable, Identifiable {
         case .wrists: L("Handgelenke")
         case .abs: L("Gerader Bauch")
         case .obliques: L("Schräger Bauch")
-        case .deepCore: L("Tiefe Rumpfmuskulatur")
+        case .deepCore: L("Tiefer Rumpf")
         case .quads: L("Quadrizeps")
         case .hamstrings: L("Beinbeuger")
         case .glutes: L("Gesäß")

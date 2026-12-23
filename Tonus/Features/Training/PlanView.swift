@@ -19,7 +19,7 @@ struct PlanView: View {
             if let plan {
                 VStack(alignment: .leading, spacing: Space.block) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(plan.name).font(.screenTitle)
+                        FittingTitle(plan.name)
                         Text("\(plan.weekdays.map(DateText.weekday).joined(separator: ", ")), erstellt am \(DateText.year(plan.createdOn))").foregroundStyle(Palette.inkSecondary)
                     }
                     if !plan.isActive {
@@ -93,10 +93,8 @@ struct SessionRow: View {
         HStack(spacing: 14) {
             BodyMapThumbnail(muscles: Set(session.focus)).frame(width: 84, height: 88)
             VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 8) {
-                    Text(session.name).font(.system(.body, weight: .semibold)).foregroundStyle(Palette.ink)
-                    if isNext { Text("als Nächstes").font(.footnote).foregroundStyle(Palette.red) }
-                }
+                if isNext { Text("Als Nächstes").font(.system(.footnote, weight: .semibold)).foregroundStyle(Palette.red) }
+                Text(session.name).font(.system(.body, weight: .semibold)).foregroundStyle(Palette.ink)
                 Text(session.focus.isEmpty ? String(localized: "Ausdauer und Beweglichkeit") : session.focus.summary).font(.footnote).foregroundStyle(Palette.inkSecondary).lineLimit(2).multilineTextAlignment(.leading)
                 Text("\(session.minutes) Min., \(session.exercises.count) Übungen").font(.footnote).foregroundStyle(Palette.inkSecondary)
             }

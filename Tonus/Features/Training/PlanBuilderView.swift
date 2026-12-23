@@ -242,7 +242,7 @@ private struct PlanProposalView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.block) {
-                Text(plan.name).font(.screenTitle)
+                FittingTitle(plan.name)
                 ReasonList(reasons: plan.reasons)
                 PlanVolume(plan: plan)
                 ForEach(plan.sessions) { session in
@@ -280,33 +280,13 @@ private struct PlanProposalView: View {
     }
 }
 
-/// Wochenumfang je Muskelgruppe eines Plans, eingeordnet in den Orientierungsbereich.
+/// Wochenumfang eines Plans, eingeordnet in den Orientierungsbereich.
 struct PlanVolume: View {
     @Environment(AppModel.self) private var app
     let plan: TrainingPlan
 
     var body: some View {
-        let sets = weeklySets
-        let rules = TrainingRules(app.profile)
-        let muscles = Muscle.allCases.filter { (sets[$0] ?? 0) >= 1 }.sorted { (sets[$0] ?? 0) > (sets[$1] ?? 0) }
-        if !muscles.isEmpty {
-            Block("Sätze pro Woche") {
-                MuscleSetsChart(rows: muscles.map { MuscleSetsChart.Row(muscle: $0, sets: sets[$0] ?? 0, range: rules.weeklySets(for: $0)) })
-            }
-        }
-    }
-
-    private var weeklySets: [Muscle: Double] {
-        var result: [Muscle: Double] = [:]
-        for session in plan.sessions {
-            for planned in session.exercises {
-                guard let exercise = app.library[planned.exerciseID], ![.mobility, .cardio].contains(exercise.type) else { continue }
-                for muscle in exercise.primary { result[muscle, default: 0] += Double(planned.sets) }
-                for muscle in exercise.secondary { result[muscle, default: 0] += Double(planned.sets) * 0.5 }
-            }
-        }
-        // Die Einheiten laufen reihum; bei weniger Tagen als Einheiten verteilt sich der Umfang.
-        let share = Double(min(plan.weekdays.count, max(1, plan.sessions.count))) / Double(max(1, plan.sessions.count))
-        return result.mapValues { $0 * share }
+        let sets = TrainingVolume.weeklySets(of: plan, library: app.library)
+        if !sets.isEmpty { Block("Sätze pro Woche") { MuscleSetsChart(sets: sets, rules: TrainingRules(app.profile)) } }
     }
 }

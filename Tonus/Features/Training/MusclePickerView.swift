@@ -37,7 +37,7 @@ struct MuscleSelector: View {
     @Environment(AppModel.self) private var app
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var selection: Set<Muscle>
-    var height: CGFloat = 470
+    var height: CGFloat = 430
     /// Zeigt zu jedem angetippten Muskel Aufgabe und Erholung.
     var showsInfo = true
 
@@ -46,14 +46,16 @@ struct MuscleSelector: View {
     @State private var showsList = false
 
     var body: some View {
-        VStack(spacing: 16) {
-            map
-            sideSwitch
-            if showsInfo { info }
+        VStack(spacing: 14) {
             presets
-            Button("Als Liste auswählen", systemImage: "checklist") { showsList = true }
-                .buttonStyle(.secondaryCompact)
-                .font(.subheadline)
+            map
+            HStack(spacing: 10) {
+                sideSwitch
+                Button { showsList = true } label: { Image(systemName: "checklist").frame(width: 44, height: 44).background(Palette.control, in: .circle) }
+                    .foregroundStyle(Palette.ink)
+                    .accessibilityLabel("Als Liste auswählen")
+            }
+            if showsInfo { info }
         }
         .sheet(isPresented: $showsList) { MuscleListSheet(selection: $selection) }
     }

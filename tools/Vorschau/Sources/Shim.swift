@@ -3,18 +3,20 @@ import Foundation
 // Teile von Foundation, die es nur auf Apple-Plattformen gibt.
 extension String {
     struct LocalizationValue: ExpressibleByStringInterpolation {
-        init(stringLiteral value: String) {}
-        init(stringInterpolation: StringInterpolation) {}
+        let text: String
+        init(stringLiteral value: String) { text = value }
+        init(stringInterpolation: StringInterpolation) { text = stringInterpolation.text }
         struct StringInterpolation: StringInterpolationProtocol {
+            var text = ""
             init(literalCapacity: Int, interpolationCount: Int) {}
-            mutating func appendLiteral(_ literal: String) {}
-            mutating func appendInterpolation(_ value: String) {}
-            mutating func appendInterpolation(_ value: Int) {}
-            mutating func appendInterpolation(_ value: Double) {}
+            mutating func appendLiteral(_ literal: String) { text += literal }
+            mutating func appendInterpolation(_ value: String) { text += value }
+            mutating func appendInterpolation(_ value: Int) { text += "\(value)" }
+            mutating func appendInterpolation(_ value: Double) { text += "\(value)" }
         }
     }
 
-    init(localized key: LocalizationValue, comment: StaticString? = nil) { self = "" }
+    init(localized key: LocalizationValue, comment: StaticString? = nil) { self = key.text }
 }
 
 struct FileProtectionType: Hashable, Sendable { static let complete = FileProtectionType(), completeUnlessOpen = FileProtectionType(), completeUntilFirstUserAuthentication = FileProtectionType() }

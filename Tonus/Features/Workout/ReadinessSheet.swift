@@ -77,15 +77,17 @@ private struct ScaleQuestion: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title).font(.system(.body, weight: .semibold))
-            HStack(spacing: 8) {
+            HStack(alignment: .bottom, spacing: 8) {
                 ForEach(1 ..< 6) { n in
                     Button {
                         Haptics.tap()
                         value = n
                     } label: {
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        RoundedRectangle(cornerRadius: 6, style: .continuous)
                             .fill(n <= value ? Palette.ink : Palette.control)
-                            .frame(height: 40)
+                            .frame(height: 10 + 7 * CGFloat(n))
+                            .frame(height: 48, alignment: .bottom)
+                            .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
                 }

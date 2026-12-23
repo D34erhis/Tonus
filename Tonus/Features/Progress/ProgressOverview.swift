@@ -38,6 +38,7 @@ struct ProgressOverview: View {
                     more
                 }
                 .padding(.horizontal, Space.page)
+                .padding(.top, 12)
                 .padding(.bottom, 32)
             }
             .page()

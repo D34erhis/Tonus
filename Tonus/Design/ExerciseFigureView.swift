@@ -58,7 +58,8 @@ struct ExerciseThumbnail: View {
 
     var body: some View {
         let motion = ExerciseMotion.motion(for: exercise)
-        FigureCanvas(motion: motion, exercise: exercise, time: motion.turningPoint, turn: 0)
+        FigureCanvas(motion: motion, exercise: exercise, time: motion.turningPoint, turn: 0, fitsPose: true)
+            .clipped()
             .accessibilityHidden(true)
     }
 }
@@ -68,14 +69,19 @@ private struct FigureCanvas: View {
     let exercise: Exercise
     let time: Double
     let turn: Double
+    /// Bildausschnitt nach der gezeigten Haltung statt nach der ganzen Bewegung.
+    var fitsPose = false
 
     var body: some View {
         Canvas { context, size in
-            let scale = min(size.width / (motion.halfWidth * 2), size.height / (motion.halfHeight * 2))
+            let shapes = motion.shapes(at: time, yaw: motion.yaw + turn, primary: Set(exercise.primary), secondary: Set(exercise.secondary))
+            let view = fitsPose ? Self.frame(of: shapes) : CGRect(x: -motion.halfWidth, y: -motion.halfHeight, width: motion.halfWidth * 2, height: motion.halfHeight * 2)
+            let scale = min(size.width / view.width, size.height / view.height)
             context.translateBy(x: size.width / 2, y: size.height / 2)
             context.scaleBy(x: scale, y: scale)
+            context.translateBy(x: -view.midX, y: -view.midY)
             let gap = max(0.009, 0.8 / scale)
-            for shape in motion.shapes(at: time, yaw: motion.yaw + turn, primary: Set(exercise.primary), secondary: Set(exercise.secondary)) {
+            for shape in shapes {
                 guard let first = shape.points.first else { continue }
                 var path = Path()
                 path.move(to: CGPoint(x: first.x, y: first.y))
@@ -90,6 +96,22 @@ private struct FigureCanvas: View {
                 }
             }
         }
+    }
+
+    /// Körper samt nahem Gerät. Hohe Türme und lange Seile dürfen angeschnitten werden.
+    private static func frame(of shapes: [FigureShape]) -> CGRect {
+        func bounds(_ include: (FigureTone) -> Bool) -> CGRect {
+            let points = shapes.filter { include($0.tone) }.flatMap(\.points)
+            guard let first = points.first else { return .null }
+            var box = CGRect(x: first.x, y: first.y, width: 0, height: 0)
+            for point in points { box = box.union(CGRect(x: point.x, y: point.y, width: 0, height: 0)) }
+            return box
+        }
+        let body = bounds { [.body, .muscle, .secondary, .primary].contains($0) }
+        guard !body.isNull else { return CGRect(x: -1, y: -1, width: 2, height: 2) }
+        let reach = max(body.width, body.height) * 0.3
+        let near = bounds { $0 != .floor }.intersection(body.insetBy(dx: -reach, dy: -reach))
+        return near.insetBy(dx: -0.05, dy: -0.05)
     }
 
     private static func color(_ tone: FigureTone) -> Color {

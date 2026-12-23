@@ -36,7 +36,7 @@ struct FoodAmountView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.block) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(food.name).font(.heroTitle).fixedSize(horizontal: false, vertical: true)
+                    FittingTitle(food.name, size: 28)
                     if let line = [food.brand, food.detail].compactMap({ $0 }).nonEmpty { Text(line.joined(separator: ", ")).foregroundStyle(Palette.inkSecondary) }
                 }
                 amountBlock

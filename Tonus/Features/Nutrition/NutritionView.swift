@@ -30,6 +30,7 @@ struct NutritionView: View {
                     links
                 }
                 .padding(.horizontal, Space.page)
+                .padding(.top, 12)
                 .padding(.bottom, 32)
             }
             .page()

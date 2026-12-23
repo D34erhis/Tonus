@@ -81,7 +81,7 @@ struct ExerciseDetailView: View {
     private var overview: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(exercise.name).font(.screenTitle).fixedSize(horizontal: false, vertical: true)
+                FittingTitle(exercise.name)
                 if !exercise.summary.isEmpty { Text(exercise.summary).foregroundStyle(Palette.inkSecondary) }
             }
             HStack(alignment: .center, spacing: 18) {
@@ -181,7 +181,7 @@ struct ExerciseDetailView: View {
                 }
             }
         }
-        let others = app.library.alternatives(for: exercise, profile: app.profile, limit: 5)
+        let others = app.library.alternatives(for: exercise, profile: app.profile, limit: 7).filter { $0.id != easier?.id && $0.id != harder?.id }.prefix(5)
         if !others.isEmpty {
             Block("Alternativen mit deiner Ausrüstung") {
                 VStack(spacing: 0) {
