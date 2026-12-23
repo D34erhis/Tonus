@@ -36,7 +36,9 @@ struct SessionBuilder: Sendable {
 
     // MARK: Einheit bauen
 
-    mutating func build(name: String, slots: [Slot], focus sessionFocus: [Muscle], minutes: Int) -> PlannedSession {
+    /// `filling`: frei gewählte Muskeln, für die weitere Übungen dazukommen, wenn nach den Plätzen noch Zeit bleibt.
+    /// `share`: Anteil des Wochenumfangs, der je Muskel in dieser einen Einheit sinnvoll ist.
+    mutating func build(name: String, slots: [Slot], focus sessionFocus: [Muscle], minutes: Int, filling: Set<Muscle> = [], share: Double = 0.6) -> PlannedSession {
         var drafts: [Draft] = []
         var spare: [Draft] = []
         let warmupTime = minutes >= 40 ? 6.0 : (minutes >= 25 ? 4.0 : 2.5)
@@ -50,15 +52,62 @@ struct SessionBuilder: Sendable {
             let draft = Draft(slot: Slot(patterns: [.conditioning], role: .finisher, priority: 3), planned: prescribe(exercise, role: .finisher), exercise: exercise)
             if time(drafts + [draft]) <= budget * 1.1 { drafts.append(draft) }
         }
-        fit(&drafts, spare: spare, budget: budget)
-        drafts.sort { ($0.slot.role.rawValue, $0.slot.priority) < ($1.slot.role.rawValue, $1.slot.priority) }
+        if !filling.isEmpty { fill(&drafts, for: filling, share: share, budget: budget, minutes: minutes) }
+        fit(&drafts, spare: spare, budget: budget, share: filling.isEmpty ? nil : share)
+        // Bei freier Auswahl zuerst die gewählten Muskeln, dann der Ausgleich, dann Übungen, bei denen sie nur mithelfen.
+        let selected = Set(filling.map(TrainingVolume.merged))
+        func place(_ draft: Draft) -> Int { filling.isEmpty || !selected.isDisjoint(with: draft.exercise.primary.map(TrainingVolume.merged)) ? 0 : (draft.slot.isBalance ? 1 : 2) }
+        drafts.sort { (place($0), $0.slot.role.rawValue, $0.slot.priority) < (place($1), $1.slot.role.rawValue, $1.slot.priority) }
         var session = PlannedSession(name: name, focus: sessionFocus, warmup: warmup(for: drafts.map(\.exercise), minutes: warmupTime), exercises: drafts.map(\.planned), minutes: 0)
         session.minutes = totalMinutes(session)
         return session
     }
 
+    /// Ergänzt Übungen für die gewählten Muskeln: erst solche, die sie direkt trainieren, dann solche, bei denen sie mithelfen.
+    /// Hört auf, sobald die Zeit reicht, der Umfang je Muskel ausgeschöpft ist oder nichts Passendes mehr übrig bleibt.
+    private mutating func fill(_ drafts: inout [Draft], for selected: Set<Muscle>, share: Double, budget: Double, minutes: Int) {
+        for helping in [false, true] {
+            while drafts.count < 8, time(drafts) < budget * (helping ? 0.75 : 0.85), let draft = extra(for: selected, helping: helping, after: drafts, share: share, budget: budget, minutes: minutes) {
+                drafts.append(draft)
+                used[draft.exercise.id, default: 0] += 1
+            }
+        }
+    }
+
+    private mutating func extra(for selected: Set<Muscle>, helping: Bool, after drafts: [Draft], share: Double, budget: Double, minutes: Int) -> Draft? {
+        let volume = volume(drafts), taken = drafts.map(\.exercise)
+        // Die Regionen der Brust arbeiten immer zusammen und gelten hier als Helfer füreinander.
+        let wanted = helping ? Set(selected.map(TrainingVolume.merged)) : selected
+        var best: (Draft, Double)?
+        for exercise in library.all where ![.mobility, .cardio, .plyo].contains(exercise.type) {
+            let trained = helping ? Set(exercise.allMuscles.map(TrainingVolume.merged)) : Set(exercise.primary)
+            guard !wanted.isDisjoint(with: trained) else { continue }
+            if helping, taken.contains(where: { $0.pattern == exercise.pattern }) { continue }
+            // Leichtere und schwerere Stufen einer gewählten Übung bringen nichts Neues.
+            guard Suitability.isAllowed(exercise, for: profile), !taken.contains(where: { $0.id == exercise.id || $0.easier == exercise.id || $0.harder == exercise.id || exercise.easier == $0.id || exercise.harder == $0.id }) else { continue }
+            let slot = Slot(patterns: [exercise.pattern], role: exercise.primary.contains { $0.group == .core } ? .core : .accessory, priority: helping ? 5 : 4)
+            guard let score = score(exercise, slot: slot, position: 0, taken: taken) else { continue }
+            let draft = Draft(slot: slot, planned: prescribe(exercise, role: slot.role, minutes: minutes), exercise: exercise)
+            guard hasRoom(for: exercise, sets: draft.planned.sets, after: volume, share: share), time(drafts + [draft]) <= budget * 1.04 else { continue }
+            let value = score + random.unit() * 2.4
+            if best == nil || value > best!.1 { best = (draft, value) }
+        }
+        return best?.0
+    }
+
+    private func volume(_ drafts: [Draft]) -> [Muscle: Double] { TrainingVolume.sets(drafts.map { ($0.exercise, Double($0.planned.sets)) }) }
+
+    /// Ob die Muskeln an diesem Tag noch weitere Sätze vertragen. Helfer und der Rumpf, der sich schnell erholt, dürfen näher an die Wochengrenze.
+    private func hasRoom(for exercise: Exercise, sets: Int, after volume: [Muscle: Double], share: Double) -> Bool {
+        let direct = Set(exercise.primary.map(TrainingVolume.merged))
+        return TrainingVolume.sets([(exercise, Double(sets))]).allSatisfy { muscle, added in
+            let part = direct.contains(muscle) && muscle.group != .core ? share : max(share, min(0.9, share * 1.5))
+            return volume[muscle, default: 0] + added <= Double(rules.weeklySets(for: muscle).upperBound) * part + 0.5
+        }
+    }
+
     /// Bringt die Einheit in den Zeitrahmen: kürzen, im Wechsel ausführen oder auffüllen.
-    private func fit(_ drafts: inout [Draft], spare: [Draft], budget: Double) {
+    private func fit(_ drafts: inout [Draft], spare: [Draft], budget: Double, share: Double?) {
         if time(drafts) > budget * 1.04 { pairAccessories(&drafts) }
         while time(drafts) > budget * 1.04, let i = drafts.indices.filter({ drafts[$0].planned.sets > 2 }).max(by: { (drafts[$0].slot.priority, drafts[$0].planned.sets) < (drafts[$1].slot.priority, drafts[$1].planned.sets) }) {
             drafts[i].planned.sets -= 1
@@ -74,8 +123,10 @@ struct SessionBuilder: Sendable {
         var guardCounter = 0
         while time(drafts) < budget * 0.9, guardCounter < 12 {
             guardCounter += 1
+            let volume = volume(drafts)
             let options = drafts.indices.filter { i in
                 let draft = drafts[i]
+                if let share, !hasRoom(for: draft.exercise, sets: 1, after: volume, share: share) { return false }
                 let limit = draft.slot.role == .main || draft.slot.role == .support ? rules.maxSetsPerExercise : min(rules.maxSetsPerExercise, focus.isDisjoint(with: draft.exercise.primary) ? 3 : 4)
                 return draft.planned.sets < limit && draft.slot.role != .finisher && !draft.slot.isBalance && ![.mobility, .cardio].contains(draft.exercise.type)
             }

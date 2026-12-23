@@ -69,6 +69,8 @@ extension View {
     public func textContentType(_ type: UITextContentType?) -> some View { _same }
     public func onSubmit(of triggers: SubmitTriggers = .text, _ action: @escaping () -> Void) -> some View { _same }
     public func focused(_ condition: FocusState<Bool>.Binding) -> some View { _same }
+    public func focused<Value: Hashable>(_ binding: FocusState<Value>.Binding, equals value: Value) -> some View { _same }
+    public func submitLabel(_ submitLabel: SubmitLabel) -> some View { _same }
     // Maße
     public func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View {
         _wrap { n, _ in _Wrap(n, size: { k, p in let s = k.size(_Proposal(w: width ?? p.w, h: height ?? p.h)); return CGSize(width: width ?? s.width, height: height ?? s.height) }, draw: { k, r, o in

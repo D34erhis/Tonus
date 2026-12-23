@@ -411,9 +411,11 @@ extension AppStorage where Value == Bool { public init(wrappedValue: Value, _ ke
     let box: _Box<Value>
     @propertyWrapper public struct Binding { let box: _Box<Value>; init(box: _Box<Value>) { self.box = box }; public var wrappedValue: Value { get { box.storage.value } nonmutating set { box.storage.value = newValue } }; public var projectedValue: Binding { self } }
     public init() where Value == Bool { box = _Box(false) }
+    public init<T: Hashable>() where Value == T? { box = _Box(nil) }
     public var wrappedValue: Value { get { box.storage.value } nonmutating set { box.storage.value = newValue } }
     public var projectedValue: FocusState<Value>.Binding { Binding(box: box) }
 }
+public struct SubmitLabel: Sendable { public static let done = SubmitLabel(), next = SubmitLabel(), search = SubmitLabel(), `return` = SubmitLabel() }
 @MainActor public struct DismissAction { public func callAsFunction() {} }
 public enum ScenePhase: Comparable, Sendable { case background, inactive, active }
 public enum DynamicTypeSize: Hashable, Comparable, CaseIterable, Sendable { case xSmall, small, medium, large, xLarge, xxLarge, xxxLarge, accessibility1, accessibility2, accessibility3, accessibility4, accessibility5; public var isAccessibilitySize: Bool { self >= .accessibility1 } }

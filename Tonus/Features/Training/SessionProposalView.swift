@@ -48,7 +48,7 @@ struct SessionProposalView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
                 if let session {
-                    SessionHeader(session: session)
+                    if session.exercises.isEmpty { FittingTitle(session.name) } else { SessionHeader(session: session) }
                     controls
                     if session.exercises.isEmpty {
                         EmptyHint(title: "Keine passende Übung", text: "Mit dieser Ausrüstung und deinen Einschränkungen gibt es für die Auswahl keine Übung. Wähle weitere Muskeln oder ergänze Ausrüstung im Profil.")

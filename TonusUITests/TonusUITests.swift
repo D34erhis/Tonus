@@ -26,9 +26,9 @@ final class TonusUITests: XCTestCase {
     private func any(_ label: String) -> XCUIElement { app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch }
 
     /// Bild für die Durchsicht, nachdem Übergänge zu Ende gelaufen sind.
-    private func keep(_ name: String) {
+    private func keep(_ name: String, wholeScreen: Bool = false) {
         Thread.sleep(forTimeInterval: 1)
-        let picture = XCTAttachment(screenshot: app.screenshot())
+        let picture = XCTAttachment(screenshot: wholeScreen ? XCUIScreen.main.screenshot() : app.screenshot())
         picture.name = name
         picture.lifetime = .keepAlways
         add(picture)
@@ -144,6 +144,26 @@ final class TonusUITests: XCTestCase {
         XCTAssertTrue(app.buttons["training.muscles"].waitForExistence(timeout: 10))
     }
 
+    /// Zum Ansehen: die Live-Aktivität neben der Kameraaussparung und auf dem Sperrbildschirm.
+    func testLiveActivityOutsideTheApp() {
+        launch("-uitest-data")
+        tap("today.start", timeout: 20)
+        tap("workout.start")
+        tap("set.complete")
+        XCUIDevice.shared.press(.home)
+        keep("Live-Aktivität Home-Bildschirm", wholeScreen: true)
+        // Den Sperrknopf gibt es für Tests nur unter diesem Namen, und nur im Simulator.
+        let lock = NSSelectorFromString("pressLockButton")
+        if XCUIDevice.shared.responds(to: lock) {
+            XCUIDevice.shared.perform(lock)
+            Thread.sleep(forTimeInterval: 2)
+            XCUIDevice.shared.press(.home)
+            keep("Live-Aktivität Sperrbildschirm", wholeScreen: true)
+        }
+        app.activate()
+        XCTAssertTrue(app.buttons["rest.skip"].waitForExistence(timeout: 15) || app.buttons["set.complete"].exists, "Das Training ist nach dem Sperren weg")
+    }
+
     func testMinimizedWorkoutStaysReachable() {
         launch("-uitest-data")
         tap("today.start", timeout: 20)
@@ -158,7 +178,29 @@ final class TonusUITests: XCTestCase {
         XCTAssertTrue(discard.waitForExistence(timeout: 10))
         discard.tap()
         XCTAssertTrue(app.tabBars.buttons["Heute"].waitForExistence(timeout: 10))
-        XCTAssertFalse(app.buttons["workout.bar"].exists)
+        // Verworfen wird erst, wenn die Liste ganz geschlossen ist.
+        let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: app.buttons["workout.bar"])
+        wait(for: [gone], timeout: 10)
+    }
+
+    /// Werte lassen sich auch eintippen: Die erste Ziffer ersetzt die alte Zahl, „Fertig“ schließt den Ziffernblock.
+    func testTypedRepetitionsAreLogged() {
+        launch("-uitest-data", "-uitest-tab", "training")
+        let session = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Ganzkörper A")).firstMatch
+        XCTAssertTrue(session.waitForExistence(timeout: 15))
+        session.tap()
+        tap("session.start")
+        tap("workout.start")
+        let field = app.descendants(matching: .any)["set.reps"].textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText("7")
+        keep("Training Ziffernblock")
+        tap("Fertig")
+        XCTAssertEqual(field.value as? String, "7")
+        tap("set.complete")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ AND value == %@", "7", "erledigt")).firstMatch.waitForExistence(timeout: 10), "Der Satz mit 7 Wiederholungen fehlt")
+        keep("Training Satz eingetippt")
     }
 
     // MARK: Ernährung
@@ -217,10 +259,18 @@ final class TonusUITests: XCTestCase {
         XCTAssertTrue(name.waitForExistence(timeout: 12), "Nach dem Scanner öffnet sich das Formular nicht")
         name.tap()
         name.typeText("Testriegel")
+        // Über die Pfeile der Tastaturleiste: Marke, dann Energie, dann Fett.
+        tap("Nächstes Feld")
+        tap("Nächstes Feld")
         let energy = app.textFields["custom.kcal"]
         XCTAssertTrue(energy.waitForExistence(timeout: 5))
-        energy.tap()
         energy.typeText("400")
+        tap("Nächstes Feld")
+        app.textFields["custom.fat"].typeText("12,5")
+        keep("Eigenes Lebensmittel Eingabe")
+        tap("Fertig")
+        XCTAssertEqual(energy.value as? String, "400")
+        XCTAssertEqual(app.textFields["custom.fat"].value as? String, "12,5")
         tap("custom.save")
         XCTAssertTrue(app.buttons["food.confirm"].waitForExistence(timeout: 12))
         keep("Eigenes Lebensmittel")

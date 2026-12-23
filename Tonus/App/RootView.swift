@@ -18,6 +18,9 @@ struct RootView: View {
         .preferredColorScheme(app.settings.appearance.scheme)
         .onChange(of: phase, initial: true) { _, new in phaseChanged(new) }
         .task { await app.nutrition.prepareCatalog() }
+        #if canImport(ObjectiveC)
+        .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)) { Keyboard.selectNumber(in: $0.object) }
+        #endif
     }
 
     private func tabs(selection: Binding<AppTab>) -> some View {

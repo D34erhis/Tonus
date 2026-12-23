@@ -213,7 +213,7 @@ private struct ExercisePage: View {
             page
                 .onChange(of: workout.openSet?.id) { _, id in reveal(id, proxy) }
                 // Nach einem Neustart oder Wechsel mitten in der Übung.
-                .onAppear { if logged.sets.contains(where: \.isDone) { reveal(workout.openSet?.id, proxy) } }
+                .onAppear { if logged.sets.contains(where: \.isDone) { reveal(workout.openSet?.id, proxy, after: 350) } }
         }
         .bottomBar { panel }
         .sheet(isPresented: $showsDetail) { ExerciseDetailSheet(exercise: exercise) }
@@ -224,10 +224,10 @@ private struct ExercisePage: View {
     }
 
     /// Hält den nächsten Satz über der Eingabeleiste sichtbar, sobald sie ihre neue Höhe hat.
-    private func reveal(_ id: UUID?, _ proxy: ScrollViewProxy) {
+    private func reveal(_ id: UUID?, _ proxy: ScrollViewProxy, after delay: Int = 80) {
         guard let id else { return }
         Task {
-            try? await Task.sleep(for: .milliseconds(80))
+            try? await Task.sleep(for: .milliseconds(delay))
             withAnimation(.snappy) { proxy.scrollTo(SetMarker(id: id)) }
         }
     }

@@ -25,5 +25,5 @@ public enum TrainingVolume {
     /// Alle Muskeln, die als eigene Zeile erscheinen.
     public static let muscles: [Muscle] = Muscle.allCases.filter { merged($0) == $0 }
 
-    private static func merged(_ muscle: Muscle) -> Muscle { muscle.group == .chest ? .chestMid : muscle }
+    static func merged(_ muscle: Muscle) -> Muscle { muscle.group == .chest ? .chestMid : muscle }
 }

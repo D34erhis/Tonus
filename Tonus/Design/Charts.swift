@@ -23,13 +23,16 @@ struct ColumnChart: View {
     var height: CGFloat = 170
     let format: (Double) -> String
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var touched: String?
 
     private var shown: Column? { touched.flatMap { key in columns.first { String($0.id) == key } } ?? columns.last }
 
     /// Säule zu einem Achsenwert, falls sie eine Beschriftung bekommt.
     private func labelled(_ key: String?) -> Column? {
-        guard let index = columns.firstIndex(where: { String($0.id) == key }), (columns.count - 1 - index) % labelStride == 0 else { return nil }
+        // Sehr große Schrift braucht den doppelten Abstand.
+        let stride = typeSize.isAccessibilitySize ? labelStride * 2 : labelStride
+        guard let index = columns.firstIndex(where: { String($0.id) == key }), (columns.count - 1 - index) % stride == 0 else { return nil }
         return columns[index]
     }
 
@@ -96,6 +99,7 @@ struct SeriesChart: View {
     var height: CGFloat = 200
     let format: (Double) -> String
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var touched: Date?
 
     private var shown: SeriesPoint? {
@@ -106,7 +110,7 @@ struct SeriesChart: View {
     /// Bis zu vier gleichmäßig verteilte Tage. Die äußeren Beschriftungen stehen bündig nach innen.
     private var ticks: [Date] {
         guard let first = points.first?.day, let last = points.last?.day, first < last else { return points.prefix(1).map { $0.day.date() } }
-        let days = first.days(until: last), count = min(4, days + 1)
+        let days = first.days(until: last), count = min(typeSize.isAccessibilitySize ? 2 : 4, days + 1)
         return (0 ..< count).map { first.adding(days: days * $0 / (count - 1)).date() }
     }
 

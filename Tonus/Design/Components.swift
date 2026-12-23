@@ -92,14 +92,20 @@ extension Block where Accessory == EmptyView {
     }
 }
 
-/// Erklärung unter einem Listenabschnitt. Nimmt sich immer die volle Höhe, sonst kürzt iOS manche Texte mit „…“.
+/// Erklärung unter einem Listenabschnitt. Einen einzelnen Text zeichnet iOS dort in einem eigenen Feld und kürzt ihn
+/// manchmal mit „…“. In einem Stapel gilt die übliche Anordnung mit voller Höhe.
 struct SectionNote: View {
     private let text: Text
 
     init(_ key: LocalizedStringKey) { text = Text(key) }
     init(verbatim string: String) { text = Text(string) }
 
-    var body: some View { text.fixedSize(horizontal: false, vertical: true) }
+    var body: some View {
+        HStack(spacing: 0) {
+            text.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+    }
 }
 
 struct Hairline: View {
@@ -385,6 +391,8 @@ struct NumberField: View {
     @Binding var value: Double?
     var digits = 1
     var alignment: TextAlignment = .trailing
+    /// Ziffernblöcke haben keine Taste zum Schließen. Formulare mit eigener Leiste über der Tastatur lassen diese weg.
+    var hasDoneKey = true
 
     @State private var text = ""
     @FocusState private var focused: Bool
@@ -398,6 +406,14 @@ struct NumberField: View {
             .onChange(of: value) { _, new in if !focused || (new != nil && Self.parse(text) != new) { text = render(new) } }
             .onChange(of: text) { _, new in if focused { value = Self.parse(new) } }
             .onChange(of: focused) { _, now in if !now { text = render(value) } }
+            .toolbar {
+                if focused, hasDoneKey {
+                    ToolbarItemGroup(placement: .keyboard) {
+                        Spacer()
+                        Button("Fertig") { focused = false }.fontWeight(.semibold)
+                    }
+                }
+            }
     }
 
     private func render(_ value: Double?) -> String { value.map { Fmt.number($0, digits: digits).replacingOccurrences(of: ".", with: "") } ?? "" }
@@ -412,6 +428,15 @@ enum Keyboard {
     static func dismiss() {
         #if canImport(ObjectiveC)
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        #endif
+    }
+
+    /// Markiert eine angetippte Zahl ganz, damit die erste neue Ziffer sie ersetzt.
+    static func selectNumber(in object: Any?) {
+        #if canImport(ObjectiveC)
+        guard let field = object as? UITextField, field.keyboardType == .decimalPad || field.keyboardType == .numberPad else { return }
+        // Erst im nächsten Schritt, sonst setzt das Antippen die Schreibmarke danach wieder um.
+        Task { field.selectedTextRange = field.textRange(from: field.beginningOfDocument, to: field.endOfDocument) }
         #endif
     }
 }

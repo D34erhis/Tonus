@@ -199,24 +199,39 @@ struct RecordRow: View {
 /// Übung mit kleinem Verlauf und Trend.
 private struct ExerciseTrendRow: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
     let exercise: Exercise
     let sessions: Int
 
     var body: some View {
         let metric = ProgressStats.metrics(for: exercise).first ?? .reps
         let points = app.stats.series(metric, exerciseID: exercise.id).suffix(12).map(\.value)
-        HStack(spacing: 14) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(exercise.name).foregroundStyle(Palette.ink).lineLimit(3).multilineTextAlignment(.leading)
-                Text(trend).font(.footnote).foregroundStyle(Palette.inkSecondary).lineLimit(1)
+        Group {
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 8) {
+                    name
+                    HStack(spacing: 14) { figures(points, metric); Spacer(minLength: 0) }
+                }
+            } else {
+                HStack(spacing: 14) { name; Spacer(minLength: 8); figures(points, metric) }
             }
-            Spacer(minLength: 8)
-            Sparkline(values: points).frame(width: 56, height: 28)
-            if let last = points.last { Text(ExerciseProgressView.format(last, metric)).font(.figureSmall).foregroundStyle(Palette.ink).lineLimit(1).frame(minWidth: 68, alignment: .trailing) }
         }
         .padding(.vertical, 12)
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
+    }
+
+    private var name: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(exercise.name).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
+            Text(trend).font(.footnote).foregroundStyle(Palette.inkSecondary).multilineTextAlignment(.leading)
+        }
+    }
+
+    @ViewBuilder
+    private func figures(_ points: [Double], _ metric: ProgressStats.Metric) -> some View {
+        Sparkline(values: points).frame(width: 56, height: 28)
+        if let last = points.last { Text(ExerciseProgressView.format(last, metric)).font(.figureSmall).foregroundStyle(Palette.ink).lineLimit(1).fixedSize().frame(minWidth: 68, alignment: .trailing) }
     }
 
     private var trend: String {

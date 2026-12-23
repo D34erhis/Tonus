@@ -60,7 +60,8 @@ public struct PlanGenerator: Sendable {
                     }
                 }
             }
-            return builder.build(name: kind.name, slots: slots, focus: kind.focus.isEmpty ? Muscle.allCases.filter(request.muscles.contains) : kind.focus, minutes: min(profile.minutesPerSession, rules.maxMinutes))
+            return builder.build(name: kind.name, slots: slots, focus: kind.focus.isEmpty ? Muscle.allCases.filter(request.muscles.contains) : kind.focus, minutes: min(profile.minutesPerSession, rules.maxMinutes),
+                                 filling: split == .custom ? request.muscles : [], share: 1 / Double(max(2, kinds.count)))
         }
         let perWeek = kinds.isEmpty ? 1 : Double(min(strengthDays, kinds.count)) / Double(kinds.count)
         builder.balanceWeek(&sessions, perWeek: perWeek, minutes: min(profile.minutesPerSession, rules.maxMinutes))
@@ -92,8 +93,18 @@ public struct PlanGenerator: Sendable {
         }
         let limit = min(minutes, TrainingRules(profile).maxMinutes)
         let name = muscles.isEmpty ? L("Ganzkörper") : [Muscle](selected).summary
-        let session = builder.build(name: name.count > 40 ? L("Eigene Auswahl") : name, slots: slots, focus: Muscle.allCases.filter(selected.contains), minutes: limit)
+        var session = builder.build(name: name.count > 40 ? L("Eigene Auswahl") : name, slots: slots, focus: Muscle.allCases.filter(selected.contains), minutes: limit, filling: muscles)
         if lighter { reasons.append(L("Leichtere Einheit: weniger Sätze und mehr Reserve.")) }
+        let trained = Set(session.exercises.compactMap { library[$0.exerciseID] }.flatMap(\.allMuscles).map(TrainingVolume.merged))
+        // Ohne eine Übung für die Auswahl wäre der Ausgleich allein irreführend.
+        if !muscles.isEmpty, trained.isDisjoint(with: muscles.map(TrainingVolume.merged)) { session.exercises = []; session.warmup = []; session.minutes = 0; return (session, []) }
+        let missed = Muscle.allCases.filter { muscles.contains($0) && !trained.contains(TrainingVolume.merged($0)) }
+        if !missed.isEmpty { reasons.append(String(format: L("Mit dieser Ausrüstung gibt es keine passende Übung für: %@."), Fmt.list(missed.map(\.title)))) }
+        if !muscles.isEmpty, Double(session.minutes) < Double(limit) * 0.75 {
+            reasons.append(profile.equipment.isEmpty
+                ? L("Ohne Geräte gibt es für diese Auswahl nur wenige Übungen. Mit weiteren Muskeln wird die Einheit länger.")
+                : String(format: L("Für diese Auswahl sind weniger als %d Minuten sinnvoll. Mit weiteren Muskeln wird die Einheit länger."), limit))
+        }
         if let model {
             let loaded = session.focus.filter { model.recovery(of: $0) == .loaded }
             if !loaded.isEmpty { reasons.append(String(format: L("Kürzlich stark belastet: %@. Halte dich dort zurück."), Fmt.list(loaded.prefix(3).map(\.title)))) }

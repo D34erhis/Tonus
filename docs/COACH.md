@@ -45,6 +45,13 @@ Die Halbwertszeiten sind Annahmen dieses Modells, keine Messwerte und nicht aus 
 Die App zeigt darum nur drei Stufen („Bereit“, „Erholt sich noch“, „Zuletzt stark belastet“), Spannen in Tagen und den
 Hinweis, dass es eine Schätzung ist.
 
+## Einheiten für gewählte Muskeln
+
+Zuerst kommen Übungen, die die Auswahl direkt trainieren, dann der Ausgleich, dann Übungen, bei denen sie mithilft. Ein
+Muskel bekommt an einem Tag höchstens etwa 60 Prozent seines Wochenumfangs, der Rumpf und mithelfende Muskeln bis zu
+90 Prozent. Diese Anteile sind Festlegungen dieser App. Füllt die Auswahl die gewünschte Zeit nicht oder fehlt für einen
+Muskel jede passende Übung, sagt die App das, statt die Einheit mit unpassenden Übungen zu verlängern.
+
 ## Aktivität
 
 `ActivityLevel` ordnet Schritte und aktive Minuten der letzten Tage grob ein. Die Schrittgrenzen (5.000, 7.500, 12.500)

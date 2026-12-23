@@ -90,6 +90,42 @@ final class PlanGeneratorTests: XCTestCase {
         }
     }
 
+    /// Jede Muskelauswahl ergibt mit jeder Ausrüstung eine sinnvolle Einheit oder ehrlich gar keine.
+    func testChosenMusclesFillTheSession() {
+        let selections = MuscleGroup.allCases.map { Set($0.muscles) } + Muscle.allCases.map { [$0] }
+        for (equipment, name) in [(Set<Equipment>(), "ohne"), (Equipment.homeBasics, "zuhause"), (Equipment.gym, "studio")] {
+            for level in [TrainingLevel.beginner, .advanced] {
+                for muscles in selections {
+                    for minutes in [30, 60] {
+                        var profile = UserProfile(); profile.equipment = equipment; profile.level = level
+                        let (session, reasons) = generator.makeSession(muscles: muscles, profile: profile, minutes: minutes, seed: 3)
+                        let label = "\(name), \(level), \([Muscle](muscles).summary), \(minutes) Minuten"
+                        let exercises = session.exercises.compactMap { library[$0.exerciseID] }
+                        let wanted = Set(muscles.map(TrainingVolume.merged))
+                        if exercises.isEmpty {
+                            XCTAssertTrue(equipment.isEmpty, "Leer trotz Geräten: \(label)")
+                            XCTAssertEqual(session.minutes, 0, label)
+                            XCTAssertFalse(library.all.contains { exercise in
+                                ![.mobility, .cardio, .plyo].contains(exercise.type) && exercise.difficulty <= TrainingRules(profile).maxDifficulty && Suitability.isAllowed(exercise, for: profile) && !wanted.isDisjoint(with: exercise.allMuscles.map(TrainingVolume.merged))
+                            }, "Leer, obwohl es Übungen gibt: \(label)")
+                            continue
+                        }
+                        XCTAssertFalse(wanted.isDisjoint(with: exercises.flatMap(\.allMuscles).map(TrainingVolume.merged)), "Auswahl nicht trainiert: \(label)")
+                        XCTAssertEqual(Set(exercises.map(\.id)).count, exercises.count, "Übung doppelt: \(label)")
+                        XCTAssertLessThanOrEqual(Double(session.minutes), Double(minutes) * 1.15, "Zu lang: \(label)")
+                        if Double(session.minutes) < Double(minutes) * 0.75 { XCTAssertFalse(reasons.isEmpty, "Kürzer ohne Hinweis: \(label)") }
+                        let volume = TrainingVolume.sets(zip(exercises, session.exercises).map { ($0, Double($1.sets)) })
+                        for (muscle, sets) in volume { XCTAssertLessThanOrEqual(sets, Double(TrainingRules(profile).weeklySets(for: muscle).upperBound) + 1, "\(muscle) in einer Einheit überlastet: \(label)") }
+                    }
+                }
+            }
+        }
+        var profile = UserProfile(); profile.equipment = []; profile.level = .beginner
+        let shoulders = generator.makeSession(muscles: Set(MuscleGroup.shoulders.muscles), profile: profile, minutes: 30).session
+        XCTAssertGreaterThanOrEqual(shoulders.minutes, 22)
+        XCTAssertGreaterThanOrEqual(shoulders.exercises.count, 4)
+    }
+
     func testAvoidedAndPainfulExercisesDisappear() {
         var profile = makeProfile(days: 3)
         let first = generator.makePlan(PlanRequest(profile: profile)).sessions[0].exercises[0].exerciseID
