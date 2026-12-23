@@ -77,14 +77,14 @@ struct SetPanel: View {
             .buttonStyle(.primary)
         } else if exercise.tracking.usesTime {
             HStack(spacing: 10) {
-                Button("Uhr starten", systemImage: "stopwatch") { workout.startHold() }.buttonStyle(.secondary)
+                Button("Uhr starten", systemImage: "stopwatch") { workout.startHold() }.buttonStyle(.besidePrimary(fullWidth: true))
                 Button("Eintragen", action: confirm).buttonStyle(.primary).disabled((set.seconds ?? 0) < 1)
             }
         } else {
             HStack(spacing: 10) {
                 if usesBarbell, !showsPlates {
                     Button { withAnimation(.snappy) { showsPlates = true } } label: { Image(systemName: "dumbbell").frame(width: 24) }
-                        .buttonStyle(.secondaryCompact)
+                        .buttonStyle(.besidePrimary())
                         .accessibilityLabel("Scheiben anzeigen")
                 }
                 Button(set.kind == .warmup ? "Aufwärmsatz erledigt" : "Satz abschließen", action: confirm)

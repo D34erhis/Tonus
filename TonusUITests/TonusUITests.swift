@@ -14,9 +14,10 @@ final class TonusUITests: XCTestCase {
         app.launch()
     }
 
-    /// Wartet auf ein Bedienelement und tippt es an.
-    private func tap(_ id: String, timeout: TimeInterval = 12, file: StaticString = #filePath, line: UInt = #line) {
+    /// Wartet auf ein Bedienelement und tippt es an. In langen Listen entstehen Zeilen erst beim Blättern (`scrolls`).
+    private func tap(_ id: String, timeout: TimeInterval = 12, scrolls: Bool = false, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons[id].firstMatch
+        if scrolls { for _ in 0 ..< 8 where !button.waitForExistence(timeout: 1.5) { app.swipeUp() } }
         XCTAssertTrue(button.waitForExistence(timeout: timeout), "„\(id)“ fehlt", file: file, line: line)
         for _ in 0 ..< 6 where !button.isHittable { app.swipeUp(velocity: .slow) }
         button.tap()
@@ -24,7 +25,9 @@ final class TonusUITests: XCTestCase {
 
     private func any(_ label: String) -> XCUIElement { app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", label)).firstMatch }
 
+    /// Bild für die Durchsicht, nachdem Übergänge zu Ende gelaufen sind.
     private func keep(_ name: String) {
+        Thread.sleep(forTimeInterval: 1)
         let picture = XCTAttachment(screenshot: app.screenshot())
         picture.name = name
         picture.lifetime = .keepAlways
@@ -91,9 +94,12 @@ final class TonusUITests: XCTestCase {
             tap("rest.skip")
         }
         tap("workout.list")
+        XCTAssertTrue(app.buttons["workout.end"].waitForExistence(timeout: 10))
+        keep("Training Liste")
         tap("workout.end")
         let finish = app.buttons["Beenden und auswerten"].firstMatch
         XCTAssertTrue(finish.waitForExistence(timeout: 10))
+        keep("Training beenden")
         finish.tap()
         XCTAssertTrue(any("Geschafft").waitForExistence(timeout: 10))
         keep("Auswertung")
@@ -115,8 +121,14 @@ final class TonusUITests: XCTestCase {
         search.typeText("Banane")
         let hit = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Banane")).firstMatch
         XCTAssertTrue(hit.waitForExistence(timeout: 15), "Die Suche findet keine Banane")
+        keep("Suche")
         hit.tap()
+        XCTAssertTrue(app.buttons["food.confirm"].waitForExistence(timeout: 12))
+        keep("Menge")
         tap("food.confirm")
+        XCTAssertTrue(any("1 Eintrag gesichert").waitForExistence(timeout: 10))
+        keep("Eingetragen")
+        // Die Suche schließt sich nach dem Eintragen, sonst bliebe „Fertig“ verdeckt.
         tap("food.done")
         XCTAssertTrue(any("Banane").waitForExistence(timeout: 10))
         tap("water.add")
@@ -129,9 +141,10 @@ final class TonusUITests: XCTestCase {
         launch("-uitest-data")
         tap("today.settings", timeout: 20)
         tap("settings.data")
-        tap("data.erase")
+        tap("data.erase", timeout: 3, scrolls: true)
         let confirm = app.buttons["Auf diesem iPhone löschen"].firstMatch
         XCTAssertTrue(confirm.waitForExistence(timeout: 10))
+        keep("Löschen bestätigen")
         confirm.tap()
         XCTAssertTrue(app.buttons["onboarding.next"].waitForExistence(timeout: 15))
     }
@@ -139,13 +152,17 @@ final class TonusUITests: XCTestCase {
     // MARK: Alle Bereiche
 
     func testEveryTabOpensWithData() {
-        launch("-uitest-data")
-        for tab in ["Heute", "Training", "Ernährung", "Fortschritt"] {
-            let button = app.tabBars.buttons[tab]
-            XCTAssertTrue(button.waitForExistence(timeout: 15))
-            button.tap()
-            keep(tab)
+        for style in [XCUIDevice.Appearance.light, .dark] {
+            XCUIDevice.shared.appearance = style
+            launch("-uitest-data")
+            for tab in ["Heute", "Training", "Ernährung", "Fortschritt"] {
+                let button = app.tabBars.buttons[tab]
+                XCTAssertTrue(button.waitForExistence(timeout: 20))
+                button.tap()
+                keep(tab + (style == .dark ? " dunkel" : " hell"))
+            }
+            XCTAssertEqual(app.state, .runningForeground)
         }
-        XCTAssertEqual(app.state, .runningForeground)
+        XCUIDevice.shared.appearance = .light
     }
 }

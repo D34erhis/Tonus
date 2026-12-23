@@ -12,6 +12,7 @@ struct TrainingView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.block) {
+                    TabTitle("Training")
                     plan
                     free
                     more
@@ -20,8 +21,7 @@ struct TrainingView: View {
                 .padding(.top, 12)
                 .padding(.bottom, 32)
             }
-            .page()
-            .navigationTitle("Training")
+            .rootPage("Training")
             .navigationDestination(for: Route.self) { RouteView(route: $0) }
             .sheet(isPresented: $showsBuilder) { PlanBuilderView() }
             .sheet(isPresented: $showsWish) { WishSheet { path.append(Route.proposal($0)) } }

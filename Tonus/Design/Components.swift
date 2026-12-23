@@ -21,14 +21,16 @@ struct PrimaryButtonStyle: ButtonStyle {
 
 struct SecondaryButtonStyle: ButtonStyle {
     var fullWidth = true
+    /// Neben einem Hauptknopf: gleiche Höhe und Rundung.
+    var isBesidePrimary = false
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(.body, weight: .medium))
-            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: 46)
+            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: isBesidePrimary ? 54 : 46)
             .padding(.horizontal, 16)
             .foregroundStyle(Palette.ink)
-            .background(Palette.control, in: .rect(cornerRadius: 14, style: .continuous))
+            .background(Palette.control, in: .rect(cornerRadius: isBesidePrimary ? 16 : 14, style: .continuous))
             .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
@@ -40,6 +42,7 @@ extension ButtonStyle where Self == PrimaryButtonStyle {
 extension ButtonStyle where Self == SecondaryButtonStyle {
     static var secondary: SecondaryButtonStyle { SecondaryButtonStyle() }
     static var secondaryCompact: SecondaryButtonStyle { SecondaryButtonStyle(fullWidth: false) }
+    static func besidePrimary(fullWidth: Bool = false) -> SecondaryButtonStyle { SecondaryButtonStyle(fullWidth: fullWidth, isBesidePrimary: true) }
 }
 
 /// Rückmeldung für antippbare Zeilen ohne eigene Fläche.
@@ -143,7 +146,8 @@ extension View {
     /// Standardhintergrund eines Bildschirms.
     func page() -> some View { background(Palette.background.ignoresSafeArea()) }
 
-    /// Große Leiste am unteren Rand mit der Hauptaktion.
+    /// Große Leiste am unteren Rand mit der Hauptaktion. Sie ersetzt auf Unterseiten die Reiterleiste,
+    /// damit nie zwei Leisten übereinanderliegen.
     func bottomBar<Bar: View>(@ViewBuilder _ bar: () -> Bar) -> some View {
         let content = bar()
         return safeAreaInset(edge: .bottom, spacing: 0) {
@@ -152,8 +156,50 @@ extension View {
                 .padding(.top, 12)
                 .padding(.bottom, 8)
                 .frame(maxWidth: .infinity)
-                .background(.bar)
+                .background { EdgeFade(edge: .bottom) }
         }
+        .toolbar(.hidden, for: .tabBar)
+    }
+
+    /// Reiter ohne Navigationsleiste: Der Titel steht im Inhalt, die Statusleiste bleibt beim Scrollen lesbar.
+    func rootPage(_ title: LocalizedStringKey) -> some View {
+        page()
+            .navigationTitle(title)
+            .toolbar(.hidden, for: .navigationBar)
+            .overlay(alignment: .top) { EdgeFade(edge: .top).frame(height: 0) }
+    }
+}
+
+/// Seitenfarbe mit weichem Übergang: Der Inhalt läuft am Rand aus, statt an einer Kante zu enden.
+struct EdgeFade: View {
+    let edge: VerticalEdge
+    private static let length: CGFloat = 22
+
+    var body: some View {
+        let colors = [Palette.background, Palette.background.opacity(0)]
+        VStack(spacing: 0) {
+            if edge == .top { Palette.background }
+            LinearGradient(colors: edge == .top ? colors : colors.reversed(), startPoint: .top, endPoint: .bottom)
+                .frame(height: Self.length)
+                .allowsHitTesting(false)
+            if edge == .bottom { Palette.background }
+        }
+        .padding(edge == .top ? .bottom : .top, -Self.length)
+        .ignoresSafeArea(edges: edge == .top ? .top : .bottom)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Kopf eines Reiters. Scrollt mit und steht auf allen Reitern auf gleicher Höhe.
+struct TabTitle: View {
+    let title: LocalizedStringKey
+
+    init(_ title: LocalizedStringKey) { self.title = title }
+
+    var body: some View {
+        Text(title).font(.screenTitle).foregroundStyle(Palette.ink)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -219,7 +265,8 @@ struct FlowLayout: Layout {
         for index in subviews.indices {
             var size = subviews[index].sizeThatFits(.unspecified)
             size.width = min(size.width, width)
-            if x > 0, x + size.width > width {
+            // Halber Punkt Spielraum: Beim Anordnen ist die Breite gerundet, sonst bricht die längste Zeile doch noch um.
+            if x > 0, x + size.width > width + 0.5 {
                 let last = rows[rows.count - 1]
                 rows.append(Row(y: last.y + last.height + spacing))
                 x = 0

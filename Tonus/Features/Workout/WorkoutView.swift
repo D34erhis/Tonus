@@ -218,6 +218,29 @@ private struct ExercisePage: View {
     private var state: ExerciseState? { app.coach.exercises[exercise.id] }
 
     var body: some View {
+        ScrollViewReader { proxy in
+            page.onChange(of: workout.openSet?.id) { _, id in reveal(id, proxy) }
+        }
+        .bottomBar { panel }
+        .sheet(isPresented: $showsDetail) { ExerciseDetailSheet(exercise: exercise) }
+        .sheet(isPresented: $showsSwap) {
+            ExercisePicker(title: "Übung tauschen", alternativesFor: exercise) { workout.swap(to: $0) }
+        }
+        .sheet(isPresented: $showsNote) { NoteSheet(text: logged.note ?? "") { workout.setNote($0) } }
+    }
+
+    /// Hält den nächsten Satz über der Eingabeleiste sichtbar, sobald sie ihre neue Höhe hat.
+    private func reveal(_ id: UUID?, _ proxy: ScrollViewProxy) {
+        guard let id else { return }
+        Task {
+            try? await Task.sleep(for: .milliseconds(80))
+            withAnimation(.snappy) { proxy.scrollTo(SetMarker(id: id)) }
+        }
+    }
+
+    private struct SetMarker: Hashable { let id: UUID }
+
+    private var page: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 ExerciseFigureView(exercise: exercise, isPlaying: editing == nil)
@@ -239,12 +262,6 @@ private struct ExercisePage: View {
             .padding(.bottom, 24)
         }
         .scrollDismissesKeyboard(.interactively)
-        .bottomBar { panel }
-        .sheet(isPresented: $showsDetail) { ExerciseDetailSheet(exercise: exercise) }
-        .sheet(isPresented: $showsSwap) {
-            ExercisePicker(title: "Übung tauschen", alternativesFor: exercise) { workout.swap(to: $0) }
-        }
-        .sheet(isPresented: $showsNote) { NoteSheet(text: logged.note ?? "") { workout.setNote($0) } }
     }
 
     private var header: some View {
@@ -280,6 +297,8 @@ private struct ExercisePage: View {
         VStack(spacing: 0) {
             ForEach(Array(logged.sets.enumerated()), id: \.element.id) { i, set in
                 SetRow(number: number(of: i), set: set, exercise: exercise, isCurrent: set.id == (editing ?? workout.openSet?.id))
+                    // Etwas höher als die Zeile, damit sie nicht im weichen Rand der Leiste landet.
+                    .background(alignment: .top) { Color.clear.frame(height: 82).id(SetMarker(id: set.id)) }
                     .contentShape(.rect)
                     .onTapGesture { if set.isDone { editing = editing == set.id ? nil : set.id } }
                     .contextMenu {

@@ -23,7 +23,10 @@ struct NutritionView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.block) {
-                    dayBar
+                    VStack(spacing: 16) {
+                        TabTitle("Ernährung")
+                        dayBar
+                    }
                     overview
                     WaterRow()
                     ForEach(app.settings.visibleMeals) { meal in mealBlock(meal) }
@@ -33,8 +36,7 @@ struct NutritionView: View {
                 .padding(.top, 12)
                 .padding(.bottom, 32)
             }
-            .page()
-            .navigationTitle("Ernährung")
+            .rootPage("Ernährung")
             .navigationDestination(for: Route.self) { RouteView(route: $0) }
             .sheet(item: $target) { AddFoodSheet(target: $0) }
             .sheet(item: $editing) { entry in EntryEditor(entry: entry) }
@@ -189,7 +191,7 @@ private struct WaterRow: View {
                 Image(systemName: "drop").font(.body).frame(width: 24).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
                     Text("\(Fmt.number(drinks / 1000, digits: 2)) l getrunken").font(.blockTitle).contentTransition(.numericText())
-                    Text("Orientierung für dein Alter: etwa \(Fmt.number(guide / 1000)) l").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                    Text("Richtwert: etwa \(Fmt.number(guide / 1000)) l am Tag").font(.footnote).foregroundStyle(Palette.inkSecondary)
                 }
                 Spacer()
                 if !app.nutrition.water.isEmpty {

@@ -62,7 +62,7 @@ struct WorkoutSummaryView: View {
     }
 
     private var effortBlock: some View {
-        Block("Wie anstrengend war es?", accessory: { Text(ratedEffort ? effortText : "Freiwillig") }) {
+        Block("Anstrengung", accessory: { Text(ratedEffort ? effortText : "Freiwillig") }) {
             VStack(spacing: 4) {
                 Slider(value: $effort, in: 1 ... 10, step: 1) { editing in if editing { ratedEffort = true } }
                     .tint(Palette.red)

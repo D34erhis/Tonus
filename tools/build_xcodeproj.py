@@ -73,7 +73,6 @@ APP = PLATFORM | {
     "INFOPLIST_KEY_LSApplicationCategoryType": '"public.app-category.healthcare-fitness"',
     "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
     "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
-    "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
     "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait",
     "LD_RUNPATH_SEARCH_PATHS": '"$(inherited) @executable_path/Frameworks"',
     "PRODUCT_BUNDLE_IDENTIFIER": "de.tonus.app",

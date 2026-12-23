@@ -62,7 +62,7 @@ struct BarcodeScanView: View {
                 TextField("Barcode eintippen", text: $typed).keyboardType(.numberPad).focused($typing)
                     .padding(.horizontal, 16).frame(height: 54).background(Palette.control, in: .rect(cornerRadius: 16, style: .continuous))
                     .accessibilityIdentifier("barcode.field")
-                Button("Suchen") { typing = false; Task { await look(typed) } }.buttonStyle(.secondaryCompact).disabled(typed.count < 8).accessibilityIdentifier("barcode.search")
+                Button("Suchen") { typing = false; Task { await look(typed) } }.buttonStyle(.besidePrimary()).disabled(typed.count < 8).accessibilityIdentifier("barcode.search")
             }
         case .looking:
             HStack(spacing: 12) { ProgressView(); Text("Suche das Produkt …") }.frame(minHeight: 54)

@@ -262,6 +262,24 @@ public struct GeometryProxy { public let size: CGSize }
     override func size(_ p: _Proposal) -> CGSize { CGSize(width: p.w ?? 10, height: p.h ?? 10) }
     override func draw(_ r: CGRect, _ o: _SVG) { let s = _Stack(axis: 2, spacing: 0, alignment: .topLeading, make(r.size)); let z = s.size(_Proposal(w: r.width, h: r.height)); s.draw(CGRect(origin: r.origin, size: z), o) }
 }
+public struct LinearGradient: _Primitive {
+    let colors: [Color], start: UnitPoint, end: UnitPoint
+    public init(colors: [Color], startPoint: UnitPoint, endPoint: UnitPoint) { self.colors = colors; start = startPoint; end = endPoint }
+    public func _nodes(_ e: _Env) -> [_Node] { [_GradientNode(self, e)] }
+}
+@MainActor private final class _GradientNode: _Node {
+    let gradient: LinearGradient, env: _Env
+    init(_ gradient: LinearGradient, _ env: _Env) { self.gradient = gradient; self.env = env }
+    override func size(_ p: _Proposal) -> CGSize { CGSize(width: p.w ?? 10, height: p.h ?? 10) }
+    override func draw(_ r: CGRect, _ o: _SVG) {
+        let g = gradient, id = "g\(o.defs.count)"
+        let stops = g.colors.enumerated().map { i, c in let (hex, alpha) = c.hex(env); return "<stop offset=\"\(_f(CGFloat(i) / CGFloat(max(1, g.colors.count - 1))))\" stop-color=\"\(hex)\" stop-opacity=\"\(_f(alpha))\"/>" }.joined()
+        o.defs.append("<linearGradient id=\"\(id)\" x1=\"\(_f(g.start.x))\" y1=\"\(_f(g.start.y))\" x2=\"\(_f(g.end.x))\" y2=\"\(_f(g.end.y))\">\(stops)</linearGradient>")
+        o.add("<path d=\"\(Path(r).svg)\" fill=\"url(#\(id))\"/>")
+    }
+}
+@MainActor public struct ScrollViewProxy { public func scrollTo<ID: Hashable>(_ id: ID, anchor: UnitPoint? = nil) {} }
+public struct ScrollViewReader<Content: View>: _Primitive { let content: (ScrollViewProxy) -> Content; public init(@ViewBuilder content: @escaping (ScrollViewProxy) -> Content) { self.content = content }; public func _nodes(_ e: _Env) -> [_Node] { content(ScrollViewProxy())._nodes(e) } }
 public struct GeometryReader<Content: View>: _Primitive { let content: (GeometryProxy) -> Content; public init(@ViewBuilder content: @escaping (GeometryProxy) -> Content) { self.content = content }; public func _nodes(_ e: _Env) -> [_Node] { [_Lazy { s in _Runtime.scoped(e) { content(GeometryProxy(size: s))._nodes(e) } }] } }
 
 public struct ProposedViewSize: Equatable, Sendable { public var width: CGFloat?, height: CGFloat?; public init(width: CGFloat?, height: CGFloat?) { self.width = width; self.height = height }; public init(_ size: CGSize) { width = size.width; height = size.height }; public static let unspecified = ProposedViewSize(width: nil, height: nil) }

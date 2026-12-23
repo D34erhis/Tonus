@@ -14,5 +14,10 @@
 	<string>Tonus kann Schritte und Strecke direkt vom Bewegungssensor lesen, falls Apple Health nicht verfügbar ist.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>Startfarbe</string>
+	</dict>
 </dict>
 </plist>

@@ -123,7 +123,6 @@ extension View {
                 let s = bar.size(_Proposal(w: r.width, h: nil))
                 let h = s.height, isBottom = edge == .bottom, home: CGFloat = isBottom && r.maxY > 0 && e.values.scenePhase == .active && h > 0 && !e.path.contains("TabView") ? 34 : 0
                 k.draw(CGRect(x: r.minX, y: isBottom ? r.minY : r.minY + h, width: r.width, height: r.height - h - home), o)
-                if home > 0 { o.add("<rect x=\"\(_f(r.minX))\" y=\"\(_f(r.maxY - home))\" width=\"\(_f(r.width))\" height=\"\(home)\" \(Material()._paint("fill", e))/>") }
                 bar.draw(CGRect(x: r.minX + (r.width - s.width) / 2, y: isBottom ? r.maxY - h - home : r.minY, width: s.width, height: h), o)
             })]
         }
@@ -167,6 +166,7 @@ extension View {
     public func deleteDisabled(_ isDisabled: Bool) -> some View { _same }
     public func scrollContentBackground(_ visibility: Visibility) -> some View { _same }
     public func scrollDismissesKeyboard(_ mode: ScrollDismissesKeyboardMode) -> some View { _same }
+    public func searchable(text: Binding<String>, isPresented: Binding<Bool>, placement: SearchFieldPlacement = .automatic, prompt: LocalizedStringKey) -> some View { searchable(text: text, placement: placement, prompt: prompt) }
     public func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: LocalizedStringKey) -> some View { _trait { _ in var t = _Traits(); t.search = text.wrappedValue.isEmpty ? prompt.text : text.wrappedValue; return t } }
     // Navigation
     public func navigationTitle(_ titleKey: LocalizedStringKey) -> some View { _trait { _ in var t = _Traits(); t.title = titleKey.text; return t } }

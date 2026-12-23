@@ -1,7 +1,7 @@
 name: iOS-Build
 
 # 1. Tests des Kerns und der App-Schicht auf Linux (schnell, ohne Mac).
-# 2. App bauen, Unit- und Oberflächentests im iPhone-15-Simulator, Screenshots hell und dunkel.
+# 2. App bauen, Unit- und Oberflächentests im iPhone-15-Simulator, Bilder aller Bildschirme.
 # 3. IPA für das iPhone. Sie ist nicht mit einem Zertifikat signiert; das übernimmt Sideloadly
 #    oder AltStore mit deiner eigenen, kostenlosen Apple-ID.
 # In öffentlichen Repos sind alle Läufer kostenlos. In privaten zählt ein Mac-Lauf ein Vielfaches,
@@ -125,43 +125,7 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
 
-      # Zuerst die Bilder: Sie zeigen auch dann den Stand, wenn später ein Test scheitert.
-      - name: Screenshots aufnehmen
-        run: |
-          UDID="${{ steps.simulator.outputs.udid }}"
-          ID=de.tonus.app
-          xcrun simctl install "$UDID" build/DerivedData/Build/Products/Debug-iphonesimulator/Tonus.app
-          mkdir -p screenshots
-
-          # Läuft die App nach dem Start noch? (Absturz = Fehler)
-          check_running() {
-            xcrun simctl spawn "$UDID" launchctl list | grep -q "$ID" || { echo "Tonus ist abgestürzt ($1)."; exit 1; }
-          }
-
-          xcrun simctl ui "$UDID" appearance light
-          sleep 8
-          xcrun simctl launch "$UDID" "$ID" -uitest
-          sleep 15
-          xcrun simctl io "$UDID" screenshot screenshots/1-einfuehrung.png
-          check_running "Einführung"
-
-          for MODE in light dark; do
-            xcrun simctl ui "$UDID" appearance $MODE
-            sleep 3
-            for TAB in today training nutrition progress; do
-              xcrun simctl terminate "$UDID" "$ID" || true
-              xcrun simctl launch "$UDID" "$ID" -uitest -uitest-data -uitest-tab "$TAB"
-              sleep 12
-              xcrun simctl io "$UDID" screenshot "screenshots/2-$TAB-$MODE.png"
-              check_running "$TAB $MODE"
-            done
-          done
-
-          xcrun simctl terminate "$UDID" "$ID" || true
-          xcrun simctl ui "$UDID" appearance light
-          sleep 4
-          xcrun simctl io "$UDID" screenshot screenshots/3-homescreen.png
-
+      # Dazu gehören eine Bildertour durch alle Bildschirme und Screenshots aus den Oberflächentests.
       - name: Unit- und Oberflächentests
         run: |
           set +e

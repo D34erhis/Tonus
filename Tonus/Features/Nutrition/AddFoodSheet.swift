@@ -48,6 +48,8 @@ struct FoodBrowser: View {
     var template: ((MealTemplate) -> Void)?
 
     @State private var text = ""
+    /// Suchfeld ist aktiv. Solange das so ist, blendet iOS die Leiste mit „Fertig“ aus.
+    @State private var searchIsOpen = false
     @State private var result = FoodSearchResult()
     @State private var online: [FoodItem] = []
     @State private var onlineState = OnlineState.idle
@@ -69,7 +71,7 @@ struct FoodBrowser: View {
                 .padding(.bottom, 40)
             }
             .page()
-            .searchable(text: $text, placement: .navigationBarDrawer(displayMode: .always), prompt: "Lebensmittel, Marke oder Barcode")
+            .searchable(text: $text, isPresented: $searchIsOpen, placement: .navigationBarDrawer(displayMode: .always), prompt: "Lebensmittel, Marke oder Barcode")
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -80,6 +82,7 @@ struct FoodBrowser: View {
                     pick(new)
                     path = NavigationPath()
                     text = ""
+                    searchIsOpen = false
                 }
             }
         }

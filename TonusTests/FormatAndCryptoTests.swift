@@ -32,8 +32,8 @@ final class PhotoLabelTests: XCTestCase {
         let known = Set(try VNClassifyImageRequest().supportedIdentifiers())
         let mapped = try PhotoFoodMapper.bundled().labels
         let missing = mapped.subtracting(known).sorted()
-        print("INFO Vision kennt \(known.count) Begriffe, \(mapped.count - missing.count) von \(mapped.count) zugeordneten sind dabei. Unbekannt: \(missing.joined(separator: ", "))")
-        XCTAssertGreaterThan(Double(mapped.count - missing.count), Double(mapped.count) * 0.6)
+        print("INFO Vision kennt \(known.count) Begriffe, davon nicht zugeordnet: \(known.subtracting(mapped).sorted().joined(separator: ","))")
+        XCTAssertEqual(missing, [], "Diese Begriffe kennt die Bilderkennung nicht")
     }
 }
 

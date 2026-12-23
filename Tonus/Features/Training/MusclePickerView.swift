@@ -216,16 +216,21 @@ struct MusclePickerView: View {
 
     init(selection: Set<Muscle> = []) { _selection = State(initialValue: selection) }
 
+    /// Platz für Schnellauswahl, Umschalter und Erklärung unter der Karte.
+    private static let controls: CGFloat = 200
+
     var body: some View {
-        ScrollView {
-            VStack(spacing: 18) {
-                MuscleSelector(selection: $selection)
-                if !selection.isEmpty {
-                    Text(Muscle.allCases.filter(selection.contains).summary).font(.subheadline).foregroundStyle(Palette.inkSecondary).multilineTextAlignment(.center)
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 18) {
+                    MuscleSelector(selection: $selection, height: max(300, proxy.size.height - Self.controls))
+                    if !selection.isEmpty {
+                        Text(Muscle.allCases.filter(selection.contains).summary).font(.subheadline).foregroundStyle(Palette.inkSecondary).multilineTextAlignment(.center)
+                    }
                 }
+                .padding(.horizontal, Space.page)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, Space.page)
-            .padding(.bottom, 24)
         }
         .page()
         .navigationTitle("Muskeln auswählen")
@@ -234,10 +239,14 @@ struct MusclePickerView: View {
             if !selection.isEmpty { ToolbarItem(placement: .topBarTrailing) { Button("Leeren") { withAnimation(.snappy) { selection = [] } } } }
         }
         .bottomBar {
-            NavigationLink(selection.isEmpty ? "Ganzkörper für heute" : "Einheit für heute", value: Route.proposal(SessionRequest(muscles: selection)))
-                .buttonStyle(.primary)
-                .accessibilityIdentifier("muscles.session")
-            Button(selection.isEmpty ? "Wochenplan erstellen" : "Wochenplan daraus erstellen") { showsPlan = true }.buttonStyle(.secondary)
+            HStack(spacing: 10) {
+                Button("Wochenplan") { showsPlan = true }
+                    .buttonStyle(.besidePrimary())
+                    .accessibilityHint(selection.isEmpty ? "Erstellt einen Plan für die ganze Woche" : "Erstellt aus der Auswahl einen Plan für die ganze Woche")
+                NavigationLink(selection.isEmpty ? "Ganzkörper für heute" : "Einheit für heute", value: Route.proposal(SessionRequest(muscles: selection)))
+                    .buttonStyle(.primary)
+                    .accessibilityIdentifier("muscles.session")
+            }
         }
         .sheet(isPresented: $showsPlan) { PlanBuilderView(muscles: selection) }
     }

@@ -25,6 +25,7 @@ struct ProgressOverview: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.block) {
+                    TabTitle("Fortschritt")
                     if app.workouts.isEmpty {
                         EmptyHint(title: "Hier entsteht dein Verlauf", text: "Nach den ersten Trainings siehst du Regelmäßigkeit, Bestleistungen und wie sich jede Übung entwickelt.", actionTitle: "Zum Training") { app.tab = .training }
                             .panel()
@@ -41,8 +42,7 @@ struct ProgressOverview: View {
                 .padding(.top, 12)
                 .padding(.bottom, 32)
             }
-            .page()
-            .navigationTitle("Fortschritt")
+            .rootPage("Fortschritt")
             .navigationDestination(for: Route.self) { RouteView(route: $0) }
         }
     }
@@ -272,7 +272,8 @@ struct ConsistencyGrid: View {
                         let rect = CGRect(x: CGFloat(week) * step, y: CGFloat(weekday) * (cell + gap), width: cell, height: cell)
                         let path = Path(roundedRect: rect, cornerRadius: cell * 0.28)
                         if let count = sets[day] { context.fill(path, with: .color(Palette.red.opacity(0.4 + 0.6 * Double(count) / most))) } else { context.fill(path, with: .color(Palette.control)) }
-                        if day == today { context.stroke(Path(roundedRect: rect.insetBy(dx: -1, dy: -1), cornerRadius: cell * 0.3), with: .color(Palette.ink), lineWidth: 1.5) }
+                        // Innen gezeichnet, denn die letzte Spalte endet genau am Rand.
+                        if day == today { context.stroke(Path(roundedRect: rect.insetBy(dx: 0.75, dy: 0.75), cornerRadius: cell * 0.25), with: .color(Palette.ink), lineWidth: 1.5) }
                     }
                 }
             }

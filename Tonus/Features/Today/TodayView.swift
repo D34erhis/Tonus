@@ -32,8 +32,7 @@ struct TodayView: View {
                 .padding(.horizontal, Space.page)
                 .padding(.bottom, 32)
             }
-            .page()
-            .toolbar(.hidden, for: .navigationBar)
+            .rootPage("Heute")
             .navigationDestination(for: Route.self) { RouteView(route: $0) }
             .refreshable { await app.refreshAll() }
             .sheet(isPresented: $showsSettings) { SettingsView() }
