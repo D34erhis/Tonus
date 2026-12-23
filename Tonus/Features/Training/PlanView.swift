@@ -86,6 +86,7 @@ struct PlanView: View {
 }
 
 struct SessionRow: View {
+    @Environment(AppModel.self) private var app
     let session: PlannedSession
     var isNext = false
 
@@ -95,7 +96,7 @@ struct SessionRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 if isNext { Text("Als Nächstes").font(.system(.footnote, weight: .semibold)).foregroundStyle(Palette.red) }
                 Text(session.name).font(.system(.body, weight: .semibold)).foregroundStyle(Palette.ink)
-                Text(session.focus.isEmpty ? String(localized: "Ausdauer und Beweglichkeit") : session.focus.summary).font(.footnote).foregroundStyle(Palette.inkSecondary).lineLimit(2).multilineTextAlignment(.leading)
+                Text(session.exercises.compactMap { app.library[$0.exerciseID]?.shortName }.joined(separator: ", ")).font(.footnote).foregroundStyle(Palette.inkSecondary).lineLimit(2).multilineTextAlignment(.leading)
                 Text("\(session.minutes) Min., \(session.exercises.count) Übungen").font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
             Spacer(minLength: 0)

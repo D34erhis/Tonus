@@ -211,6 +211,9 @@ public struct Exercise: Codable, Identifiable, Hashable, Sendable {
         return first.map(\.title).joined(separator: ", ")
     }
 
+    /// Name ohne den Zusatz in Klammern, etwa „Bankdrücken“ statt „Bankdrücken (Langhantel)“.
+    public var shortName: String { name.prefix { $0 != "(" }.trimmingCharacters(in: .whitespaces) }
+
     public var allEquipment: Set<Equipment> { Set(equipment.flatMap { $0 }) }
 
     /// Mit Gewichten geladen (für Gewichtsvorschläge).

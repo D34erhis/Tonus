@@ -275,9 +275,9 @@ public struct _Env {
 }
 
 @MainActor final class _IconNode: _Node {
-    let name: String, env: _Env
-    var side: CGFloat { (env.font.points * 1.22 * env.imageScale).rounded() }
-    init(_ name: String, _ env: _Env) { self.name = name; self.env = env }
+    let name: String, env: _Env, fixed: CGFloat?
+    var side: CGFloat { fixed ?? (env.font.points * 1.22 * env.imageScale).rounded() }
+    init(_ name: String, _ env: _Env, fixed: CGFloat? = nil) { self.name = name; self.env = env; self.fixed = fixed }
     override func size(_ p: _Proposal) -> CGSize { CGSize(width: side, height: side) }
     override func baseline(_ size: CGSize) -> CGFloat { side * 0.82 }
     override func draw(_ r: CGRect, _ o: _SVG) {
@@ -286,7 +286,7 @@ public struct _Env {
         let body = _Runtime.icons[name] ?? _Runtime.icons[key] ?? "<circle cx=\"12\" cy=\"12\" r=\"9\"/>"
         let s = min(r.width, r.height) / 24
         let filled = name.hasSuffix(".fill")
-        let weight = (env.font.weight.value ?? 400) >= 600 || env.weight != nil ? 2.6 : 1.9
+        let weight = fixed != nil ? 1.75 : (env.font.weight.value ?? 400) >= 600 || env.weight != nil ? 2.6 : 1.9
         o.add("<g transform=\"translate(\(_f(r.midX - 12 * s)) \(_f(r.midY - 12 * s))) scale(\(_f(s)))\" \(filled ? style._paint("fill", env) : "fill=\"none\"") \(style._paint("stroke", env)) stroke-width=\"\(weight)\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\(body)</g>")
     }
 }

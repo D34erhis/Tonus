@@ -223,9 +223,9 @@ struct ActivityCard: View {
 
     private var sensor: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(HealthText.unavailable).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
+            Text(StepSensor.isAvailable ? "Apple Health ist in dieser Installation nicht freigeschaltet. Schritte und Strecke kann Tonus stattdessen vom Bewegungssensor des iPhones lesen." : "Apple Health ist in dieser Installation nicht freigeschaltet.")
+                .foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
             if StepSensor.isAvailable {
-                Text("Schritte und Strecke kann Tonus auch direkt vom Bewegungssensor des iPhones lesen.").foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
                 Button("Bewegungssensor verwenden") { run { await app.connectSensor() } }.buttonStyle(.secondaryCompact).disabled(isConnecting)
             }
         }

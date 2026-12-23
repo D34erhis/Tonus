@@ -184,7 +184,7 @@ struct ExercisePicker: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Toggle("Nur meine Ausrüstung", systemImage: "dumbbell", isOn: Binding(get: { filter.availableWith != nil }, set: { filter.availableWith = $0 ? app.profile.equipment : nil }))
+                    Toggle("Nur meine Ausrüstung", systemImage: "dumbbell", isOn: Binding(get: { filter.availableWith != nil }, set: { filter.availableWith = $0 ? app.profile.equipment : nil })).toggleStyle(.button)
                 }
             }
         }

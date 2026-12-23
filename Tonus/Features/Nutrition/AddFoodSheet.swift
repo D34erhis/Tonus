@@ -225,7 +225,7 @@ struct FoodRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            Image(systemName: food.category.symbol).frame(width: 26).foregroundStyle(Palette.inkSecondary).accessibilityHidden(true)
+            food.category.icon.frame(width: 26).foregroundStyle(Palette.inkSecondary).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(food.name).foregroundStyle(Palette.ink).multilineTextAlignment(.leading).lineLimit(2)
                 if let line = [food.brand, food.ref.isProduct ? food.detail : nil].compactMap({ $0 }).nonEmpty { Text(line.joined(separator: ", ")).font(.footnote).foregroundStyle(Palette.inkSecondary).lineLimit(1) }

@@ -43,6 +43,8 @@ enum DebugSeed {
         app.save(plan)
         workouts(app, plan)
         if let catalog { diary(app, catalog) }
+        app.updateLocal { $0.healthConnected = true }
+        app.health.useSample(activity(until: app.today))
         app.reload()
     }
 
@@ -56,8 +58,7 @@ enum DebugSeed {
             let start = Calendar.tonus.date(bySettingHour: 17, minute: 20, second: 0, of: day.date()) ?? day.date()
             let exercises = session.exercises.compactMap { planned -> LoggedExercise? in
                 guard let exercise = app.library[planned.exerciseID] else { return nil }
-                let base: Double = exercise.type == .compound ? 46 : 14
-                let weight = (base * progress).rounded(toStep: app.advisor.step(for: exercise))
+                let weight = (baseWeight(exercise) * progress).rounded(toStep: app.advisor.step(for: exercise))
                 let sets = (0 ..< planned.sets).map { i in
                     LoggedSet(weight: exercise.isLoaded ? weight : nil, reps: exercise.tracking.usesReps ? planned.high - (random.unit() < 0.35 ? i : 0) : nil,
                               seconds: exercise.tracking.usesTime ? planned.low * (exercise.tracking == .minutes ? 60 : 1) : nil, reserve: 2, completedAt: start.addingTimeInterval(Double(i) * 180))
@@ -68,6 +69,25 @@ enum DebugSeed {
             number += 1
         }
         app.attempt { try app.store.save(logs) }
+    }
+
+    /// Glaubwürdige Ausgangsgewichte für die simulierten Trainings.
+    private static func baseWeight(_ exercise: Exercise) -> Double {
+        let isLeg = [.squat, .lunge, .hinge, .hipext, .calf].contains(exercise.pattern)
+        let isBig = exercise.type == .compound
+        func uses(_ item: Equipment) -> Bool { exercise.equipment.contains { $0.contains(item) } }
+        if uses(.barbell) { return isLeg ? 70 : isBig ? 50 : 25 }
+        if uses(.dumbbell) { return isBig ? (isLeg ? 20 : 18) : 8 }
+        if uses(.cable) { return isBig ? 45 : 17.5 }
+        return isBig ? (isLeg ? 90 : 45) : 30
+    }
+
+    private static func activity(until today: DayKey) -> [ActivityDay] {
+        var random = SeededRandom(seed: 11)
+        return DayKey.range(from: today.adding(days: -13), to: today).map { day in
+            let steps = 6200 + (random.unit() * 5200).rounded()
+            return ActivityDay(day: day, steps: steps, walking: steps * 0.74, running: nil, exerciseMinutes: (22 + random.unit() * 40).rounded(), activeEnergy: nil, sleepHours: 6.8 + random.unit() * 1.5, restingHeartRate: (57 + random.unit() * 5).rounded())
+        }
     }
 
     private static func diary(_ app: AppModel, _ catalog: FoodCatalog) {

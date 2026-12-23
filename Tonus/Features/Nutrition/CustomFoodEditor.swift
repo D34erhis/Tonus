@@ -49,7 +49,7 @@ struct CustomFoodForm: View {
                 TextField("Name", text: $food.name).accessibilityIdentifier("custom.name")
                 TextField("Marke (freiwillig)", text: Binding(get: { food.brand ?? "" }, set: { food.brand = $0.isEmpty ? nil : $0 }))
                 Picker("Kategorie", selection: $food.category) { ForEach(FoodCategory.allCases) { Text($0.title).tag($0) } }
-                Toggle("Flüssig (Angaben in ml)", isOn: $food.isLiquid)
+                Toggle("Flüssig (Angaben in ml)", isOn: $food.isLiquid).tint(Palette.green)
                 if let barcode = food.barcode { LabeledContent("Barcode", value: barcode) }
             }
             .listRowBackground(Palette.surface)

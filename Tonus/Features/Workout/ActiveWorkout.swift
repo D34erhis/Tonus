@@ -357,6 +357,25 @@ enum SetText {
         return parts.joined(separator: " ")
     }
 
+    /// Mehrere Sätze kurz gefasst: „60 kg × 10, 10, 8; 55 kg × 12“, „12, 10 Wdh.“
+    static func list(_ sets: [LoggedSet], exercise: Exercise) -> String {
+        guard exercise.tracking.usesReps else { return sets.map { target($0, exercise: exercise) }.joined(separator: ", ") }
+        var groups: [(load: Double?, reps: [Int])] = []
+        for set in sets {
+            let load = set.weight.flatMap { $0 > 0 ? $0 : nil }
+            if let last = groups.indices.last, groups[last].load == load { groups[last].reps.append(set.reps ?? 0) } else { groups.append((load, [set.reps ?? 0])) }
+        }
+        return groups.map { group in
+            let reps = group.reps.map(String.init).joined(separator: ", ")
+            guard let load = group.load else { return String(localized: "\(reps) Wdh.") }
+            return switch exercise.tracking {
+            case .weightReps: Fmt.kg(load) + " × " + reps
+            case .assistedReps: String(localized: "\(reps) Wdh. mit \(Fmt.kg(load)) Hilfe")
+            default: String(localized: "\(reps) Wdh. + \(Fmt.kg(load))")
+            }
+        }.joined(separator: "; ")
+    }
+
     /// Ziel einer geplanten Übung: „3 × 8–10“, „3 × 30–45 s“, „20 Min.“
     static func plan(_ planned: PlannedExercise, exercise: Exercise?) -> String {
         guard let exercise else { return "\(planned.sets) × \(planned.targetText)" }

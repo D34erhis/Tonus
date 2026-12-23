@@ -43,6 +43,7 @@ open class CALayer: NSObject {}
 @MainActor public class UIScreen: NSObject {
     public static let main = UIScreen()
     public var scale: CGFloat { 3 }
+    public var bounds: CGRect { CGRect(x: 0, y: 0, width: 393, height: 852) }
 }
 @MainActor public class UIApplication: UIResponder {
     public static let shared = UIApplication()

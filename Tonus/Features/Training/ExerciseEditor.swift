@@ -58,7 +58,7 @@ struct ExerciseEditor: View {
                         Text("Gewicht und Zeit").tag(TrackingMode.weightDuration)
                         Text("Minuten").tag(TrackingMode.minutes)
                     }
-                    Toggle("Jede Seite einzeln", isOn: $isUnilateral).tint(Palette.ink)
+                    Toggle("Jede Seite einzeln", isOn: $isUnilateral).tint(Palette.green)
                 }
                 .listRowBackground(Palette.surface)
                 Section("Ausrüstung") { SelectionChips(items: Equipment.ownable, title: \.title, selection: $equipment) }

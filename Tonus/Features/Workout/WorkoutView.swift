@@ -53,7 +53,7 @@ struct WorkoutView: View {
         }
         ToolbarItem(placement: .principal) {
             Text(workout.log.startedAt, style: .timer)
-                .font(.figureSmall)
+                .font(.figureSmall.monospacedDigit())
                 .frame(minWidth: 90)
                 .accessibilityLabel("Trainingsdauer")
         }
@@ -233,7 +233,7 @@ private struct ExercisePage: View {
                 Label("Im Wechsel mit \(partner.name)", systemImage: "arrow.left.arrow.right").font(.subheadline).foregroundStyle(Palette.inkSecondary)
             }
             if let last = state?.lastSets, !last.isEmpty, let day = state?.lastDay {
-                Text("Zuletzt am \(DateText.short(day)): \(last.map { SetText.target($0, exercise: exercise) }.joined(separator: ", "))")
+                Text("Zuletzt am \(DateText.short(day)): \(SetText.list(last, exercise: exercise))")
                     .font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
             if let reason { AdviceLine(change: reason.change, text: reason.reason).padding(.top, 2) }

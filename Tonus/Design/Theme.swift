@@ -26,9 +26,9 @@ enum Palette {
     static let redSoft = dynamic(0xE99A90, 0x8E3F38)
 
     // Körperkarte und Figur
-    static let body = dynamic(0xDDE0DE, 0x1F2427)
-    static let bodyDetail = dynamic(0xCCD1CF, 0x2C3236)
-    static let muscle = dynamic(0xAAB1B1, 0x434A50)
+    static let body = dynamic(0xDDE0DE, 0x272D31)
+    static let bodyDetail = dynamic(0xCCD1CF, 0x353C41)
+    static let muscle = dynamic(0xAAB1B1, 0x555E64)
 
     static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
         Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
@@ -42,17 +42,19 @@ extension UIColor {
 }
 
 /// Schrift: die breite SF Pro wie die gegossenen Ziffern auf Hantelscheiben, für Titel und Zahlen.
+/// Laufende Zähler bekommen zusätzlich `.monospacedDigit()`, damit sie nicht wackeln.
 extension Font {
     static let screenTitle = Font.system(.largeTitle, weight: .heavy).width(.expanded)
     static let blockTitle = Font.system(.title3, weight: .bold).width(.expanded)
     static let heroTitle = Font.system(.title, weight: .heavy).width(.expanded)
-    static let figureLarge = Font.system(.largeTitle, weight: .heavy).width(.expanded).monospacedDigit()
-    static let figureMedium = Font.system(.title2, weight: .bold).width(.expanded).monospacedDigit()
-    static let figureSmall = Font.system(.headline, weight: .bold).width(.expanded).monospacedDigit()
+    static let figureLarge = Font.system(.largeTitle, weight: .heavy).width(.expanded)
+    static let figureMedium = Font.system(.title2, weight: .bold).width(.expanded)
+    static let figureSmall = Font.system(.headline, weight: .bold).width(.expanded)
 }
 
 enum Space {
-    static let page: CGFloat = 20
+    /// Seitenrand wie bei der Systemleiste, damit große Titel, Suchfeld und Inhalt bündig stehen.
+    @MainActor static let page: CGFloat = UIScreen.main.bounds.width > 400 ? 20 : 16
     static let block: CGFloat = 36
     static let row: CGFloat = 14
 }
@@ -71,31 +73,6 @@ extension Muscle {
 }
 
 extension FoodCategory {
-    var symbol: String {
-        switch self {
-        case .obst: "leaf"
-        case .gemuese: "carrot"
-        case .kartoffeln: "oval.portrait"
-        case .brot: "birthday.cake"
-        case .getreide: "laurel.leading"
-        case .milch: "mug"
-        case .kaese: "triangle"
-        case .ei: "oval"
-        case .fleisch, .wurst: "fork.knife"
-        case .fisch: "fish"
-        case .huelsenfruechte: "circle.grid.2x1"
-        case .nuesse: "circle.hexagongrid"
-        case .fette: "drop"
-        case .suess: "birthday.cake"
-        case .snacks: "popcorn"
-        case .gerichte: "fork.knife"
-        case .suppen: "mug"
-        case .sossen: "drop.halffull"
-        case .getraenke: "waterbottle"
-        case .fruehstueck: "sun.horizon"
-        case .pflanzlich: "tree"
-        case .gewuerze: "sparkles"
-        case .sonstiges: "takeoutbag.and.cup.and.straw"
-        }
-    }
+    /// Eigene Zeichen, weil SF Symbols für Brot, Käse oder Milch nichts Passendes hat.
+    var icon: Image { Image("essen.\(rawValue)") }
 }

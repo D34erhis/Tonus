@@ -107,16 +107,17 @@ public struct Font: Hashable, Sendable {
 }
 
 public struct Image: _Primitive, Equatable {
-    enum Kind: Equatable { case symbol(String), picture }
+    enum Kind: Equatable { case symbol(String), asset(String), picture }
     let kind: Kind; var isResizable = false
     public init(systemName: String) { kind = .symbol(systemName) }
     public init(uiImage: UIImage) { kind = .picture }
-    public init(_ name: String, bundle: Bundle? = nil) { kind = .picture }
+    public init(_ name: String, bundle: Bundle? = nil) { kind = .asset(name) }
     public enum Scale: Hashable, Sendable { case small, medium, large }
     public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Int = 0) -> Image { var i = self; i.isResizable = true; return i }
     public func _nodes(_ e: _Env) -> [_Node] {
         switch kind {
         case let .symbol(name): [_IconNode(name, e)]
+        case let .asset(name): [_IconNode(name, e, fixed: 24)]
         case .picture: [_ShapeNode(path: { Path($0) }, style: Color(red: 0.6, green: 0.62, blue: 0.6), line: nil, env: e)]
         }
     }

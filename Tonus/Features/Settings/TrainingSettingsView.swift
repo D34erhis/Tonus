@@ -14,16 +14,16 @@ struct TrainingSettingsView: View {
     var body: some View {
         SettingsPage(title: "Training") {
             Section {
-                Toggle("Pause automatisch starten", isOn: bind(\.autoRest))
+                Toggle("Pause automatisch starten", isOn: bind(\.autoRest)).tint(Palette.green)
                 Toggle("Ton am Ende der Pause", isOn: Binding(get: { app.settings.restSound }, set: { isOn in
                     app.updateSettings { $0.restSound = isOn }
                     if isOn { Task { _ = await NotificationService.requestPermission() } }
-                }))
-                Toggle("Bildschirm anlassen", isOn: bind(\.keepAwake))
-                Toggle("Vorher nach der Tagesform fragen", isOn: bind(\.asksReadiness))
+                })).tint(Palette.green)
+                Toggle("Bildschirm anlassen", isOn: bind(\.keepAwake)).tint(Palette.green)
+                Toggle("Vorher nach der Tagesform fragen", isOn: bind(\.asksReadiness)).tint(Palette.green)
             } header: { Text("Während des Trainings") }
             Section {
-                Toggle("Gegenspieler ergänzen", isOn: bind(\.balancesPlan))
+                Toggle("Gegenspieler ergänzen", isOn: bind(\.balancesPlan)).tint(Palette.green)
             } header: { Text("Planung") } footer: { Text("Wählst du nur Brust, kommt zum Beispiel eine Ruderübung dazu, damit die Belastung ausgewogen bleibt.") }
             Section {
                 ReminderRow(showsDenied: $showsDenied)
@@ -70,7 +70,7 @@ private struct ReminderRow: View {
             Task {
                 if await NotificationService.requestPermission() { app.updateSettings { $0.reminderMinute = 17 * 60 } } else { showsDenied = true }
             }
-        }))
+        })).tint(Palette.green)
         if let minute = app.settings.reminderMinute {
             DatePicker("Uhrzeit", selection: Binding(
                 get: { Calendar.tonus.date(bySettingHour: minute / 60, minute: minute % 60, second: 0, of: Date()) ?? Date() },

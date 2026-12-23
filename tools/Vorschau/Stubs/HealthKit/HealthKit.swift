@@ -35,7 +35,7 @@ public class HKDevice: NSObject, @unchecked Sendable { public class func local()
 public class HKWorkoutConfiguration: NSObject, @unchecked Sendable { public override init() {}; public var activityType: HKWorkoutActivityType = .running }
 public class HKHealthStore: NSObject, @unchecked Sendable {
     public override init() {}
-    public class func isHealthDataAvailable() -> Bool { false }
+    public class func isHealthDataAvailable() -> Bool { true }
     public func authorizationStatus(for type: HKObjectType) -> HKAuthorizationStatus { .notDetermined }
     public func requestAuthorization(toShare typesToShare: Set<HKSampleType>, read typesToRead: Set<HKObjectType>) async throws {}
 }

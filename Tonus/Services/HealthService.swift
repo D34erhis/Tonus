@@ -66,9 +66,19 @@ final class HealthService {
 
     func reset() { days = []; source = .none }
 
+    /// Nur in Entwicklungsversionen wahr: feste Beispielwerte für die Oberflächentests.
+    private var usesSample = false
+    #if DEBUG
+    func useSample(_ sample: [ActivityDay]) {
+        days = sample
+        source = .health
+        usesSample = true
+    }
+    #endif
+
     /// Lädt die letzten `count` Tage aus Apple Health.
     func refresh(days count: Int = 14) async {
-        guard isAvailable, !isLoading else { return }
+        guard isAvailable, !isLoading, !usesSample else { return }
         isLoading = true
         defer { isLoading = false }
         let end = DayKey.today(), start = end.adding(days: -(count - 1))
@@ -152,6 +162,7 @@ final class HealthService {
 
     /// Durchschnittlicher Puls in einem Zeitraum, z. B. während des Trainings (mit Apple Watch).
     func heartRate(from start: Date, to end: Date) async -> Double? {
+        guard isAvailable, !usesSample else { return nil }
         let descriptor = HKStatisticsQueryDescriptor(predicate: .quantitySample(type: HKQuantityType(.heartRate), predicate: HKQuery.predicateForSamples(withStart: start, end: end)), options: .discreteAverage)
         return try? await descriptor.result(for: store)?.averageQuantity()?.doubleValue(for: HKUnit.count().unitDivided(by: .minute()))
     }

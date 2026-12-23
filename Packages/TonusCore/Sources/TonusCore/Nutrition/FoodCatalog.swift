@@ -166,9 +166,11 @@ public final class FoodCatalog: @unchecked Sendable {
             hits.append((item, value * min(item.portions.first?.grams ?? 100, 250) / 100))
         }
         var groups: [FoodCategory: Int] = [:]
+        var names: Set<String> = []
         return hits.sorted { $0.1 > $1.1 }.filter { item, _ in
+            guard groups[item.category, default: 0] < 2, names.insert(item.shortName).inserted else { return false }
             groups[item.category, default: 0] += 1
-            return groups[item.category]! <= 2
+            return true
         }.prefix(limit).map(\.0)
     }
 }

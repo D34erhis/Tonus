@@ -78,9 +78,9 @@ private struct WorkoutBar: View {
                 }
                 Spacer()
                 if let rest = workout.rest, rest.end > Date() {
-                    Text(timerInterval: rest.start ... rest.end, countsDown: true).font(.figureSmall).foregroundStyle(Palette.blue).multilineTextAlignment(.trailing).frame(width: 64, alignment: .trailing)
+                    Text(timerInterval: rest.start ... rest.end, countsDown: true).font(.figureSmall.monospacedDigit()).foregroundStyle(Palette.blue).multilineTextAlignment(.trailing).frame(width: 64, alignment: .trailing)
                 } else {
-                    Text(workout.log.startedAt, style: .timer).font(.figureSmall).multilineTextAlignment(.trailing).frame(width: 84, alignment: .trailing)
+                    Text(workout.log.startedAt, style: .timer).font(.figureSmall.monospacedDigit()).multilineTextAlignment(.trailing).frame(width: 84, alignment: .trailing)
                 }
             }
             .foregroundStyle(Palette.ink)

@@ -16,6 +16,13 @@ func run() async throws {
     let metrics = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: arguments[2]))) as! [String: [String: Double]]
     _Runtime.metrics = metrics.mapValues { table in Dictionary(uniqueKeysWithValues: table.map { (Character($0.key), CGFloat($0.value)) }) }
     _Runtime.icons = try JSONDecoder().decode([String: String].self, from: Data(contentsOf: URL(fileURLWithPath: arguments[3])))
+    let assets = URL(fileURLWithPath: arguments[4]).deletingLastPathComponent().appendingPathComponent("Tonus/Resources/Assets.xcassets")
+    for folder in try FileManager.default.contentsOfDirectory(at: assets, includingPropertiesForKeys: nil) where folder.pathExtension == "imageset" {
+        guard let file = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).first(where: { $0.pathExtension == "svg" }) else { continue }
+        let text = try String(contentsOf: file, encoding: .utf8)
+        guard let start = text.firstIndex(of: ">"), let end = text.range(of: "</svg>") else { continue }
+        _Runtime.icons[folder.deletingPathExtension().lastPathComponent] = String(text[text.index(after: start) ..< end.lowerBound])
+    }
     UIFont.measure = { _Runtime.measure($0, .system(size: $1, weight: .heavy).width(.expanded)) }
     PreviewData.databases = URL(fileURLWithPath: arguments[4])
     try FileManager.default.createDirectory(at: target, withIntermediateDirectories: true)

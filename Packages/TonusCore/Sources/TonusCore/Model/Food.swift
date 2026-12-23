@@ -127,6 +127,9 @@ public struct FoodItem: Identifiable, Codable, Hashable, Sendable {
 
     public var unit: String { isLiquid ? "ml" : "g" }
 
+    /// Name ohne Zubereitung, etwa „Lachs“ statt „Lachs, gebraten“.
+    public var shortName: String { name.prefix { $0 != "," }.trimmingCharacters(in: .whitespaces) }
+
     public func nutrients(for amount: Double) -> NutrientProfile { per100.scaled(by: amount / 100) }
 
     /// Getränke zählen zur Trinkmenge (Suppen und Milch nicht).

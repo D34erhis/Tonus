@@ -89,7 +89,7 @@ struct SessionProposalView: View {
     private var controls: some View {
         VStack(alignment: .leading, spacing: 12) {
             MinutePicker(minutes: $minutes).onChange(of: minutes) { generate() }
-            Toggle("Leichter als sonst", isOn: $isLighter).tint(Palette.ink).onChange(of: isLighter) { generate() }
+            Toggle("Leichter als sonst", isOn: $isLighter).tint(Palette.green).onChange(of: isLighter) { generate() }
         }
     }
 

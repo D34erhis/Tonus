@@ -69,7 +69,7 @@ struct DataSettingsView: View {
                     }
                     if await AppLock.authenticate(String(localized: "Bestätigt die Änderung der App-Sperre.")) { app.updateLocal { $0.appLock = isOn } }
                 }
-            }))
+            })).tint(Palette.green)
         } footer: { Text("Verdeckt außerdem die Vorschau in der App-Übersicht.") }
     }
 
@@ -150,7 +150,7 @@ private struct BackupSheet: View {
         NavigationStack {
             SettingsPage(title: "Sicherung") {
                 Section {
-                    Toggle("Mit Passwort verschlüsseln", isOn: $isEncrypted)
+                    Toggle("Mit Passwort verschlüsseln", isOn: $isEncrypted).tint(Palette.green)
                     if isEncrypted {
                         SecureField("Passwort, mindestens 8 Zeichen", text: $password).textContentType(.newPassword)
                         SecureField("Passwort wiederholen", text: $repeated).textContentType(.newPassword)

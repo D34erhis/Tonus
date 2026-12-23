@@ -211,6 +211,6 @@ struct ExerciseDetailView: View {
                 Text("Der Coach plant diese Übung dann nicht mehr ein.").font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
         }
-        .tint(Palette.ink)
+        .tint(Palette.green)
     }
 }

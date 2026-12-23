@@ -140,7 +140,7 @@ struct ProgressOverview: View {
     private var muscles: some View {
         let sets = app.stats.setsPerMuscle(from: app.today.adding(days: -6), to: app.today)
         let most = max(sets.values.max() ?? 1, 1)
-        return Block("Muskeln der letzten 7 Tage", accessory: { NavigationLink("Ansehen", value: Route.muscleBalance) }) {
+        return Block("Trainierte Muskeln", accessory: { NavigationLink("Ansehen", value: Route.muscleBalance) }) {
             HStack(alignment: .center, spacing: 18) {
                 BodyMapThumbnail(showsFibers: true) { muscle in sets[muscle].flatMap { $0 >= 0.5 ? Palette.red.opacity(0.3 + 0.7 * $0 / most) : nil } }.frame(height: 200)
                 VStack(alignment: .leading, spacing: 8) {
@@ -153,7 +153,7 @@ struct ProgressOverview: View {
                             Text(Fmt.number(count)).font(.system(.subheadline, weight: .semibold)).monospacedDigit()
                         }
                     }
-                    if !top.isEmpty { Text("Sätze, Hilfsmuskeln zählen halb").font(.caption).foregroundStyle(Palette.inkTertiary) }
+                    if !top.isEmpty { Text("Sätze der letzten 7 Tage, Hilfsmuskeln zählen halb").font(.caption).foregroundStyle(Palette.inkTertiary) }
                 }
             }
         }
@@ -207,12 +207,12 @@ private struct ExerciseTrendRow: View {
         let points = app.stats.series(metric, exerciseID: exercise.id).suffix(12).map(\.value)
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(exercise.name).foregroundStyle(Palette.ink).lineLimit(1)
+                Text(exercise.name).foregroundStyle(Palette.ink).lineLimit(3).multilineTextAlignment(.leading)
                 Text(trend).font(.footnote).foregroundStyle(Palette.inkSecondary).lineLimit(1)
             }
             Spacer(minLength: 8)
-            Sparkline(values: points).frame(width: 72, height: 30)
-            if let last = points.last { Text(ExerciseProgressView.format(last, metric)).font(.figureSmall).foregroundStyle(Palette.ink).frame(minWidth: 72, alignment: .trailing) }
+            Sparkline(values: points).frame(width: 56, height: 28)
+            if let last = points.last { Text(ExerciseProgressView.format(last, metric)).font(.figureSmall).foregroundStyle(Palette.ink).frame(minWidth: 68, alignment: .trailing) }
         }
         .padding(.vertical, 12)
         .contentShape(.rect)
@@ -223,7 +223,7 @@ private struct ExerciseTrendRow: View {
         guard let weekly = app.coach.exercises[exercise.id]?.weeklyTrend else { return String(localized: "\(sessions) Einheiten") }
         let percent = weekly * 100
         if abs(percent) < 0.3 { return String(localized: "gleichbleibend") }
-        return percent > 0 ? String(localized: "etwa \(Fmt.number(percent)) % mehr pro Woche") : String(localized: "etwa \(Fmt.number(-percent)) % weniger pro Woche")
+        return percent > 0 ? String(localized: "etwa +\(Fmt.number(percent)) % pro Woche") : String(localized: "etwa −\(Fmt.number(-percent)) % pro Woche")
     }
 }
 

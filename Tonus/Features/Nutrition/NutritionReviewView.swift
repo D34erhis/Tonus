@@ -49,7 +49,7 @@ struct NutritionReviewView: View {
             await app.nutrition.prepareCatalog()
             let low = NutritionReview(days: days, profile: app.profile, references: app.nutrition.references).low
             guard let catalog = app.nutrition.catalog else { return }
-            sources = Dictionary(uniqueKeysWithValues: low.map { ($0.nutrient, catalog.sources(of: $0.nutrient, limit: 4).map(\.name)) })
+            sources = Dictionary(uniqueKeysWithValues: low.map { ($0.nutrient, catalog.sources(of: $0.nutrient, limit: 4).map(\.shortName)) })
         }
     }
 

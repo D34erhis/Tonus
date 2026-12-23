@@ -74,7 +74,7 @@ struct ExerciseProgressView: View {
                     NavigationLink(value: Route.workout(workout.id)) {
                         HStack(alignment: .firstTextBaseline, spacing: 14) {
                             Text(DateText.short(workout.day)).foregroundStyle(Palette.inkSecondary).frame(width: 74, alignment: .leading)
-                            Text(sets.map { SetText.target($0, exercise: exercise) }.joined(separator: ", ")).monospacedDigit().foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
+                            Text(SetText.list(sets, exercise: exercise)).monospacedDigit().foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
                             Spacer(minLength: 0)
                         }
                         .font(.subheadline)

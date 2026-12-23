@@ -110,7 +110,7 @@ struct ValueStepper: View {
             HStack(spacing: 4) {
                 button("minus", -1)
                 NumberField(placeholder: "–", value: $value, digits: digits, alignment: .center)
-                    .font(.figureLarge)
+                    .font(.figureLarge.monospacedDigit())
                     .minimumScaleFactor(0.5)
                     .frame(maxWidth: .infinity)
                     .contentTransition(.numericText())
@@ -150,7 +150,7 @@ private struct HoldClock: View {
         TimelineView(.periodic(from: start, by: 0.5)) { timeline in
             let seconds = max(0, Int(timeline.date.timeIntervalSince(start)))
             VStack(spacing: 8) {
-                Text(Fmt.seconds(seconds)).font(.figureLarge).contentTransition(.numericText())
+                Text(Fmt.seconds(seconds)).font(.figureLarge.monospacedDigit()).contentTransition(.numericText())
                 Meter(share: Double(seconds) / Double(max(1, target)), tint: seconds >= target ? Palette.green : Palette.red, height: 8)
                 Text("Ziel \(Fmt.seconds(target))").font(.footnote).foregroundStyle(Palette.inkSecondary)
             }
@@ -203,7 +203,7 @@ struct RestPanel: View {
                     VStack(spacing: 10) {
                         HStack {
                             stepButton("−15 s", -15)
-                            Text(Fmt.seconds(Int(left.rounded(.up)))).font(.figureLarge).contentTransition(.numericText(countsDown: true)).frame(maxWidth: .infinity)
+                            Text(Fmt.seconds(Int(left.rounded(.up)))).font(.figureLarge.monospacedDigit()).contentTransition(.numericText(countsDown: true)).frame(maxWidth: .infinity)
                                 .accessibilityLabel("Pause, noch \(Int(left.rounded(.up))) Sekunden")
                             stepButton("+15 s", 15)
                         }

@@ -287,6 +287,12 @@ public struct Link<Label: View>: _Primitive { let l: Label; public func _nodes(_
 extension Link where Label == Text { public init(_ titleKey: LocalizedStringKey, destination: URL) { l = Text(titleKey) }; @_disfavoredOverload public init<S: StringProtocol>(_ title: S, destination: URL) { l = Text(title) } }
 public struct ShareLink<Label: View>: _Primitive { let l: Label; public func _nodes(_ e: _Env) -> [_Node] { Button(action: {}, label: { l })._nodes(e) } }
 extension ShareLink where Label == SwiftUI.Label<Text, Image> { public init(_ titleKey: LocalizedStringKey, item: URL) { l = SwiftUI.Label(titleKey, systemImage: "square.and.arrow.up") } }
+@MainActor public protocol ToggleStyle {}
+public struct ButtonToggleStyle: ToggleStyle {}
+public struct SwitchToggleStyle: ToggleStyle {}
+extension ToggleStyle where Self == ButtonToggleStyle { public static var button: ButtonToggleStyle { ButtonToggleStyle() } }
+extension ToggleStyle where Self == SwitchToggleStyle { public static var `switch`: SwitchToggleStyle { SwitchToggleStyle() } }
+extension View { public func toggleStyle<S: ToggleStyle>(_ s: S) -> some View { self } }
 public struct Toggle<Label: View>: _Primitive {
     let l: Label, on: Bool
     public init(isOn: Binding<Bool>, @ViewBuilder label: () -> Label) { l = label(); on = isOn.wrappedValue }
