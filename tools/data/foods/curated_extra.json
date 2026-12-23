@@ -1,0 +1,301 @@
+[
+ {
+  "code": "G410132",
+  "name": "Artischocke, gekocht",
+  "aka": [
+   "Artischocken"
+  ],
+  "cat": "gemuese",
+  "rank": 1,
+  "portions": [
+   [
+    "1 Artischocke",
+    120
+   ]
+  ]
+ },
+ {
+  "code": "H230162",
+  "name": "Maronen, gebacken",
+  "aka": [
+   "Esskastanien",
+   "Kastanien",
+   "Maroni"
+  ],
+  "cat": "nuesse",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Handvoll",
+    60
+   ],
+   [
+    "5 Stück",
+    40
+   ]
+  ]
+ },
+ {
+  "code": "F517100",
+  "name": "Papaya",
+  "aka": [
+   "Papayas"
+  ],
+  "cat": "obst",
+  "rank": 2,
+  "portions": [
+   [
+    "1/2 Papaya",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "F515100",
+  "name": "Litschi",
+  "aka": [
+   "Litschis",
+   "Lychee"
+  ],
+  "cat": "obst",
+  "rank": 1,
+  "portions": [
+   [
+    "5 Stück",
+    75
+   ]
+  ]
+ },
+ {
+  "code": "F505400",
+  "name": "Feige, getrocknet",
+  "aka": [
+   "Trockenfeigen"
+  ],
+  "cat": "obst",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Feige",
+    20
+   ],
+   [
+    "3 Feigen",
+    60
+   ]
+  ]
+ },
+ {
+  "code": "C532700",
+  "name": "Reiswaffel, natur",
+  "aka": [
+   "Reiswaffeln",
+   "Reiscracker"
+  ],
+  "cat": "snacks",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Waffel",
+    8
+   ],
+   [
+    "3 Waffeln",
+    24
+   ]
+  ]
+ },
+ {
+  "code": "C532900",
+  "name": "Reiswaffel mit Schokolade",
+  "aka": [
+   "Schoko-Reiswaffel"
+  ],
+  "cat": "snacks",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Waffel",
+    15
+   ],
+   [
+    "2 Waffeln",
+    30
+   ]
+  ]
+ },
+ {
+  "code": "T410082",
+  "name": "Lachs, gebraten",
+  "aka": [
+   "Lachsfilet gebraten",
+   "salmon"
+  ],
+  "cat": "fisch",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Filet",
+    150
+   ],
+   [
+    "1 kleines Filet",
+    110
+   ]
+  ]
+ },
+ {
+  "code": "G210132",
+  "name": "Spinat, gekocht",
+  "aka": [
+   "Blattspinat"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G470132",
+  "name": "Lauch, gekocht",
+  "aka": [
+   "Porree gekocht"
+  ],
+  "cat": "gemuese",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "G090182",
+  "name": "Gemüsepfanne",
+  "aka": [
+   "Pfannengemüse",
+   "gebratenes Gemüse",
+   "Gemüsemischung"
+  ],
+  "cat": "gemuese",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    250
+   ],
+   [
+    "1 kleine Portion",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "V422072",
+  "name": "Dönerfleisch, Geflügel",
+  "aka": [
+   "Hähnchendöner Fleisch"
+  ],
+  "cat": "fleisch",
+  "rank": 2,
+  "portions": [
+   [
+    "1 Portion",
+    120
+   ]
+  ]
+ },
+ {
+  "code": "X8A1090",
+  "name": "Sushi, vegan",
+  "aka": [
+   "Gemüsesushi",
+   "Maki mit Gemüse"
+  ],
+  "cat": "gerichte",
+  "rank": 3,
+  "portions": [
+   [
+    "6 Stück",
+    150
+   ],
+   [
+    "12 Stück",
+    300
+   ]
+  ]
+ },
+ {
+  "code": "Y9A1040",
+  "name": "Döner, vegetarisch",
+  "aka": [
+   "Veggie Döner"
+  ],
+  "cat": "gerichte",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Döner",
+    350
+   ]
+  ]
+ },
+ {
+  "code": "Y321222",
+  "name": "Schweinekotelett, gebraten",
+  "aka": [
+   "Kotelett"
+  ],
+  "cat": "fleisch",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Kotelett",
+    150
+   ]
+  ]
+ },
+ {
+  "code": "K701182",
+  "name": "Champignons, gebraten",
+  "aka": [
+   "Pilzpfanne",
+   "gebratene Pilze"
+  ],
+  "cat": "gemuese",
+  "rank": 3,
+  "portions": [
+   [
+    "1 Portion",
+    120
+   ]
+  ]
+ },
+ {
+  "code": "Y569523",
+  "name": "Hähnchen in Currysoße",
+  "aka": [
+   "Hähnchencurry",
+   "Chicken Curry",
+   "Hühnercurry",
+   "Curry mit Hähnchen"
+  ],
+  "cat": "gerichte",
+  "rank": 4,
+  "portions": [
+   [
+    "1 Portion",
+    300
+   ],
+   [
+    "1 große Portion",
+    420
+   ]
+  ]
+ }
+]
